@@ -1,0 +1,24 @@
+{
+ "id": "abuubayd",
+ "title": "غريب الحديث لأبي عبيد",
+ "author": "أبو عبيد القاسم بن سلام",
+ "death_ah": 224,
+ "group": "غريب الحديث",
+ "entries": 1626,
+ "with_root": 1598,
+ "diacritics_per_letter": 0.4,
+ "edition": "الأولى، ١٣٨٤ هـ - ١٩٦٤ م",
+ "publisher": "مطبعة دائرة المعارف العثمانية، حيدر آباد- الدكن",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 1309,
+  "url": "https://shamela.ws/book/1309"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1626
+  }
+ ]
+}

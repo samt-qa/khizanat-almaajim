@@ -1,0 +1,24 @@
+{
+ "id": "fiqh",
+ "title": "فقه اللغة وسر العربية",
+ "author": "أبو منصور الثعالبي",
+ "death_ah": 429,
+ "group": "موضوعات وفروق",
+ "entries": 2217,
+ "with_root": 1644,
+ "diacritics_per_letter": 0.42,
+ "edition": "الطبعة الأولى ١٤٢٢هـ - ٢٠٠٢م",
+ "publisher": "إحياء التراث العربي",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 11235,
+  "url": "https://shamela.ws/book/11235"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2217
+  }
+ ]
+}

@@ -84,7 +84,7 @@ def parse(bid):
             text = ''
         vol, page = book.loc(e['start'])
         entries.append({k: v for k, v in {
-            'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'head': tidy(e['head']), 'text': text,
+            'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'root_also': e.get('also') or None, 'head': tidy(e['head']), 'text': text,
             'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
             'section': e.get('section'), '_hint': e.get('hint'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
     merged = []
@@ -220,7 +220,7 @@ def write_index():
         for f in info['files']:
             for e in json.loads((d / f['file']).read_text(encoding='utf-8')):
                 n += 1
-                for r in filter(None, (e.get('root'), e.get('root_alt'))):
+                for r in filter(None, (e.get('root'), e.get('root_alt'), *e.get('root_also', ()))):
                     index.setdefault(r, {}).setdefault(info['id'], []).append(n)
     books.sort(key=lambda b: (b['death_ah'], b['title']))
     index = {r: dict(sorted(index[r].items())) for r in sorted(index, key=sort_rank)}
@@ -245,7 +245,7 @@ def main():
         jobs = [(bid, results[bid][1], known) for bid in results if bid in roots.INFER]
         for bid, entries in ex.map(roots.infer_book, *zip(*jobs)) if jobs else ():
             results[bid] = (results[bid][0], entries, results[bid][2])
-    table = roots.weak_table([e['root'] for e in results[b][1]] for b in roots.DISTINGUISH if b in results) \
+    table = roots.weak_table([r for e in results[b][1] for r in (e['root'], *e.get('root_also', ()))] for b in roots.DISTINGUISH if b in results) \
         if len(ids) == len(BOOKS) else json.loads((ROOT / 'tools' / 'weak_roots.json').read_text(encoding='utf-8'))
     if len(ids) == len(BOOKS):
         (ROOT / 'tools' / 'weak_roots.json').write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
@@ -253,9 +253,12 @@ def main():
         meta, entries, stats = results[bid]
         for e in entries:
             if e['root']:
-                e['root'], alt = roots.canonical(e['root'], table)
+                e['root'], alt = roots.canonical(roots.middle(e['root'], e['head'], table), table)
                 if alt:
                     e['root_alt'] = alt
+            if 'root_also' in e:
+                also = [r for r in dict.fromkeys(roots.canonical(r, table)[0] for r in e['root_also']) if r not in (e['root'], e.get('root_alt'))]
+                e.pop('root_also') if not also else e.update(root_also=also)
         info = write(bid, meta, entries, stats)
         print(f"{bid:10s} entries {info['entries']:6d}  root {info['with_root']:6d}  coverage {stats['coverage']:.3f}  "
               f"tashkil {info['diacritics_per_letter']:.2f}  parts {len(info['files'])}")

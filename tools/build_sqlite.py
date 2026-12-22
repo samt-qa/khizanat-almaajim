@@ -34,7 +34,7 @@ def main():
     db.executescript('''
         PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
         CREATE TABLE books(id TEXT PRIMARY KEY, title TEXT, author TEXT, death_ah INT, grp TEXT, entries INT);
-        CREATE TABLE entries(id TEXT UNIQUE, book TEXT, root TEXT, root_alt TEXT, root_inferred INT, head TEXT, text TEXT,
+        CREATE TABLE entries(id TEXT UNIQUE, book TEXT, root TEXT, root_alt TEXT, root_also TEXT, root_inferred INT, head TEXT, text TEXT,
                              vol INT, page INT, chapter TEXT);
         CREATE VIRTUAL TABLE search USING fts5(head, text, content='', tokenize="unicode61 remove_diacritics 0");
     ''')
@@ -44,8 +44,8 @@ def main():
         for f in b['files']:
             for e in json.loads((DATA / b['id'] / f['file']).read_text(encoding='utf-8')):
                 row += 1
-                db.execute('INSERT INTO entries(rowid,id,book,root,root_alt,root_inferred,head,text,vol,page,chapter) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
-                           (row, e['id'], b['id'], e['root'], e.get('root_alt'), int(e.get('root_inferred', False)), e['head'], e['text'],
+                db.execute('INSERT INTO entries(rowid,id,book,root,root_alt,root_also,root_inferred,head,text,vol,page,chapter) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                           (row, e['id'], b['id'], e['root'], e.get('root_alt'), ' '.join(e.get('root_also', ())) or None, int(e.get('root_inferred', False)), e['head'], e['text'],
                             e.get('vol'), e.get('page'), e.get('chapter')))
                 db.execute('INSERT INTO search(rowid,head,text) VALUES(?,?,?)', (row, plain(e['head']), plain(e['text'])))
     db.executescript('CREATE INDEX by_root ON entries(root); CREATE INDEX by_alt ON entries(root_alt) WHERE root_alt IS NOT NULL;')

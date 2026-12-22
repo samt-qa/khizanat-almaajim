@@ -168,6 +168,21 @@ def weak_table(lists):
 PARTICLES = set('لا ما يا ها با تا ثا حا خا را زا طا ظا فا ذا وا هو هي لو ذو أو كي وي في لي'.split())
 
 
+def middle(root, head, table):
+    """راد is رود or ريد. A و after a or u, or a ي after a, tells ('الرَّوْق', 'السَّيْف'); 'الغِيلان' does not, and canonical decides."""
+    k = root_key(root)
+    if len(k) != 3 or k[1] != 'ا':
+        return root
+    for sign, w in (('\u064e\u064f', 'و'), ('\u064e', 'ي')):
+        if table.get(k[0] + w + k[2]) and re.search(rf'{k[0]}\u0651?[{sign}]\u0651?{w}(?!\u0651)[\u0652\u064b-\u0650]?{k[2]}', head.translate(HAMZA)):
+            return k[0] + w + k[2]
+    return root
+
+
+# both roots exist in most dictionaries, and a bare alif stands for this one
+COMMONER = {'راب': 'ريب', 'شاب': 'شيب', 'غاث': 'غوث'}
+
+
 def canonical(root, table):
     """One spelling for the same root in every dictionary.
 
@@ -179,6 +194,7 @@ def canonical(root, table):
     if k[:1] == 'ا':
         k = 'ء' + k[1:]
     other = None
+    k = COMMONER.get(k, k)
     if len(k) == 3 and k[1] == 'ا':
         k = max((k[0] + w + k[2] for w in 'وي'), key=lambda x: table.get(x, 0))
     if len(k) == 3 and k[2] == 'ا':

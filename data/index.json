@@ -1,7 +1,7 @@
 {
- "dictionaries": 45,
- "entries": 230806,
- "roots": 15562,
+ "dictionaries": 53,
+ "entries": 250466,
+ "roots": 15482,
  "books": [
   {
    "id": "ayn",
@@ -39,7 +39,7 @@
    "death_ah": 206,
    "group": "لغة",
    "entries": 9799,
-   "with_root": 9251,
+   "with_root": 9250,
    "diacritics_per_letter": 0.23,
    "edition": "١٣٩٤ هـ - ١٩٧٤ م",
    "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
@@ -53,6 +53,78 @@
      "file": "01.json",
      "first": 1,
      "last": 9799
+    }
+   ]
+  },
+  {
+   "id": "musannaf",
+   "title": "الغريب المصنف",
+   "author": "أبو عبيد القاسم بن سلام",
+   "death_ah": 224,
+   "group": "موضوعات وفروق",
+   "entries": 7224,
+   "with_root": 6891,
+   "diacritics_per_letter": 0.37,
+   "edition": "(١٤٠٨ - ١٤١٦ هـ) = (١٩٨٩ هـ - ١٩٩٦ م)",
+   "publisher": "(بيت الحكمة، دار سحنون) (تونس)",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 1750,
+    "url": "https://shamela.ws/book/1750"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 7224
+    }
+   ]
+  },
+  {
+   "id": "abuubayd",
+   "title": "غريب الحديث لأبي عبيد",
+   "author": "أبو عبيد القاسم بن سلام",
+   "death_ah": 224,
+   "group": "غريب الحديث",
+   "entries": 1626,
+   "with_root": 1598,
+   "diacritics_per_letter": 0.4,
+   "edition": "الأولى، ١٣٨٤ هـ - ١٩٦٤ م",
+   "publisher": "مطبعة دائرة المعارف العثمانية، حيدر آباد- الدكن",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 1309,
+    "url": "https://shamela.ws/book/1309"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1626
+    }
+   ]
+  },
+  {
+   "id": "hadithqutayba",
+   "title": "غريب الحديث لابن قتيبة",
+   "author": "ابن قتيبة",
+   "death_ah": 276,
+   "group": "غريب الحديث",
+   "entries": 1695,
+   "with_root": 1642,
+   "diacritics_per_letter": 0.31,
+   "edition": "الأولى، ١٣٩٧",
+   "publisher": "مطبعة العاني - بغداد",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7012,
+    "url": "https://shamela.ws/book/7012"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1695
     }
    ]
   },
@@ -134,6 +206,30 @@
    ]
   },
   {
+   "id": "addad",
+   "title": "الأضداد",
+   "author": "أبو بكر ابن الأنباري",
+   "death_ah": 328,
+   "group": "موضوعات وفروق",
+   "entries": 356,
+   "with_root": 325,
+   "diacritics_per_letter": 0.28,
+   "edition": "١٤٠٧ هـ - ١٩٨٧ م",
+   "publisher": "المكتبة العصرية، بيروت - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 17077,
+    "url": "https://shamela.ws/book/17077"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 356
+    }
+   ]
+  },
+  {
    "id": "sijistani",
    "title": "غريب القرآن المسمى بنزهة القلوب",
    "author": "أبو بكر السجستاني",
@@ -192,13 +288,37 @@
    ]
   },
   {
+   "id": "bari",
+   "title": "البارع في اللغة",
+   "author": "أبو علي القالي",
+   "death_ah": 356,
+   "group": "لغة",
+   "entries": 749,
+   "with_root": 742,
+   "diacritics_per_letter": 0.03,
+   "edition": "الأولى، ١٩٧٥ م",
+   "publisher": "مكتبة النهضة بغداد - دار الحضارة العربية بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 14320,
+    "url": "https://shamela.ws/book/14320"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 749
+    }
+   ]
+  },
+  {
    "id": "tahdhib",
    "title": "تهذيب اللغة",
    "author": "أبو منصور الأزهري",
    "death_ah": 370,
    "group": "لغة",
-   "entries": 6303,
-   "with_root": 6189,
+   "entries": 7188,
+   "with_root": 7162,
    "diacritics_per_letter": 0.45,
    "edition": "الأولى، 2001م",
    "publisher": "دار إحياء التراث العربي - بيروت",
@@ -211,27 +331,27 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1344
+     "last": 1365
     },
     {
      "file": "02.json",
-     "first": 1345,
-     "last": 2789
+     "first": 1366,
+     "last": 3001
     },
     {
      "file": "03.json",
-     "first": 2790,
-     "last": 4298
+     "first": 3002,
+     "last": 4750
     },
     {
      "file": "04.json",
-     "first": 4299,
-     "last": 5675
+     "first": 4751,
+     "last": 6366
     },
     {
      "file": "05.json",
-     "first": 5676,
-     "last": 6303
+     "first": 6367,
+     "last": 7188
     }
    ]
   },
@@ -261,6 +381,30 @@
      "file": "02.json",
      "first": 3454,
      "last": 5370
+    }
+   ]
+  },
+  {
+   "id": "khattabi",
+   "title": "غريب الحديث للخطابي",
+   "author": "أبو سليمان الخطابي",
+   "death_ah": 388,
+   "group": "غريب الحديث",
+   "entries": 1775,
+   "with_root": 1277,
+   "diacritics_per_letter": 0.38,
+   "edition": "١٤٠٢ هـ - ١٩٨٢ م",
+   "publisher": "دار الفكر - دمشق",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 12042,
+    "url": "https://shamela.ws/book/12042"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1775
     }
    ]
   },
@@ -395,6 +539,30 @@
    ]
   },
   {
+   "id": "fiqh",
+   "title": "فقه اللغة وسر العربية",
+   "author": "أبو منصور الثعالبي",
+   "death_ah": 429,
+   "group": "موضوعات وفروق",
+   "entries": 2217,
+   "with_root": 1644,
+   "diacritics_per_letter": 0.42,
+   "edition": "الطبعة الأولى ١٤٢٢هـ - ٢٠٠٢م",
+   "publisher": "إحياء التراث العربي",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 11235,
+    "url": "https://shamela.ws/book/11235"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2217
+    }
+   ]
+  },
+  {
    "id": "muhkam",
    "title": "المحكم والمحيط الأعظم",
    "author": "ابن سيده",
@@ -517,6 +685,35 @@
      "file": "01.json",
      "first": 1,
      "last": 5927
+    }
+   ]
+  },
+  {
+   "id": "majma",
+   "title": "مجمع الغرائب ومنبع الرغائب",
+   "author": "عبد الغافر الفارسي",
+   "death_ah": 529,
+   "group": "غريب الحديث",
+   "entries": 3133,
+   "with_root": 3131,
+   "diacritics_per_letter": 0.73,
+   "edition": "الأولى، ١٤٤٣ هـ - ٢٠٢٢ م",
+   "publisher": "دار لطائف للنشر والتوزيع - الكويت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 30176,
+    "url": "https://shamela.ws/book/30176"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2466
+    },
+    {
+     "file": "02.json",
+     "first": 2467,
+     "last": 3133
     }
    ]
   },

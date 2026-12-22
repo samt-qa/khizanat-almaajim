@@ -1,0 +1,29 @@
+{
+ "id": "majma",
+ "title": "مجمع الغرائب ومنبع الرغائب",
+ "author": "عبد الغافر الفارسي",
+ "death_ah": 529,
+ "group": "غريب الحديث",
+ "entries": 3133,
+ "with_root": 3131,
+ "diacritics_per_letter": 0.73,
+ "edition": "الأولى، ١٤٤٣ هـ - ٢٠٢٢ م",
+ "publisher": "دار لطائف للنشر والتوزيع - الكويت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 30176,
+  "url": "https://shamela.ws/book/30176"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2466
+  },
+  {
+   "file": "02.json",
+   "first": 2467,
+   "last": 3133
+  }
+ ]
+}

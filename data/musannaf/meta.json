@@ -1,0 +1,24 @@
+{
+ "id": "musannaf",
+ "title": "الغريب المصنف",
+ "author": "أبو عبيد القاسم بن سلام",
+ "death_ah": 224,
+ "group": "موضوعات وفروق",
+ "entries": 7224,
+ "with_root": 6891,
+ "diacritics_per_letter": 0.37,
+ "edition": "(١٤٠٨ - ١٤١٦ هـ) = (١٩٨٩ هـ - ١٩٩٦ م)",
+ "publisher": "(بيت الحكمة، دار سحنون) (تونس)",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 1750,
+  "url": "https://shamela.ws/book/1750"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 7224
+  }
+ ]
+}
