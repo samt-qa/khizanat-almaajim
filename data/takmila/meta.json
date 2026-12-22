@@ -4,9 +4,9 @@
  "author": "رضي الدين الصغاني",
  "death_ah": 650,
  "group": "لغة",
- "entries": 8762,
- "with_root": 8761,
- "diacritics_per_letter": 0.47,
+ "entries": 8829,
+ "with_root": 8828,
+ "diacritics_per_letter": 0.44,
  "edition": null,
  "publisher": "مطبعة دار الكتب، القاهرة - مصر",
  "source": {
@@ -18,17 +18,17 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3769
+   "last": 3811
   },
   {
    "file": "02.json",
-   "first": 3770,
-   "last": 7705
+   "first": 3812,
+   "last": 7762
   },
   {
    "file": "03.json",
-   "first": 7706,
-   "last": 8762
+   "first": 7763,
+   "last": 8829
   }
  ]
 }

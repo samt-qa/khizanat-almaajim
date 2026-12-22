@@ -4,9 +4,9 @@
  "author": "ابن دريد الأزدي",
  "death_ah": 321,
  "group": "لغة",
- "entries": 4908,
- "with_root": 4692,
- "diacritics_per_letter": 0.33,
+ "entries": 5160,
+ "with_root": 4886,
+ "diacritics_per_letter": 0.34,
  "edition": "الأولى، 1987م",
  "publisher": "دار العلم للملايين - بيروت",
  "source": {
@@ -18,12 +18,12 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 4101
+   "last": 4227
   },
   {
    "file": "02.json",
-   "first": 4102,
-   "last": 4908
+   "first": 4228,
+   "last": 5160
   }
  ]
 }

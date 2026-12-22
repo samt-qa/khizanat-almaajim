@@ -4,8 +4,8 @@
  "author": "أبو البقاء الكفوي",
  "death_ah": 1094,
  "group": "مصطلحات",
- "entries": 925,
- "with_root": 865,
+ "entries": 929,
+ "with_root": 909,
  "diacritics_per_letter": 0.36,
  "edition": null,
  "publisher": "مؤسسة الرسالة - بيروت",
@@ -18,12 +18,12 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 851
+   "last": 855
   },
   {
    "file": "02.json",
-   "first": 852,
-   "last": 925
+   "first": 856,
+   "last": 929
   }
  ]
 }

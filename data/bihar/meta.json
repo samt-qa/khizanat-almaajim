@@ -4,8 +4,8 @@
  "author": "محمد طاهر الفتني",
  "death_ah": 986,
  "group": "غريب الحديث",
- "entries": 5668,
- "with_root": 5633,
+ "entries": 5981,
+ "with_root": 5938,
  "diacritics_per_letter": 0.0,
  "edition": "الثالثة، 1387 هـ - 1967م",
  "publisher": "مطبعة مجلس دائرة المعارف العثمانية",
@@ -18,17 +18,17 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2395
+   "last": 2500
   },
   {
    "file": "02.json",
-   "first": 2396,
-   "last": 4775
+   "first": 2501,
+   "last": 4996
   },
   {
    "file": "03.json",
-   "first": 4776,
-   "last": 5668
+   "first": 4997,
+   "last": 5981
   }
  ]
 }

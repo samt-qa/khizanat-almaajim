@@ -4,9 +4,9 @@
  "author": "مجد الدين الفيروزآبادي",
  "death_ah": 817,
  "group": "لغة",
- "entries": 10371,
- "with_root": 10299,
- "diacritics_per_letter": 0.53,
+ "entries": 10372,
+ "with_root": 10366,
+ "diacritics_per_letter": 0.52,
  "edition": "الثامنة، 1426 هـ - 2005 م",
  "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
  "source": {
@@ -18,17 +18,17 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 4105
+   "last": 4107
   },
   {
    "file": "02.json",
-   "first": 4106,
-   "last": 7882
+   "first": 4108,
+   "last": 7884
   },
   {
    "file": "03.json",
-   "first": 7883,
-   "last": 10371
+   "first": 7885,
+   "last": 10372
   }
  ]
 }

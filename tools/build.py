@@ -16,7 +16,7 @@ from pathlib import Path
 
 import parsers
 import roots
-from arabic import letters, root_key, sort_rank, spelled
+from arabic import letter_names, letters, root_key, sort_rank, spelled, strip
 from catalog import BOOKS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,12 +48,17 @@ def twins(a, b):
     return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 1
 
 
-def correct(book, raw, table):
+# books whose heads are words: a corrected root leaves the printed word as the head
+WORD_HEADS = {'jim', 'diwan', 'khattabi', 'hadithqutayba', 'qutayba', 'mutli', 'musannaf', 'fiqh', 'addad', 'talaba', 'sijistani', 'ibnjawzi',
+              'shams', 'tarifat', 'tawqif', 'kulliyyat', 'dustur', 'kashshaf', 'taymur', 'basair'}
+
+
+def correct(book, raw, table, words=False):
     """Hand corrections of misprinted heads: tools/heads_fix.json, whose use docs/BUILD.md explains."""
     out, used = [], set()
     for e in raw:
         opening = letters(book.text[e['body']:e['body'] + 200])
-        for i, (head, start, new) in enumerate(table['fix']):
+        for i, (head, start, new, *word) in enumerate(table['fix']):
             if e['head'] and letters(e['head']) == letters(head) and opening.startswith(start):
                 used.add(i)
                 if new == '-':            # the publisher's words
@@ -62,13 +67,13 @@ def correct(book, raw, table):
                     out.append(dict(e, head=None, root=None, body=e['start']))
                 elif new:                 # one head, or several that share the article
                     first, *more = new.split()
-                    out.append(dict(e, head='، '.join([first, *more]), root=first, exact=True, **({'also': more} if more else {})))
+                    out.append(dict(e, head=word[0] if word else e['head'] if words else '، '.join([first, *more]), root=first, exact=True, **({'also': more} if more else {})))
                 break
         else:
             out.append(e)
     left = [x for i, x in enumerate(table['fix']) if i not in used]
     soft = r'[\u064b-\u0652\u0640\u2028\u200c\s:،؛;.…\-\d\[\]()"“”«»]*'
-    for mark, start, new in table['add']:
+    for mark, start, new, *word in table['add']:       # word: the head as the author words it, when it is not the root
         first = soft.join(map(re.escape, mark[1:])) + r'[\u064b-\u0652\u2028\s:)\]]*(?=[(]*' + soft if mark[:1] == '~' else re.escape(mark) + soft + '(?='
         found = [m for m in re.finditer(first + soft.join(map(re.escape, start)) + ')', book.text)
                  if mark[:1] not in ('', '~') or not re.match(r'[ء-ي\u064b-\u0652]', book.text[m.start() - 1:m.start()])]
@@ -80,7 +85,7 @@ def correct(book, raw, table):
         if near.get('head') and near['start'] <= a <= near['body']:
             left.append([mark, start, new, 'already a head'])
             continue
-        out.append(dict(parsers.entry(a, b, new, new, near.get('chapter')), exact=True))
+        out.append(dict(parsers.entry(a, b, *(word or [new]), new or None, near.get('chapter')), exact=True))
     for head, start, new in table.get('also', ()):       # other roots that the article explains
         found = [e for e in out if e['head'] and letters(e['head']) == letters(head) and letters(book.text[e['body']:e['body'] + 200]).startswith(start)]
         if len(found) != 1:
@@ -111,6 +116,49 @@ def restore(pages, passages):
     return out
 
 
+# books that print a short article right after the chapter title, without a heading of its own
+GLUED = {'ayn', 'jamhara', 'muhit', 'muhkam', 'mashariq', 'bihar', 'taymur', 'qamus', 'gharibayn'}
+TITLE_WORD = re.compile(r'(?:و?(?:ال)?(?:باب|ابواب|أبواب|حرف|حروف|كتاب|فصل|ثلاثي|ثلاثى|ثنائي|ثنائى|رباعي|رباعى|خماسي|سداسي|صحيح|معتل|لفيف|مضاعف|مطابق|أصم|مستعمل\w*|يستعمل\w*|مهمل\w*|يثلثهما|يليهما|'
+                        r'تليهما|بعدهما|بعدها|معهما|معها|فقط|مع|من|في|فى|ما|على|سائر|أهمل\w*|همزة|فارغ\w*|مقلوب\w*|بالهاء|معجمة|مهملة|موحدة|فوقانية|تحتية|زيادة|أسماء|أفعال|'
+                        r'بسم|الله|الرحمن|الرحيم|جاء|كلام|عرب|أكثر|ثلاثة|أحرف|أوله|آخر|انقضى|باقي|ذلك|كله|كلها|عند|عنده|خليل|الذي|الذى|يقال|له|عليه|وجوهها|وجوه|هذا|تم|مكرر|تكرير|لله|حمد|'
+                        r'فصل|اختلاف|وهم|مشكل|الأمكنة|المواضع|منه|فيه))')
+
+
+def has_article(text):
+    """Does a chapter title carry more than the names of its letters?"""
+    words = [w for w in re.findall('[ء-ي]{3,}', strip(text)) if not TITLE_WORD.fullmatch(w) and not letter_names(w)]
+    return len(words) >= 3 and not re.search('مستعملات? ?فقط ?$|مستعملا(?:ن|ت)\\W*$', strip(text))
+
+
+def section_root(text):
+    """'العين والكاف والزاي زعك: مهمل عند الخليل ...' treats one root: زعك."""
+    words, names, n = strip(text).split(), [], 0
+    for n, w in enumerate(words[:12]):
+        got = letter_names(w)
+        if not got and names and not re.match(r'\W*(?:و|ا|ي|وا|يء)\W*$', w):
+            break
+        names += got
+    if len(names) == 2 and re.search(r'\( ?و ?\.? ?ا', ' '.join(words[:12])):
+        names.append('و')
+    if len(names) != 3:
+        return None
+    told = re.search(rf'\[ ?([ء-ي]{{3}})[ :،\]]', ' '.join(words[n:n + 14]))
+    if told and len(set(told.group(1)) & set(names)) >= 2:       # '[هيخ:]' says it outright
+        return root_key(told.group(1)).replace('ء', 'أ')
+    apart = ''
+    for w in words[n:n + 4]:                                     # so does 'ض أ ز', also printed 'ض أز'
+        if len(w := letters(w)) > 2 or len(apart + w) > 3:
+            break
+        apart += w
+    if len(apart) == 3 and sorted(root_key(apart)) == sorted(root_key(''.join(names))):
+        return apart
+    for w in words[n:n + 14]:
+        r = parsers.order_from_word(names, w, 4) if len(letters(w)) > 2 else None
+        if r:
+            return r
+    return None
+
+
 def parse(bid):
     sid, _, title, author, death, group, parser, opts = BOOKS[bid]
     pages, meta = [], {}
@@ -123,10 +171,12 @@ def parse(bid):
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
     if 'missing' in opts:
         pages = restore(pages, json.loads((ROOT / 'tools' / opts['missing']).read_text(encoding='utf-8')))
+    if 'marks' in opts:                    # a printed number that shows where a head stands: '12 - (أ ت ي)'
+        pages = [(v, p, re.sub(opts['marks'], '\u200c \u200c', t), n) for v, p, t, n in pages]
     drop = opts.get('drop')
     book = parsers.Book(pages, drop)
     fn = getattr(parsers, parser, None) or getattr(importlib.import_module('parser_' + parser), parser)
-    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue', 'missing', 'pairs')}
+    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue', 'missing', 'pairs', 'marks')}
     lo, hi = 0, len(book.text)
     if 'from' in opts:
         lo = re.search(r'\u200c \u200c *' + re.escape(opts['from']), book.text).start()
@@ -136,7 +186,7 @@ def parse(bid):
     if 'rescue' in opts:
         raw = parsers.rescue(book, raw, *opts['rescue'])
     if bid in FIX:
-        raw = correct(book, raw, FIX[bid])
+        raw = correct(book, raw, FIX[bid], bid in WORD_HEADS)
     raw.sort(key=lambda e: (e['start'], e['head'] is not None))
     entries, first = [], None
     dropped = 0
@@ -150,10 +200,10 @@ def parse(bid):
             continue
         if e['head'] is None:
             # a section title; long prose under it is the author's introduction to the chapter
-            if first is None or len(text) < 250:
+            if first is None or len(text) < 250 and not (bid in GLUED and has_article(text)):
                 dropped += len(text)
                 continue
-            e = dict(e, head=parsers.title_of(book.text[e['start']:e['start'] + 90]) or e['chapter'] or '', section=True)
+            e = dict(e, root=section_root(text) if bid in ('muhit', 'muhkam', 'ayn') else None, head=parsers.title_of(book.text[e['start']:e['start'] + 90]) or e['chapter'] or '', section=True)
         elif first is None:
             first = e['start']
         if not text:
@@ -178,6 +228,8 @@ def parse(bid):
             continue
         if parser == 'jamhara' and not e['text']:
             continue                       # '(ج ر ه)' only announces the permutations that follow
+        if bid == 'muhit' and e['root'] and re.fullmatch('و[ء-ي]{2}[وي]', e['root']):    # 'دهى ودهو:'
+            e['root'] = e['head'] = e['root'][1:]
         if e['root'] and letters(e['root']).startswith('ال') and len(letters(e['root'])) > 4:
             e['root'] = None
         merged.append(e)
@@ -324,7 +376,7 @@ def main():
         for bid, meta, entries, stats in ex.map(parse, order):
             results[bid] = (meta, entries, stats)
         known = roots.attested(results, DATA)
-        jobs = [(bid, results[bid][1], known) for bid in results if bid in roots.INFER]
+        jobs = [(bid, results[bid][1], sorted({*known, *roots.stated('taj', results, DATA)}) if bid == 'qamus' else known) for bid in results if bid in roots.INFER]
         for bid, entries in ex.map(roots.infer_book, *zip(*jobs)) if jobs else ():
             results[bid] = (results[bid][0], entries, results[bid][2])
     table = roots.weak_table([r for e in results[b][1] for r in (e['root'], *e.get('root_also', ()))] for b in roots.DISTINGUISH if b in results) \

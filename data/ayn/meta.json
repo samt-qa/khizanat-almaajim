@@ -4,8 +4,8 @@
  "author": "الخليل بن أحمد الفراهيدي",
  "death_ah": 170,
  "group": "لغة",
- "entries": 5849,
- "with_root": 5832,
+ "entries": 5862,
+ "with_root": 5849,
  "diacritics_per_letter": 0.24,
  "edition": null,
  "publisher": "دار ومكتبة الهلال",
@@ -18,12 +18,12 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 4802
+   "last": 4812
   },
   {
    "file": "02.json",
-   "first": 4803,
-   "last": 5849
+   "first": 4813,
+   "last": 5862
   }
  ]
 }

@@ -4,9 +4,9 @@
  "author": "نشوان الحميري",
  "death_ah": 573,
  "group": "لغة",
- "entries": 30332,
- "with_root": 26701,
- "diacritics_per_letter": 0.14,
+ "entries": 30266,
+ "with_root": 30263,
+ "diacritics_per_letter": 0.22,
  "edition": "الأولى، 1420 هـ - 1999 م",
  "publisher": "دار الفكر المعاصر (بيروت - لبنان)، دار الفكر (دمشق - سورية)",
  "source": {
@@ -18,17 +18,22 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 9898
+   "last": 9531
   },
   {
    "file": "02.json",
-   "first": 9899,
-   "last": 19919
+   "first": 9532,
+   "last": 19198
   },
   {
    "file": "03.json",
-   "first": 19920,
-   "last": 30332
+   "first": 19199,
+   "last": 29740
+  },
+  {
+   "file": "04.json",
+   "first": 29741,
+   "last": 30266
   }
  ]
 }

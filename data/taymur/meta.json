@@ -4,9 +4,9 @@
  "author": "أحمد تيمور باشا",
  "death_ah": 1348,
  "group": "عامية",
- "entries": 3885,
- "with_root": 3104,
- "diacritics_per_letter": 0.03,
+ "entries": 3889,
+ "with_root": 3141,
+ "diacritics_per_letter": 0.02,
  "edition": "الثانية، 1422 هـ - 2002 م",
  "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
  "source": {
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3885
+   "last": 3889
   }
  ]
 }

@@ -4,9 +4,9 @@
  "author": "ابن سيده",
  "death_ah": 458,
  "group": "لغة",
- "entries": 6289,
- "with_root": 6111,
- "diacritics_per_letter": 0.41,
+ "entries": 6623,
+ "with_root": 6504,
+ "diacritics_per_letter": 0.4,
  "edition": "الأولى، 1421 هـ - 2000 م",
  "publisher": "دار الكتب العلمية - بيروت",
  "source": {
@@ -18,22 +18,22 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 1409
+   "last": 1424
   },
   {
    "file": "02.json",
-   "first": 1410,
-   "last": 3561
+   "first": 1425,
+   "last": 3606
   },
   {
    "file": "03.json",
-   "first": 3562,
-   "last": 5536
+   "first": 3607,
+   "last": 5657
   },
   {
    "file": "04.json",
-   "first": 5537,
-   "last": 6289
+   "first": 5658,
+   "last": 6623
   }
  ]
 }

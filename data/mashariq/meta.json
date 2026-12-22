@@ -4,9 +4,9 @@
  "author": "القاضي عياض",
  "death_ah": 544,
  "group": "غريب الحديث",
- "entries": 2692,
- "with_root": 2247,
- "diacritics_per_letter": 0.28,
+ "entries": 2911,
+ "with_root": 2446,
+ "diacritics_per_letter": 0.29,
  "edition": "الأولى، 1437 هـ - 2016 م",
  "publisher": "دار الكمال المتحدة",
  "source": {
@@ -18,12 +18,12 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2115
+   "last": 2273
   },
   {
    "file": "02.json",
-   "first": 2116,
-   "last": 2692
+   "first": 2274,
+   "last": 2911
   }
  ]
 }

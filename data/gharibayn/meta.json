@@ -4,8 +4,8 @@
  "author": "أبو عبيد الهروي",
  "death_ah": 401,
  "group": "غريب القرآن والحديث",
- "entries": 2840,
- "with_root": 2839,
+ "entries": 2964,
+ "with_root": 2962,
  "diacritics_per_letter": 0.01,
  "edition": "الأولى، 1419 هـ - 1999 م",
  "publisher": "مكتبة نزار مصطفى الباز - المملكة العربية السعودية",
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2840
+   "last": 2964
   }
  ]
 }

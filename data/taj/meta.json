@@ -4,9 +4,9 @@
  "author": "مرتضى الزبيدي",
  "death_ah": 1205,
  "group": "لغة",
- "entries": 11923,
- "with_root": 11879,
- "diacritics_per_letter": 0.58,
+ "entries": 11929,
+ "with_root": 11885,
+ "diacritics_per_letter": 0.57,
  "edition": null,
  "publisher": null,
  "source": {
@@ -23,72 +23,72 @@
   {
    "file": "02.json",
    "first": 713,
-   "last": 1675
+   "last": 1676
   },
   {
    "file": "03.json",
-   "first": 1676,
-   "last": 2802
+   "first": 1677,
+   "last": 2806
   },
   {
    "file": "04.json",
-   "first": 2803,
-   "last": 3452
+   "first": 2807,
+   "last": 3457
   },
   {
    "file": "05.json",
-   "first": 3453,
-   "last": 3958
+   "first": 3458,
+   "last": 3963
   },
   {
    "file": "06.json",
-   "first": 3959,
-   "last": 4942
+   "first": 3964,
+   "last": 4947
   },
   {
    "file": "07.json",
-   "first": 4943,
-   "last": 5877
+   "first": 4948,
+   "last": 5882
   },
   {
    "file": "08.json",
-   "first": 5878,
-   "last": 6642
+   "first": 5883,
+   "last": 6647
   },
   {
    "file": "09.json",
-   "first": 6643,
-   "last": 7345
+   "first": 6648,
+   "last": 7350
   },
   {
    "file": "10.json",
-   "first": 7346,
-   "last": 8203
+   "first": 7351,
+   "last": 8208
   },
   {
    "file": "11.json",
-   "first": 8204,
-   "last": 9004
+   "first": 8209,
+   "last": 9009
   },
   {
    "file": "12.json",
-   "first": 9005,
-   "last": 9800
+   "first": 9010,
+   "last": 9805
   },
   {
    "file": "13.json",
-   "first": 9801,
-   "last": 10750
+   "first": 9806,
+   "last": 10755
   },
   {
    "file": "14.json",
-   "first": 10751,
-   "last": 11587
+   "first": 10756,
+   "last": 11592
   },
   {
    "file": "15.json",
-   "first": 11588,
-   "last": 11923
+   "first": 11593,
+   "last": 11929
   }
  ]
 }

@@ -4,9 +4,9 @@
  "author": "جار الله الزمخشري",
  "death_ah": 538,
  "group": "غريب الحديث",
- "entries": 3498,
- "with_root": 3175,
- "diacritics_per_letter": 0.33,
+ "entries": 3499,
+ "with_root": 3176,
+ "diacritics_per_letter": 0.32,
  "edition": "الثانية",
  "publisher": "دار المعرفة - لبنان",
  "source": {
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3498
+   "last": 3499
   }
  ]
 }

@@ -4,8 +4,8 @@
  "author": "الراغب الأصفهاني",
  "death_ah": 502,
  "group": "غريب القرآن",
- "entries": 1634,
- "with_root": 1633,
+ "entries": 1633,
+ "with_root": 1632,
  "diacritics_per_letter": 0.26,
  "edition": "الأولى - 1412 هـ",
  "publisher": "دار القلم، الدار الشامية - دمشق بيروت",
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 1634
+   "last": 1633
   }
  ]
 }

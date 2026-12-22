@@ -27,6 +27,13 @@ def attested(results, data):
     return sorted(k for k, v in seen.items() if len(v) >= 2 or len(k) > 3)
 
 
+def stated(bid, results, data):
+    """Roots printed as heads in one dictionary: تاج العروس comments on القاموس article by article, so it knows the roots of both."""
+    entries = results[bid][1] if bid in results else [
+        e for f in sorted((data / bid).glob('[0-9]*.json')) for e in json.loads(f.read_text(encoding='utf-8')) if not e.get('root_inferred')]
+    return {k for e in entries if e['root'] for k in [root_key(e['root'])] if 3 <= len(k) <= 6}
+
+
 def fits(root, word):
     """Root letters appear in order inside word; weak letters may change or vanish. Returns a cost or None."""
     i, cost, first = 0, 0, None
@@ -128,6 +135,17 @@ def infer(word, index, first=None, last=None, second=None, exact=False):
     return found[1] if found and found[0] <= 6 else None
 
 
+def plain_head(head, first, last, second=None):
+    """'الرَّصَبُ' under باب الباء، فصل الراء: three strong letters, the first and last of them the chapter's own, are the root."""
+    w = letters(head).translate(HAMZA)
+    for x in (w[2:] if w.startswith('ال') else w, w):
+        for r in (x, x[:-1] if x[-1:] == 'ه' else ''):
+            if len(r) == 3 and first and last and same_letter(r[0], first) and same_letter(r[2], last) and not set(r) & set('ءاوي') \
+                    and (not second or same_letter(r[1], second)):
+                return r
+    return None
+
+
 def infer_book(bid, entries, known):
     index = defaultdict(list)
     index['all'] = set(known)
@@ -138,21 +156,25 @@ def infer_book(bid, entries, known):
                 if c != r[0]:
                     index[c].append(r)
     for e in entries:
-        if e['root'] or e.get('section') or re.match('سورة |ذكر ', e['head']):
+        if e.get('section') or re.match('سورة |ذكر ', e['head']) or (e['root'] and not e.get('root_inferred')):
             continue
-        if letters(e['head']) in FIX.get(bid, ()):
+        if letters(e['head']) in FIX.get(bid, ()):      # before a root that the book's own parser inferred
             root = FIX[bid][letters(e['head'])]
-            if root:
-                e.update(root=root, root_inferred=True)
+            e.pop('root_inferred', None)
+            e.update(root=root, **({'root_inferred': True} if root else {}))
+            continue
+        if e['root']:
             continue
         head = re.split(r'[\s:،]', re.sub(r'^\W+', '', e['head']))[0]
         hint = tuple(e.get('_hint') or ()) + (None, None, None, None)
-        r = hint[3] or infer(head, index, hint[0], hint[1], hint[2], e.get('_exact', False))
+        r = hint[3] or plain_head(head, *hint[:3]) or infer(head, index, hint[0], hint[1], hint[2], e.get('_exact', False))
         if not r and hint[0] and hint[1]:         # 'رجلٌ خِنْثَبَةٌ': the word treated comes after the first
             for w in e['text'].split()[1:5]:
                 r = infer(w, index, hint[0], hint[1], hint[2], e.get('_exact', False))
                 if r:
                     break
+        if r and len(r) == 3 and r[1] in 'اوي' and hint[2] and hint[2] in 'وي':
+            r = r[0] + hint[2] + r[2]             # 'باب الباء والياء' tells بيض from بوض
         if r:
             e['root'] = r
             e['root_inferred'] = True

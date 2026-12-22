@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 import import_epub  # noqa: E402
 import parsers  # noqa: E402
-from arabic import letter_names, root_key  # noqa: E402
+from arabic import letter_names, letters, root_key  # noqa: E402
 from build import tidy  # noqa: E402
 from roots import canonical, infer  # noqa: E402
 
@@ -51,6 +51,26 @@ class Epub(unittest.TestCase):
         self.assertEqual(text, 'الأَبَدُ: الدَّهْرُ.\nلَنا الجَفَناتُ الغُرُّ\nوَأَسْيافُنا يَقْطُرْنَ')
 
 
+def heads(parse, text, **opts):
+    return [e['root'] for e in parse(parsers.Book([(1, 1, text, False)]), **opts) if e['head']]
+
+
+class Buried(unittest.TestCase):
+    MARK = '\u200c \u200c'
+
+    def test_neglected_root(self):
+        text = f'{self.MARK}باب العين والقاف والشين معهما. عشق: العشق معروف وهو فرط الحب. عقش: مهمل عند الخليل. الخارزنجي: العقش ضرب من النبت. شقع: مهمل.'
+        self.assertEqual(heads(parsers.perm, text, neglected=True), ['عشق', 'عقش'])
+        self.assertEqual(heads(parsers.perm, text), ['عشق'])
+
+    def test_lost_mark(self):
+        text = f'{self.MARK}(أبي) في الحديث: أبى أشد الإباء. (أتن) - في الحديث: على أتان. وفي (أجل) كلام. {self.MARK}(أجر) في الحديث: الأجر.'
+        book = parsers.Book([(1, 1, text, False)])
+        found = [e for e in parsers.bracket(book, '(', ')') if e['head']]
+        rx = r'(?<=[ .])\(([ء-ي]{3,6})\) ?(?! ?[.،,:؛])'
+        self.assertEqual([e['root'] for e in sorted(parsers.rescue(book, found, rx), key=lambda e: e['start'])], ['أبي', 'أتن', 'أجر'])
+
+
 class Roots(unittest.TestCase):
     def test_canonical(self):
         table = {'دعو': 5, 'شفي': 3, 'شفو': 2, 'قول': 9}
@@ -83,6 +103,22 @@ class Data(unittest.TestCase):
         roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
         for book, words in {'sihah': 'شدن كرك', 'lisan': 'جلنبلق ضيج طرق حلل صقل', 'taj': 'مثل صبغ هذب مضر أفق أمم وفي سعي ظأف',
                             'tahdhib': 'فدم قلت شمم بوم لهو دنو وقي فوج صوب ريب برهن سدس'}.items():
+            for root in words.split():
+                self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
+
+    def test_corrected_root_keeps_the_word(self):
+        entries = {e['id']: e for f in (ROOT / 'data' / 'shams').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        self.assertIn(('وجن', 'الأجنة'), {(e['root'], letters(e['head'])) for e in entries.values()})
+        roots = {letters(e['head']): e['root'] for f in (ROOT / 'data' / 'dustur').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        self.assertEqual((roots['السنةالشمسية'], roots['الكرة']), ('سنو', 'كرو'))
+
+    def test_other_books_once_buried(self):
+        """The same, in the books reviewed after the four mother dictionaries."""
+        roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
+        for book, words in {'muhit': 'عقش كعد شطح رهس عذف', 'takmila': 'لفت كسب نبث خفس حيث', 'asas': 'قلع سفع خفض دفن شخت', 'mughith': 'أتن بذق جزي عرص ودي',
+                            'gharibayn': 'بقع حول شيط كبد قضي', 'bihar': 'بشك ثيب رمض زهر عرض', 'nihaya': 'أين بشك ضمل', 'mashariq': 'أتي أخر أمر بخس وقع',
+                            'mughrib': 'بدو قبو هون', 'ubab': 'جرط رسغ حلف', 'mujmal': 'قبط هرد', 'mukhtar': 'تيه كيد وكف', 'muhkam': 'عزز حقق قطط معض',
+                            'jamhara': 'دفر ركس صعب', 'ayn': 'عقق', 'qamus': 'ذأب كحل بيض', 'shams': 'بيض'}.items():
             for root in words.split():
                 self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
 

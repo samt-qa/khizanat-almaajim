@@ -1,7 +1,7 @@
 {
  "dictionaries": 53,
- "entries": 250796,
- "roots": 15514,
+ "entries": 252884,
+ "roots": 15274,
  "books": [
   {
    "id": "ayn",
@@ -9,8 +9,8 @@
    "author": "الخليل بن أحمد الفراهيدي",
    "death_ah": 170,
    "group": "لغة",
-   "entries": 5849,
-   "with_root": 5832,
+   "entries": 5862,
+   "with_root": 5849,
    "diacritics_per_letter": 0.24,
    "edition": null,
    "publisher": "دار ومكتبة الهلال",
@@ -23,12 +23,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 4802
+     "last": 4812
     },
     {
      "file": "02.json",
-     "first": 4803,
-     "last": 5849
+     "first": 4813,
+     "last": 5862
     }
    ]
   },
@@ -38,8 +38,8 @@
    "author": "أبو عمرو الشيباني",
    "death_ah": 206,
    "group": "لغة",
-   "entries": 9799,
-   "with_root": 9253,
+   "entries": 9800,
+   "with_root": 9256,
    "diacritics_per_letter": 0.23,
    "edition": "١٣٩٤ هـ - ١٩٧٤ م",
    "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
@@ -52,7 +52,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 9799
+     "last": 9800
     }
    ]
   },
@@ -62,9 +62,9 @@
    "author": "أبو عبيد القاسم بن سلام",
    "death_ah": 224,
    "group": "موضوعات وفروق",
-   "entries": 7224,
+   "entries": 7225,
    "with_root": 6891,
-   "diacritics_per_letter": 0.37,
+   "diacritics_per_letter": 0.38,
    "edition": "(١٤٠٨ - ١٤١٦ هـ) = (١٩٨٩ هـ - ١٩٩٦ م)",
    "publisher": "(بيت الحكمة، دار سحنون) (تونس)",
    "source": {
@@ -76,7 +76,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 7224
+     "last": 7225
     }
    ]
   },
@@ -182,9 +182,9 @@
    "author": "ابن دريد الأزدي",
    "death_ah": 321,
    "group": "لغة",
-   "entries": 4908,
-   "with_root": 4692,
-   "diacritics_per_letter": 0.33,
+   "entries": 5160,
+   "with_root": 4886,
+   "diacritics_per_letter": 0.34,
    "edition": "الأولى، 1987م",
    "publisher": "دار العلم للملايين - بيروت",
    "source": {
@@ -196,12 +196,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 4101
+     "last": 4227
     },
     {
      "file": "02.json",
-     "first": 4102,
-     "last": 4908
+     "first": 4228,
+     "last": 5160
     }
    ]
   },
@@ -317,8 +317,8 @@
    "author": "أبو منصور الأزهري",
    "death_ah": 370,
    "group": "لغة",
-   "entries": 7308,
-   "with_root": 7290,
+   "entries": 7309,
+   "with_root": 7291,
    "diacritics_per_letter": 0.45,
    "edition": "الأولى، 2001م",
    "publisher": "دار إحياء التراث العربي - بيروت",
@@ -346,12 +346,12 @@
     {
      "file": "04.json",
      "first": 4835,
-     "last": 6476
+     "last": 6477
     },
     {
      "file": "05.json",
-     "first": 6477,
-     "last": 7308
+     "first": 6478,
+     "last": 7309
     }
    ]
   },
@@ -361,9 +361,9 @@
    "author": "الصاحب بن عباد",
    "death_ah": 385,
    "group": "لغة",
-   "entries": 5370,
-   "with_root": 5129,
-   "diacritics_per_letter": 0.57,
+   "entries": 5822,
+   "with_root": 5529,
+   "diacritics_per_letter": 0.56,
    "edition": "الأولى، 1414 هـ - 1994 م",
    "publisher": "عالم الكتب، بيروت",
    "source": {
@@ -375,12 +375,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3453
+     "last": 3692
     },
     {
      "file": "02.json",
-     "first": 3454,
-     "last": 5370
+     "first": 3693,
+     "last": 5822
     }
    ]
   },
@@ -391,7 +391,7 @@
    "death_ah": 388,
    "group": "غريب الحديث",
    "entries": 1775,
-   "with_root": 1277,
+   "with_root": 1280,
    "diacritics_per_letter": 0.38,
    "edition": "١٤٠٢ هـ - ١٩٨٢ م",
    "publisher": "دار الفكر - دمشق",
@@ -467,8 +467,8 @@
    "author": "أحمد بن فارس",
    "death_ah": 395,
    "group": "لغة",
-   "entries": 5172,
-   "with_root": 5139,
+   "entries": 5245,
+   "with_root": 5212,
    "diacritics_per_letter": 0.02,
    "edition": null,
    "publisher": null,
@@ -481,7 +481,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 5172
+     "last": 5245
     }
    ]
   },
@@ -520,8 +520,8 @@
    "author": "أبو عبيد الهروي",
    "death_ah": 401,
    "group": "غريب القرآن والحديث",
-   "entries": 2840,
-   "with_root": 2839,
+   "entries": 2964,
+   "with_root": 2962,
    "diacritics_per_letter": 0.01,
    "edition": "الأولى، 1419 هـ - 1999 م",
    "publisher": "مكتبة نزار مصطفى الباز - المملكة العربية السعودية",
@@ -534,7 +534,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2840
+     "last": 2964
     }
    ]
   },
@@ -568,9 +568,9 @@
    "author": "ابن سيده",
    "death_ah": 458,
    "group": "لغة",
-   "entries": 6289,
-   "with_root": 6111,
-   "diacritics_per_letter": 0.41,
+   "entries": 6623,
+   "with_root": 6504,
+   "diacritics_per_letter": 0.4,
    "edition": "الأولى، 1421 هـ - 2000 م",
    "publisher": "دار الكتب العلمية - بيروت",
    "source": {
@@ -582,22 +582,22 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1409
+     "last": 1424
     },
     {
      "file": "02.json",
-     "first": 1410,
-     "last": 3561
+     "first": 1425,
+     "last": 3606
     },
     {
      "file": "03.json",
-     "first": 3562,
-     "last": 5536
+     "first": 3607,
+     "last": 5657
     },
     {
      "file": "04.json",
-     "first": 5537,
-     "last": 6289
+     "first": 5658,
+     "last": 6623
     }
    ]
   },
@@ -646,8 +646,8 @@
    "author": "الراغب الأصفهاني",
    "death_ah": 502,
    "group": "غريب القرآن",
-   "entries": 1634,
-   "with_root": 1633,
+   "entries": 1633,
+   "with_root": 1632,
    "diacritics_per_letter": 0.26,
    "edition": "الأولى - 1412 هـ",
    "publisher": "دار القلم، الدار الشامية - دمشق بيروت",
@@ -660,7 +660,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1634
+     "last": 1633
     }
    ]
   },
@@ -671,7 +671,7 @@
    "death_ah": 515,
    "group": "لغة",
    "entries": 5927,
-   "with_root": 5805,
+   "with_root": 5803,
    "diacritics_per_letter": 0.12,
    "edition": "الأولى ١٤٠٣هـ -١٩٨٣م",
    "publisher": "عالم الكتب",
@@ -747,8 +747,8 @@
    "author": "جار الله الزمخشري",
    "death_ah": 538,
    "group": "لغة",
-   "entries": 3707,
-   "with_root": 3707,
+   "entries": 3730,
+   "with_root": 3730,
    "diacritics_per_letter": 0.02,
    "edition": "الأولى، 1419 هـ - 1998 م",
    "publisher": "دار الكتب العلمية، بيروت - لبنان",
@@ -761,7 +761,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3707
+     "last": 3730
     }
    ]
   },
@@ -771,9 +771,9 @@
    "author": "جار الله الزمخشري",
    "death_ah": 538,
    "group": "غريب الحديث",
-   "entries": 3498,
-   "with_root": 3175,
-   "diacritics_per_letter": 0.33,
+   "entries": 3499,
+   "with_root": 3176,
+   "diacritics_per_letter": 0.32,
    "edition": "الثانية",
    "publisher": "دار المعرفة - لبنان",
    "source": {
@@ -785,7 +785,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3498
+     "last": 3499
     }
    ]
   },
@@ -795,9 +795,9 @@
    "author": "القاضي عياض",
    "death_ah": 544,
    "group": "غريب الحديث",
-   "entries": 2692,
-   "with_root": 2247,
-   "diacritics_per_letter": 0.28,
+   "entries": 2911,
+   "with_root": 2446,
+   "diacritics_per_letter": 0.29,
    "edition": "الأولى، 1437 هـ - 2016 م",
    "publisher": "دار الكمال المتحدة",
    "source": {
@@ -809,12 +809,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2115
+     "last": 2273
     },
     {
      "file": "02.json",
-     "first": 2116,
-     "last": 2692
+     "first": 2274,
+     "last": 2911
     }
    ]
   },
@@ -824,9 +824,9 @@
    "author": "نشوان الحميري",
    "death_ah": 573,
    "group": "لغة",
-   "entries": 30332,
-   "with_root": 26701,
-   "diacritics_per_letter": 0.14,
+   "entries": 30266,
+   "with_root": 30263,
+   "diacritics_per_letter": 0.22,
    "edition": "الأولى، 1420 هـ - 1999 م",
    "publisher": "دار الفكر المعاصر (بيروت - لبنان)، دار الفكر (دمشق - سورية)",
    "source": {
@@ -838,17 +838,22 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 9898
+     "last": 9531
     },
     {
      "file": "02.json",
-     "first": 9899,
-     "last": 19919
+     "first": 9532,
+     "last": 19198
     },
     {
      "file": "03.json",
-     "first": 19920,
-     "last": 30332
+     "first": 19199,
+     "last": 29740
+    },
+    {
+     "file": "04.json",
+     "first": 29741,
+     "last": 30266
     }
    ]
   },
@@ -858,8 +863,8 @@
    "author": "أبو موسى المديني",
    "death_ah": 581,
    "group": "غريب القرآن والحديث",
-   "entries": 2369,
-   "with_root": 2364,
+   "entries": 2553,
+   "with_root": 2549,
    "diacritics_per_letter": 0.36,
    "edition": "الأولى",
    "publisher": null,
@@ -872,7 +877,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2369
+     "last": 2553
     }
    ]
   },
@@ -882,9 +887,9 @@
    "author": "ابن الجوزي",
    "death_ah": 597,
    "group": "غريب الحديث",
-   "entries": 6283,
-   "with_root": 6107,
-   "diacritics_per_letter": 0.33,
+   "entries": 6278,
+   "with_root": 6101,
+   "diacritics_per_letter": 0.32,
    "edition": "الأولى، ١٤٠٥ - ١٩٨٥",
    "publisher": "دار الكتب العلمية - بيروت - لبنان",
    "source": {
@@ -896,7 +901,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 6283
+     "last": 6278
     }
    ]
   },
@@ -906,8 +911,8 @@
    "author": "مجد الدين ابن الأثير",
    "death_ah": 606,
    "group": "غريب الحديث",
-   "entries": 4268,
-   "with_root": 4266,
+   "entries": 4293,
+   "with_root": 4291,
    "diacritics_per_letter": 0.64,
    "edition": null,
    "publisher": "المكتبة العلمية - بيروت، 1399هـ - 1979م",
@@ -920,12 +925,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2124
+     "last": 2136
     },
     {
      "file": "02.json",
-     "first": 2125,
-     "last": 4268
+     "first": 2137,
+     "last": 4293
     }
    ]
   },
@@ -935,9 +940,9 @@
    "author": "ناصر الدين المطرزي",
    "death_ah": 610,
    "group": "مصطلحات",
-   "entries": 2335,
-   "with_root": 2328,
-   "diacritics_per_letter": 0.82,
+   "entries": 2343,
+   "with_root": 2336,
+   "diacritics_per_letter": 0.81,
    "edition": "دون تاريخ",
    "publisher": "دار الكتاب العربي - بيروت",
    "source": {
@@ -949,7 +954,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2335
+     "last": 2343
     }
    ]
   },
@@ -959,9 +964,9 @@
    "author": "رضي الدين الصغاني",
    "death_ah": 650,
    "group": "لغة",
-   "entries": 8762,
-   "with_root": 8761,
-   "diacritics_per_letter": 0.47,
+   "entries": 8829,
+   "with_root": 8828,
+   "diacritics_per_letter": 0.44,
    "edition": null,
    "publisher": "مطبعة دار الكتب، القاهرة - مصر",
    "source": {
@@ -973,17 +978,17 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3769
+     "last": 3811
     },
     {
      "file": "02.json",
-     "first": 3770,
-     "last": 7705
+     "first": 3812,
+     "last": 7762
     },
     {
      "file": "03.json",
-     "first": 7706,
-     "last": 8762
+     "first": 7763,
+     "last": 8829
     }
    ]
   },
@@ -993,8 +998,8 @@
    "author": "رضي الدين الصغاني",
    "death_ah": 650,
    "group": "لغة",
-   "entries": 1554,
-   "with_root": 1554,
+   "entries": 1579,
+   "with_root": 1579,
    "diacritics_per_letter": 0.24,
    "edition": null,
    "publisher": null,
@@ -1007,7 +1012,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1554
+     "last": 1579
     }
    ]
   },
@@ -1017,8 +1022,8 @@
    "author": "زين الدين الرازي",
    "death_ah": 666,
    "group": "لغة",
-   "entries": 3478,
-   "with_root": 3471,
+   "entries": 3485,
+   "with_root": 3478,
    "diacritics_per_letter": 0.84,
    "edition": "الخامسة، 1420هـ / 1999م",
    "publisher": "المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
@@ -1031,7 +1036,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3478
+     "last": 3485
     }
    ]
   },
@@ -1065,9 +1070,9 @@
    "author": "ابن منظور",
    "death_ah": 711,
    "group": "لغة",
-   "entries": 9358,
-   "with_root": 9341,
-   "diacritics_per_letter": 0.65,
+   "entries": 9361,
+   "with_root": 9344,
+   "diacritics_per_letter": 0.64,
    "edition": "الثالثة - 1414 هـ",
    "publisher": "دار صادر - بيروت",
    "source": {
@@ -1084,57 +1089,57 @@
     {
      "file": "02.json",
      "first": 757,
-     "last": 1906
+     "last": 1907
     },
     {
      "file": "03.json",
-     "first": 1907,
-     "last": 2706
+     "first": 1908,
+     "last": 2707
     },
     {
      "file": "04.json",
-     "first": 2707,
-     "last": 3213
+     "first": 2708,
+     "last": 3214
     },
     {
      "file": "05.json",
-     "first": 3214,
-     "last": 4316
+     "first": 3215,
+     "last": 4317
     },
     {
      "file": "06.json",
-     "first": 4317,
-     "last": 5217
+     "first": 4318,
+     "last": 5218
     },
     {
      "file": "07.json",
-     "first": 5218,
-     "last": 6099
+     "first": 5219,
+     "last": 6100
     },
     {
      "file": "08.json",
-     "first": 6100,
-     "last": 6869
+     "first": 6101,
+     "last": 6872
     },
     {
      "file": "09.json",
-     "first": 6870,
-     "last": 7623
+     "first": 6873,
+     "last": 7626
     },
     {
      "file": "10.json",
-     "first": 7624,
-     "last": 8406
+     "first": 7627,
+     "last": 8409
     },
     {
      "file": "11.json",
-     "first": 8407,
-     "last": 8993
+     "first": 8410,
+     "last": 8996
     },
     {
      "file": "12.json",
-     "first": 8994,
-     "last": 9358
+     "first": 8997,
+     "last": 9361
     }
    ]
   },
@@ -1168,8 +1173,8 @@
    "author": "السمين الحلبي",
    "death_ah": 756,
    "group": "غريب القرآن",
-   "entries": 1708,
-   "with_root": 1701,
+   "entries": 1709,
+   "with_root": 1702,
    "diacritics_per_letter": 0.02,
    "edition": "الأولى، 1417 هـ - 1996 م",
    "publisher": "دار الكتب العلمية",
@@ -1182,7 +1187,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1708
+     "last": 1709
     }
    ]
   },
@@ -1192,9 +1197,9 @@
    "author": "أحمد بن محمد الفيومي",
    "death_ah": 770,
    "group": "لغة",
-   "entries": 2942,
-   "with_root": 2937,
-   "diacritics_per_letter": 0.83,
+   "entries": 2949,
+   "with_root": 2944,
+   "diacritics_per_letter": 0.84,
    "edition": null,
    "publisher": "المكتبة العلمية - بيروت",
    "source": {
@@ -1206,12 +1211,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2941
+     "last": 2948
     },
     {
      "file": "02.json",
-     "first": 2942,
-     "last": 2942
+     "first": 2949,
+     "last": 2949
     }
    ]
   },
@@ -1222,7 +1227,7 @@
    "death_ah": 816,
    "group": "مصطلحات",
    "entries": 2083,
-   "with_root": 1954,
+   "with_root": 2060,
    "diacritics_per_letter": 0.02,
    "edition": "الأولى 1403هـ -1983م",
    "publisher": "دار الكتب العلمية بيروت -لبنان",
@@ -1245,9 +1250,9 @@
    "author": "مجد الدين الفيروزآبادي",
    "death_ah": 817,
    "group": "لغة",
-   "entries": 10371,
-   "with_root": 10299,
-   "diacritics_per_letter": 0.53,
+   "entries": 10372,
+   "with_root": 10366,
+   "diacritics_per_letter": 0.52,
    "edition": "الثامنة، 1426 هـ - 2005 م",
    "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
    "source": {
@@ -1259,17 +1264,17 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 4105
+     "last": 4107
     },
     {
      "file": "02.json",
-     "first": 4106,
-     "last": 7882
+     "first": 4108,
+     "last": 7884
     },
     {
      "file": "03.json",
-     "first": 7883,
-     "last": 10371
+     "first": 7885,
+     "last": 10372
     }
    ]
   },
@@ -1280,7 +1285,7 @@
    "death_ah": 817,
    "group": "غريب القرآن",
    "entries": 1047,
-   "with_root": 854,
+   "with_root": 870,
    "diacritics_per_letter": 0.25,
    "edition": null,
    "publisher": "المجلس الأعلى للشئون الإسلامية - لجنة إحياء التراث الإسلامي، القاهرة",
@@ -1308,8 +1313,8 @@
    "author": "محمد طاهر الفتني",
    "death_ah": 986,
    "group": "غريب الحديث",
-   "entries": 5668,
-   "with_root": 5633,
+   "entries": 5981,
+   "with_root": 5938,
    "diacritics_per_letter": 0.0,
    "edition": "الثالثة، 1387 هـ - 1967م",
    "publisher": "مطبعة مجلس دائرة المعارف العثمانية",
@@ -1322,17 +1327,17 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2395
+     "last": 2500
     },
     {
      "file": "02.json",
-     "first": 2396,
-     "last": 4775
+     "first": 2501,
+     "last": 4996
     },
     {
      "file": "03.json",
-     "first": 4776,
-     "last": 5668
+     "first": 4997,
+     "last": 5981
     }
    ]
   },
@@ -1342,8 +1347,8 @@
    "author": "عبد الرؤوف المناوي",
    "death_ah": 1031,
    "group": "مصطلحات",
-   "entries": 2932,
-   "with_root": 2760,
+   "entries": 2943,
+   "with_root": 2924,
    "diacritics_per_letter": 0.01,
    "edition": "الأولى، 1410 هـ - 1990 م",
    "publisher": "عالم الكتب، القاهرة - مصر",
@@ -1356,7 +1361,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2932
+     "last": 2943
     }
    ]
   },
@@ -1366,8 +1371,8 @@
    "author": "أبو البقاء الكفوي",
    "death_ah": 1094,
    "group": "مصطلحات",
-   "entries": 925,
-   "with_root": 865,
+   "entries": 929,
+   "with_root": 909,
    "diacritics_per_letter": 0.36,
    "edition": null,
    "publisher": "مؤسسة الرسالة - بيروت",
@@ -1380,12 +1385,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 851
+     "last": 855
     },
     {
      "file": "02.json",
-     "first": 852,
-     "last": 925
+     "first": 856,
+     "last": 929
     }
    ]
   },
@@ -1396,7 +1401,7 @@
    "death_ah": 1158,
    "group": "مصطلحات",
    "entries": 3214,
-   "with_root": 2962,
+   "with_root": 2996,
    "diacritics_per_letter": 0.03,
    "edition": "الأولى - ١٩٩٦ م.",
    "publisher": "مكتبة لبنان ناشرون - بيروت",
@@ -1425,7 +1430,7 @@
    "death_ah": 1173,
    "group": "مصطلحات",
    "entries": 2823,
-   "with_root": 2721,
+   "with_root": 2748,
    "diacritics_per_letter": 0.37,
    "edition": "الأولى، ١٤٢١ هـ - ٢٠٠٠ م",
    "publisher": "دار الكتب العلمية، بيروت - لبنان",
@@ -1453,9 +1458,9 @@
    "author": "مرتضى الزبيدي",
    "death_ah": 1205,
    "group": "لغة",
-   "entries": 11923,
-   "with_root": 11879,
-   "diacritics_per_letter": 0.58,
+   "entries": 11929,
+   "with_root": 11885,
+   "diacritics_per_letter": 0.57,
    "edition": null,
    "publisher": null,
    "source": {
@@ -1472,72 +1477,72 @@
     {
      "file": "02.json",
      "first": 713,
-     "last": 1675
+     "last": 1676
     },
     {
      "file": "03.json",
-     "first": 1676,
-     "last": 2802
+     "first": 1677,
+     "last": 2806
     },
     {
      "file": "04.json",
-     "first": 2803,
-     "last": 3452
+     "first": 2807,
+     "last": 3457
     },
     {
      "file": "05.json",
-     "first": 3453,
-     "last": 3958
+     "first": 3458,
+     "last": 3963
     },
     {
      "file": "06.json",
-     "first": 3959,
-     "last": 4942
+     "first": 3964,
+     "last": 4947
     },
     {
      "file": "07.json",
-     "first": 4943,
-     "last": 5877
+     "first": 4948,
+     "last": 5882
     },
     {
      "file": "08.json",
-     "first": 5878,
-     "last": 6642
+     "first": 5883,
+     "last": 6647
     },
     {
      "file": "09.json",
-     "first": 6643,
-     "last": 7345
+     "first": 6648,
+     "last": 7350
     },
     {
      "file": "10.json",
-     "first": 7346,
-     "last": 8203
+     "first": 7351,
+     "last": 8208
     },
     {
      "file": "11.json",
-     "first": 8204,
-     "last": 9004
+     "first": 8209,
+     "last": 9009
     },
     {
      "file": "12.json",
-     "first": 9005,
-     "last": 9800
+     "first": 9010,
+     "last": 9805
     },
     {
      "file": "13.json",
-     "first": 9801,
-     "last": 10750
+     "first": 9806,
+     "last": 10755
     },
     {
      "file": "14.json",
-     "first": 10751,
-     "last": 11587
+     "first": 10756,
+     "last": 11592
     },
     {
      "file": "15.json",
-     "first": 11588,
-     "last": 11923
+     "first": 11593,
+     "last": 11929
     }
    ]
   },
@@ -1547,9 +1552,9 @@
    "author": "أحمد تيمور باشا",
    "death_ah": 1348,
    "group": "عامية",
-   "entries": 3885,
-   "with_root": 3104,
-   "diacritics_per_letter": 0.03,
+   "entries": 3889,
+   "with_root": 3141,
+   "diacritics_per_letter": 0.02,
    "edition": "الثانية، 1422 هـ - 2002 م",
    "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
    "source": {
@@ -1561,7 +1566,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3885
+     "last": 3889
     }
    ]
   }

@@ -4,8 +4,8 @@
  "author": "أبو منصور الأزهري",
  "death_ah": 370,
  "group": "لغة",
- "entries": 7308,
- "with_root": 7290,
+ "entries": 7309,
+ "with_root": 7291,
  "diacritics_per_letter": 0.45,
  "edition": "الأولى، 2001م",
  "publisher": "دار إحياء التراث العربي - بيروت",
@@ -33,12 +33,12 @@
   {
    "file": "04.json",
    "first": 4835,
-   "last": 6476
+   "last": 6477
   },
   {
    "file": "05.json",
-   "first": 6477,
-   "last": 7308
+   "first": 6478,
+   "last": 7309
   }
  ]
 }

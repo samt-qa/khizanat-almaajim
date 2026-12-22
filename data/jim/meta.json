@@ -4,8 +4,8 @@
  "author": "أبو عمرو الشيباني",
  "death_ah": 206,
  "group": "لغة",
- "entries": 9799,
- "with_root": 9253,
+ "entries": 9800,
+ "with_root": 9256,
  "diacritics_per_letter": 0.23,
  "edition": "١٣٩٤ هـ - ١٩٧٤ م",
  "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 9799
+   "last": 9800
   }
  ]
 }
