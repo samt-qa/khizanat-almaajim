@@ -7,7 +7,7 @@
 <!-- badges -->
 ![Dictionaries](https://img.shields.io/badge/dictionaries-53-8A1538)
 ![Entries](https://img.shields.io/badge/entries-250%2C796-8A1538)
-![Roots](https://img.shields.io/badge/roots-15%2C515-8A1538)
+![Roots](https://img.shields.io/badge/roots-15%2C514-8A1538)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-5C0E26)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-5C0E26)](LICENSE-DATA.md)
 <!-- /badges -->
@@ -23,7 +23,7 @@
 لكل معجم ترتيبه: هذا على أوائل الأصول، وذاك على أواخرها، وآخر على مخارج الحروف. هنا يجتمع الكل في بنية واحدة، وتصل إلى المادة بجذرها أينما كانت.
 
 <!-- summary -->
-**53 معجمًا، و250,796 مدخلًا، و15,515 جذرًا.**
+**53 معجمًا، و250,796 مدخلًا، و15,514 جذرًا.**
 <!-- /summary -->
 
 مثال ذلك جذر **صبر**:
