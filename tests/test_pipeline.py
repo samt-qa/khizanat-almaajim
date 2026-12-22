@@ -78,6 +78,14 @@ class Data(unittest.TestCase):
             missing = {'lisan', 'taj', 'sihah', 'mufradat', 'qamus', 'umda'} - set(roots[root])
             self.assertFalse(missing, root)
 
+    def test_articles_once_buried(self):
+        """Articles whose head the source prints badly: each was hidden in the one before it until tools/heads_fix.json or a new parser."""
+        roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
+        for book, words in {'sihah': 'شدن كرك', 'lisan': 'جلنبلق ضيج طرق حلل صقل', 'taj': 'مثل صبغ هذب مضر أفق أمم وفي سعي ظأف',
+                            'tahdhib': 'فدم قلت شمم بوم لهو دنو وقي فوج صوب ريب برهن سدس'}.items():
+            for root in words.split():
+                self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
+
 
 if __name__ == '__main__':
     unittest.main()

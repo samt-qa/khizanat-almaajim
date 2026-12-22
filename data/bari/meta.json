@@ -4,8 +4,8 @@
  "author": "أبو علي القالي",
  "death_ah": 356,
  "group": "لغة",
- "entries": 749,
- "with_root": 742,
+ "entries": 746,
+ "with_root": 739,
  "diacritics_per_letter": 0.03,
  "edition": "الأولى، ١٩٧٥ م",
  "publisher": "مكتبة النهضة بغداد - دار الحضارة العربية بيروت",
@@ -18,7 +18,7 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 749
+   "last": 746
   }
  ]
 }

@@ -331,6 +331,43 @@ def siblings(entries, text):
         e['also'] = [*e.get('also', ()), *(k for k in more if k[2] == 'ا' or k in known)]
 
 
+TALK = r'(?:أبو|ثعلب|الليث|عمرو|ابن|الأصمعي|الأصعمي|الفراء|شمر|المازني|وحكى|وروى|روى|وقال|قال|أبي|الأموي|في|وفي|و|وكذلك|وبلد|ورجل|رجل|وامرأة|ناقة|وناقة|كبش|أفعى|يقال|حدثنا|سمعت|أخبرنا|ما|وما|وحكي)'
+
+
+def fives(p, at, a, b, chapter):
+    """The chapters of five-letter words have no headings: the edition brackets each word where it is explained."""
+    plainer = {'اسلنطاح': 'سلنطح', 'الاسلنطاح': 'سلنطح', 'مقرنشع': 'قرنشع', 'محرنفش': 'حرنفش', 'مدرنفق': 'درنفق', 'درنفقا': 'درنفق', 'دلنفقا': 'دلنفق', 'قرعبلانة': 'قرعبل'}
+    index = json.loads((parsers.Path(__file__).resolve().parent.parent / 'data' / 'roots.json').read_text(encoding='utf-8'))
+    run, seen = [], set()
+    for m in re.finditer(r'\(((?:ال|وال)?)([ء-ي]{4,10})\)(?= ?[:،]| )', p[a:b]):
+        word = m[2]
+        if word in ('النوادر', 'نوادره', 'النوادر', 'مشنق') or m[1] + word in ('النوادر',) or re.search(r'(?:وأما|مثل|لوافد) $', p[a + m.start() - 6:a + m.start()]):
+            continue
+        root = re.sub('ة$', '', word)
+        root = plainer.get(word, root)
+        root = root[1:] if root[0] == 'ا' and len(root) == 6 else root
+        short = root[:2] + root[3:]                           # اقرنشع stands under قرشع in the other dictionaries
+        if len(root) == 5 and root[2] == 'ن' and len({'lisan', 'qamus', 'taj'} & set(index.get(short, ()))) > 1:
+            root = short
+        if run and p[run[-1][1]:a + m.start()].strip() == 'و':
+            run[-1][3].append(root)
+            run[-1][1] = a + m.end()
+            seen.add(root)
+            continue
+        if root in seen or re.search(r'(?:وأما|مثل) \([ء-ي]+\) و $', p[a + m.start() - 30:a + m.start()]):
+            continue
+        seen.add(root)
+        start = a + m.start()
+        lead = re.search(rf'(?:(?<=[.؟!:] )|(?<= )(?=(?:وقال|قال|أبو عبيد|أبو|ثعلب|عمرو|وروى) )){TALK}(?: [ء-ي]+){{0,7}}:? (?:و )?$|(?<= )و $', p[max(a, start - 70):start])
+        run.append([start - (len(lead[0]) if lead else 0), a + m.end(), m[1].lstrip('و') + word, [root]])
+    for start, _, word, roots in run:
+        e = parsers.entry(at[start], at[start], word, roots[0], chapter)
+        e['inferred'] = True
+        if roots[1:]:
+            e['also'] = roots[1:]
+        yield e
+
+
 def tahdhib(book):
     yield from siblings(sorted(articles(book), key=lambda e: (e['start'], e['head'] is not None)), book.text)
 
@@ -352,8 +389,11 @@ def articles(book):
         found[start] = (m.group().strip('() '), parsers.entry(start, start, None, None, m.group().strip('() ')))
     closing = min((x for x in found if x > at[last] + 20), default=at[-1])
     sections = sorted(found)
-    for a in sections:
+    for a, b in zip(sections, sections[1:] + [closing]):
         yield found[a][1]
+        i, j = bisect.bisect_left(at, a), bisect.bisect_left(at, b)
+        if re.match(r'\W*باب (?:ال)?خماسي (?:من )?حرف (?:العين|الحاء|القاف)', p[i:i + 40]):
+            yield from fives(p, at, i, j, found[a][0])
     done = set()
     for run, end, here, _, _ in sorted([*heads(book, plain), *alone(p)], key=lambda x: x[1]):
         start = run[0][0]

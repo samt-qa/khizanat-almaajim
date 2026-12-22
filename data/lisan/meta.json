@@ -4,8 +4,8 @@
  "author": "ابن منظور",
  "death_ah": 711,
  "group": "لغة",
- "entries": 9253,
- "with_root": 9233,
+ "entries": 9358,
+ "with_root": 9341,
  "diacritics_per_letter": 0.65,
  "edition": "الثالثة - 1414 هـ",
  "publisher": "دار صادر - بيروت",
@@ -18,62 +18,62 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 745
+   "last": 756
   },
   {
    "file": "02.json",
-   "first": 746,
-   "last": 1879
+   "first": 757,
+   "last": 1906
   },
   {
    "file": "03.json",
-   "first": 1880,
-   "last": 2675
+   "first": 1907,
+   "last": 2706
   },
   {
    "file": "04.json",
-   "first": 2676,
-   "last": 3179
+   "first": 2707,
+   "last": 3213
   },
   {
    "file": "05.json",
-   "first": 3180,
-   "last": 4269
+   "first": 3214,
+   "last": 4316
   },
   {
    "file": "06.json",
-   "first": 4270,
-   "last": 5158
+   "first": 4317,
+   "last": 5217
   },
   {
    "file": "07.json",
-   "first": 5159,
-   "last": 6020
+   "first": 5218,
+   "last": 6099
   },
   {
    "file": "08.json",
-   "first": 6021,
-   "last": 6783
+   "first": 6100,
+   "last": 6869
   },
   {
    "file": "09.json",
-   "first": 6784,
-   "last": 7530
+   "first": 6870,
+   "last": 7623
   },
   {
    "file": "10.json",
-   "first": 7531,
-   "last": 8318
+   "first": 7624,
+   "last": 8406
   },
   {
    "file": "11.json",
-   "first": 8319,
-   "last": 8897
+   "first": 8407,
+   "last": 8993
   },
   {
    "file": "12.json",
-   "first": 8898,
-   "last": 9253
+   "first": 8994,
+   "last": 9358
   }
  ]
 }

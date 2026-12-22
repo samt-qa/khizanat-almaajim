@@ -4,9 +4,9 @@
  "author": "إسماعيل بن حماد الجوهري",
  "death_ah": 393,
  "group": "لغة",
- "entries": 5617,
- "with_root": 5613,
- "diacritics_per_letter": 0.16,
+ "entries": 5653,
+ "with_root": 5650,
+ "diacritics_per_letter": 0.15,
  "edition": "الرابعة 1407 هـ‍ - 1987 م",
  "publisher": "دار العلم للملايين - بيروت",
  "source": {
@@ -18,12 +18,12 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3696
+   "last": 3703
   },
   {
    "file": "02.json",
-   "first": 3697,
-   "last": 5617
+   "first": 3704,
+   "last": 5653
   }
  ]
 }

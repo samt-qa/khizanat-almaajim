@@ -2,9 +2,13 @@
 import json
 import re
 from collections import defaultdict
+from pathlib import Path
 
 from arabic import HAMZA, WEAK, letters, root_key, same_letter
 
+# word heads whose root the reckoning below gets wrong: {dictionary: {head: root, or null for none}}
+FIX = json.loads(Path(__file__).with_name('root_fix.json').read_text(encoding='utf-8'))
+DATA_ROOTS = Path(__file__).resolve().parent.parent / 'data' / 'roots.json'
 EXPLICIT = ('lisan', 'taj', 'sihah', 'muhkam', 'maqayis', 'mukhtar', 'takmila', 'nihaya', 'asas', 'ubab', 'misbah')
 INFER = ('taj', 'qamus', 'shams', 'basair', 'tarifat', 'tawqif', 'kulliyyat', 'taymur', 'tuhfa', 'mufradat', 'dustur', 'kashshaf')
 
@@ -17,8 +21,7 @@ def attested(results, data):
         entries = results[bid][1] if bid in results else [
             e for f in sorted((data / bid).glob('[0-9]*.json')) for e in json.loads(f.read_text(encoding='utf-8'))]
         for e in entries:
-            if e['root']:
-                k = root_key(e['root'])
+            for k in map(root_key, filter(None, (e['root'], *(e.get('root_also') or ())))):
                 if 3 <= len(k) <= 6:
                     seen[k].add(bid)
     return sorted(k for k, v in seen.items() if len(v) >= 2 or len(k) > 3)
@@ -136,6 +139,11 @@ def infer_book(bid, entries, known):
                     index[c].append(r)
     for e in entries:
         if e['root'] or e.get('section') or re.match('سورة |ذكر ', e['head']):
+            continue
+        if letters(e['head']) in FIX.get(bid, ()):
+            root = FIX[bid][letters(e['head'])]
+            if root:
+                e.update(root=root, root_inferred=True)
             continue
         head = re.split(r'[\s:،]', re.sub(r'^\W+', '', e['head']))[0]
         hint = tuple(e.get('_hint') or ()) + (None, None, None, None)

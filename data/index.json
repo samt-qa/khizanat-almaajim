@@ -1,7 +1,7 @@
 {
  "dictionaries": 53,
- "entries": 250466,
- "roots": 15482,
+ "entries": 250796,
+ "roots": 15515,
  "books": [
   {
    "id": "ayn",
@@ -39,7 +39,7 @@
    "death_ah": 206,
    "group": "لغة",
    "entries": 9799,
-   "with_root": 9250,
+   "with_root": 9253,
    "diacritics_per_letter": 0.23,
    "edition": "١٣٩٤ هـ - ١٩٧٤ م",
    "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
@@ -293,8 +293,8 @@
    "author": "أبو علي القالي",
    "death_ah": 356,
    "group": "لغة",
-   "entries": 749,
-   "with_root": 742,
+   "entries": 746,
+   "with_root": 739,
    "diacritics_per_letter": 0.03,
    "edition": "الأولى، ١٩٧٥ م",
    "publisher": "مكتبة النهضة بغداد - دار الحضارة العربية بيروت",
@@ -307,7 +307,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 749
+     "last": 746
     }
    ]
   },
@@ -317,8 +317,8 @@
    "author": "أبو منصور الأزهري",
    "death_ah": 370,
    "group": "لغة",
-   "entries": 7188,
-   "with_root": 7162,
+   "entries": 7308,
+   "with_root": 7290,
    "diacritics_per_letter": 0.45,
    "edition": "الأولى، 2001م",
    "publisher": "دار إحياء التراث العربي - بيروت",
@@ -331,27 +331,27 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 1365
+     "last": 1415
     },
     {
      "file": "02.json",
-     "first": 1366,
-     "last": 3001
+     "first": 1416,
+     "last": 3090
     },
     {
      "file": "03.json",
-     "first": 3002,
-     "last": 4750
+     "first": 3091,
+     "last": 4834
     },
     {
      "file": "04.json",
-     "first": 4751,
-     "last": 6366
+     "first": 4835,
+     "last": 6476
     },
     {
      "file": "05.json",
-     "first": 6367,
-     "last": 7188
+     "first": 6477,
+     "last": 7308
     }
    ]
   },
@@ -414,9 +414,9 @@
    "author": "إسماعيل بن حماد الجوهري",
    "death_ah": 393,
    "group": "لغة",
-   "entries": 5617,
-   "with_root": 5613,
-   "diacritics_per_letter": 0.16,
+   "entries": 5653,
+   "with_root": 5650,
+   "diacritics_per_letter": 0.15,
    "edition": "الرابعة 1407 هـ‍ - 1987 م",
    "publisher": "دار العلم للملايين - بيروت",
    "source": {
@@ -428,12 +428,12 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 3696
+     "last": 3703
     },
     {
      "file": "02.json",
-     "first": 3697,
-     "last": 5617
+     "first": 3704,
+     "last": 5653
     }
    ]
   },
@@ -671,7 +671,7 @@
    "death_ah": 515,
    "group": "لغة",
    "entries": 5927,
-   "with_root": 5806,
+   "with_root": 5805,
    "diacritics_per_letter": 0.12,
    "edition": "الأولى ١٤٠٣هـ -١٩٨٣م",
    "publisher": "عالم الكتب",
@@ -1065,8 +1065,8 @@
    "author": "ابن منظور",
    "death_ah": 711,
    "group": "لغة",
-   "entries": 9253,
-   "with_root": 9233,
+   "entries": 9358,
+   "with_root": 9341,
    "diacritics_per_letter": 0.65,
    "edition": "الثالثة - 1414 هـ",
    "publisher": "دار صادر - بيروت",
@@ -1079,62 +1079,62 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 745
+     "last": 756
     },
     {
      "file": "02.json",
-     "first": 746,
-     "last": 1879
+     "first": 757,
+     "last": 1906
     },
     {
      "file": "03.json",
-     "first": 1880,
-     "last": 2675
+     "first": 1907,
+     "last": 2706
     },
     {
      "file": "04.json",
-     "first": 2676,
-     "last": 3179
+     "first": 2707,
+     "last": 3213
     },
     {
      "file": "05.json",
-     "first": 3180,
-     "last": 4269
+     "first": 3214,
+     "last": 4316
     },
     {
      "file": "06.json",
-     "first": 4270,
-     "last": 5158
+     "first": 4317,
+     "last": 5217
     },
     {
      "file": "07.json",
-     "first": 5159,
-     "last": 6020
+     "first": 5218,
+     "last": 6099
     },
     {
      "file": "08.json",
-     "first": 6021,
-     "last": 6783
+     "first": 6100,
+     "last": 6869
     },
     {
      "file": "09.json",
-     "first": 6784,
-     "last": 7530
+     "first": 6870,
+     "last": 7623
     },
     {
      "file": "10.json",
-     "first": 7531,
-     "last": 8318
+     "first": 7624,
+     "last": 8406
     },
     {
      "file": "11.json",
-     "first": 8319,
-     "last": 8897
+     "first": 8407,
+     "last": 8993
     },
     {
      "file": "12.json",
-     "first": 8898,
-     "last": 9253
+     "first": 8994,
+     "last": 9358
     }
    ]
   },
@@ -1246,7 +1246,7 @@
    "death_ah": 817,
    "group": "لغة",
    "entries": 10371,
-   "with_root": 10297,
+   "with_root": 10299,
    "diacritics_per_letter": 0.53,
    "edition": "الثامنة، 1426 هـ - 2005 م",
    "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
@@ -1343,7 +1343,7 @@
    "death_ah": 1031,
    "group": "مصطلحات",
    "entries": 2932,
-   "with_root": 2761,
+   "with_root": 2760,
    "diacritics_per_letter": 0.01,
    "edition": "الأولى، 1410 هـ - 1990 م",
    "publisher": "عالم الكتب، القاهرة - مصر",
@@ -1453,8 +1453,8 @@
    "author": "مرتضى الزبيدي",
    "death_ah": 1205,
    "group": "لغة",
-   "entries": 11851,
-   "with_root": 11796,
+   "entries": 11923,
+   "with_root": 11879,
    "diacritics_per_letter": 0.58,
    "edition": null,
    "publisher": null,
@@ -1467,77 +1467,77 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 710
+     "last": 712
     },
     {
      "file": "02.json",
-     "first": 711,
-     "last": 1672
+     "first": 713,
+     "last": 1675
     },
     {
      "file": "03.json",
-     "first": 1673,
-     "last": 2800
+     "first": 1676,
+     "last": 2802
     },
     {
      "file": "04.json",
-     "first": 2801,
-     "last": 3451
+     "first": 2803,
+     "last": 3452
     },
     {
      "file": "05.json",
-     "first": 3452,
+     "first": 3453,
      "last": 3958
     },
     {
      "file": "06.json",
      "first": 3959,
-     "last": 4933
+     "last": 4942
     },
     {
      "file": "07.json",
-     "first": 4934,
-     "last": 5870
+     "first": 4943,
+     "last": 5877
     },
     {
      "file": "08.json",
-     "first": 5871,
-     "last": 6634
+     "first": 5878,
+     "last": 6642
     },
     {
      "file": "09.json",
-     "first": 6635,
-     "last": 7331
+     "first": 6643,
+     "last": 7345
     },
     {
      "file": "10.json",
-     "first": 7332,
-     "last": 8181
+     "first": 7346,
+     "last": 8203
     },
     {
      "file": "11.json",
-     "first": 8182,
-     "last": 8981
+     "first": 8204,
+     "last": 9004
     },
     {
      "file": "12.json",
-     "first": 8982,
-     "last": 9764
+     "first": 9005,
+     "last": 9800
     },
     {
      "file": "13.json",
-     "first": 9765,
-     "last": 10705
+     "first": 9801,
+     "last": 10750
     },
     {
      "file": "14.json",
-     "first": 10706,
-     "last": 11521
+     "first": 10751,
+     "last": 11587
     },
     {
      "file": "15.json",
-     "first": 11522,
-     "last": 11851
+     "first": 11588,
+     "last": 11923
     }
    ]
   },
@@ -1548,7 +1548,7 @@
    "death_ah": 1348,
    "group": "عامية",
    "entries": 3885,
-   "with_root": 3102,
+   "with_root": 3104,
    "diacritics_per_letter": 0.03,
    "edition": "الثانية، 1422 هـ - 2002 م",
    "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",

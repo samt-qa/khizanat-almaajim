@@ -21,6 +21,7 @@ from catalog import BOOKS
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / '.cache' / 'pages'
+FIX = json.loads((ROOT / 'tools' / 'heads_fix.json').read_text(encoding='utf-8'))
 DATA = ROOT / 'data'
 PART_BYTES = 4_000_000
 EDITOR = r'(مراجع التحقيق|فهارس الكتاب|فهرس الموضوعات|مقدمة المحقق|نماذج المخطوطات)'
@@ -41,6 +42,75 @@ def number(x):
         return None
 
 
+def twins(a, b):
+    """Do two neighbouring heads differ by one letter only?"""
+    a, b = root_key(a), root_key(b)
+    return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 1
+
+
+def correct(book, raw, table):
+    """Hand corrections of misprinted heads: tools/heads_fix.json, whose use docs/BUILD.md explains."""
+    out, used = [], set()
+    for e in raw:
+        opening = letters(book.text[e['body']:e['body'] + 200])
+        for i, (head, start, new) in enumerate(table['fix']):
+            if e['head'] and letters(e['head']) == letters(head) and opening.startswith(start):
+                used.add(i)
+                if new == '-':            # the publisher's words
+                    out.append(dict(e, cut=True))
+                elif new == '':           # the introduction of a chapter
+                    out.append(dict(e, head=None, root=None, body=e['start']))
+                elif new:                 # one head, or several that share the article
+                    first, *more = new.split()
+                    out.append(dict(e, head='، '.join([first, *more]), root=first, exact=True, **({'also': more} if more else {})))
+                break
+        else:
+            out.append(e)
+    left = [x for i, x in enumerate(table['fix']) if i not in used]
+    soft = r'[\u064b-\u0652\u0640\u2028\u200c\s:،؛;.…\-\d\[\]()"“”«»]*'
+    for mark, start, new in table['add']:
+        first = soft.join(map(re.escape, mark[1:])) + r'[\u064b-\u0652\u2028\s:)\]]*(?=[(]*' + soft if mark[:1] == '~' else re.escape(mark) + soft + '(?='
+        found = [m for m in re.finditer(first + soft.join(map(re.escape, start)) + ')', book.text)
+                 if mark[:1] not in ('', '~') or not re.match(r'[ء-ي\u064b-\u0652]', book.text[m.start() - 1:m.start()])]
+        if len(found) != 1:
+            left.append([mark, start, new, len(found)])
+            continue
+        a, b = found[0].span() if mark else (found[0].end(),) * 2
+        near = max((e for e in out if e['start'] <= a), key=lambda e: e['start'], default={})
+        if near.get('head') and near['start'] <= a <= near['body']:
+            left.append([mark, start, new, 'already a head'])
+            continue
+        out.append(dict(parsers.entry(a, b, new, new, near.get('chapter')), exact=True))
+    for head, start, new in table.get('also', ()):       # other roots that the article explains
+        found = [e for e in out if e['head'] and letters(e['head']) == letters(head) and letters(book.text[e['body']:e['body'] + 200]).startswith(start)]
+        if len(found) != 1:
+            left.append([head, start, new, len(found)])
+        for e in found:
+            e['also'] = [*(e.get('also') or ()), *(r for r in new.split() if r not in (e.get('also') or ()))]
+    if left:
+        print('heads_fix: nothing done for', left)
+    return out
+
+
+def restore(pages, passages):
+    """Put back passages that the source lost, taken from another copy of the book. Each names the words around it."""
+    out, todo = [], {(p['vol'], p['page']): p for p in passages}
+    for vol, page, text, notes in pages:
+        p = todo.pop((number(vol), number(page)), None)
+        if not p:
+            out.append((vol, page, text, notes))
+            continue
+        a = text.index(p['after']) + len(p['after'])
+        b = text.index(p['before'], a) if p['before'] else len(text)
+        kind = type(page)
+        out += [(vol, page, text[:a], notes), (vol, kind(p['lost'][0]), p['text'], False)]
+        if text[b:].strip():
+            out.append((vol, kind(p['lost'][1]), text[b:], notes))
+    if todo:
+        raise ValueError(f'no page for {list(todo)}')
+    return out
+
+
 def parse(bid):
     sid, _, title, author, death, group, parser, opts = BOOKS[bid]
     pages, meta = [], {}
@@ -51,10 +121,12 @@ def parse(bid):
                 meta = p['meta']
                 continue
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
+    if 'missing' in opts:
+        pages = restore(pages, json.loads((ROOT / 'tools' / opts['missing']).read_text(encoding='utf-8')))
     drop = opts.get('drop')
     book = parsers.Book(pages, drop)
     fn = getattr(parsers, parser, None) or getattr(importlib.import_module('parser_' + parser), parser)
-    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue')}
+    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue', 'missing', 'pairs')}
     lo, hi = 0, len(book.text)
     if 'from' in opts:
         lo = re.search(r'\u200c \u200c *' + re.escape(opts['from']), book.text).start()
@@ -63,6 +135,8 @@ def parse(bid):
     raw = [e for e in fn(book, **keep) if lo <= e['start'] < hi]
     if 'rescue' in opts:
         raw = parsers.rescue(book, raw, *opts['rescue'])
+    if bid in FIX:
+        raw = correct(book, raw, FIX[bid])
     raw.sort(key=lambda e: (e['start'], e['head'] is not None))
     entries, first = [], None
     dropped = 0
@@ -70,6 +144,8 @@ def parse(bid):
         end = raw[i + 1]['start'] if i + 1 < len(raw) else hi
         end = max(end, e['body'])
         text = tidy(book.text[e['body']:end])
+        if e.get('cut'):
+            continue
         if e['head'] and re.match(EDITOR, e['head'] + ' ' + text[:40]):
             continue
         if e['head'] is None:
@@ -93,6 +169,12 @@ def parse(bid):
         if prev and prev['root'] and not prev['text'] and not e.get('section') and spelled(prev['root'], e['head']):
             same = root_key(prev['root']) == root_key(e['root'] or '')
             prev['text'] = e['text'] if same else f"{e['head']}: {e['text']}"
+            continue
+        if opts.get('pairs') and prev and prev['root'] and e['root'] and letters(prev['text']) in ('', 'و') and twins(prev['root'], e['root']):
+            if root_key(prev['root']) != root_key(e['root']):       # 'عضفج، | عضنج' are two heads of one article
+                e['root_also'] = (prev.get('root_also') or []) + [prev['root']] + (e.get('root_also') or [])
+                e['head'] = prev['head'] + '، ' + e['head']
+            merged[-1] = e
             continue
         if parser == 'jamhara' and not e['text']:
             continue                       # '(ج ر ه)' only announces the permutations that follow

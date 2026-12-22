@@ -74,7 +74,7 @@ def repair_marks(text):
     'سَيَ|دْخُلُ ونَ' : restore the word, then mark the real, unvowelled heading on that page.
     """
     out = text
-    for m in reversed(list(re.finditer(rf'(?<={W})\u200c \u200c ?({W}+)( ?)({W}*)', text))):
+    for m in reversed(list(re.finditer(rf'(?<={W})(?<! [\u064b-\u0652])\u200c \u200c ?({W}+)( ?)({W}*)', text))):
         title = letters(m.group(1))
         before = out[:m.start()]
         after = out[m.end():]
