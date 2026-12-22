@@ -11,6 +11,7 @@ pip install pyarrow
 python tools/fetch_shamela.py          # ينزّل نحو 1.2 غيغابايت إلى .cache/
 python tools/fetch_turath.py           # الكتب المأخوذة من تراث، وما نقص من صفحات التوقيف
 python tools/build.py                  # كل المعاجم، أو: build.py lisan taj
+python tools/build_site.py             # فهرس صفحة البحث، بعد كل بناء
 python tools/validate.py               # فحص البنية والفهارس
 python -m unittest discover tests      # اختبارات الأدوات
 ```
@@ -27,6 +28,7 @@ python -m unittest discover tests      # اختبارات الأدوات
 | `tools/roots.py` و`tools/arabic.py` | توحيد الجذور واستنتاجها، ومعالجة الحروف |
 | `tools/build.py` | يكتب `data` ويحدّث الجداول في README و`docs/SOURCES.md` |
 | `tools/validate.py` | الفحص |
+| `tools/build_site.py` | فهرس صفحة البحث (`index.html` و`site`): موضع كل جذر داخل الملفات، والكلمات وجذورها |
 | `tools/fetch_shamela.py` | تنزيل النصوص من المصدر |
 | `tools/fetch_turath.py` | تنزيل الكتب المأخوذة من تراث |
 | `tools/import_epub.py` | قراءة معجم من EPUB، وشرحه في [EPUB.md](EPUB.md) |

@@ -43,6 +43,10 @@
 - **بلا إنترنت إن شئت:** أمر واحد يبني قاعدة SQLite فيها بحث نصي يتجاهل التشكيل والهمزات.
 - **قابل لإعادة البناء:** كل ما في `data` تُنتجه الأدوات في `tools`، ويمكن استبدال نص أي معجم بنسخة EPUB أفضل.
 
+## صفحة البحث
+
+**[samt-qa.github.io/khizanat-almaajim](https://samt-qa.github.io/khizanat-almaajim/)**: اكتب كلمة أو جذرًا فترى شرحه في كل المعاجم، من الأقدم إلى الأحدث، مع المجلد والصفحة. تعمل الصفحة بلا خادم، وتقرأ من `data` المدخل المطلوب وحده.
+
 ## المعاجم
 
 <!-- dictionaries -->
@@ -190,6 +194,7 @@ SELECT book, head, text FROM entries WHERE root = 'صبر';
 | [`docs/SOURCES.md`](docs/SOURCES.md) | مصدر كل كتاب وطبعته وحقوقه |
 | [`docs/BUILD.md`](docs/BUILD.md) | إعادة البناء، وفهرس جذور القرآن |
 | [`docs/EPUB.md`](docs/EPUB.md) | إضافة معجم أو تحسينه من EPUB، والكتب المطلوبة |
+| [`index.html`](index.html) و[`site`](site) | صفحة البحث وفهرسها وخطوطها (الخطوط برخصة OFL) |
 | [`tools`](tools) و[`tests`](tests) | أدوات البناء والفحص، واختباراتها |
 
 ## قبل أن تعتمد عليها
