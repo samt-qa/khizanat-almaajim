@@ -1,0 +1,24 @@
+{
+ "id": "mukhtar",
+ "title": "مختار الصحاح",
+ "author": "زين الدين الرازي",
+ "death_ah": 666,
+ "group": "لغة",
+ "entries": 3478,
+ "with_root": 3471,
+ "diacritics_per_letter": 0.84,
+ "edition": "الخامسة، 1420هـ / 1999م",
+ "publisher": "المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 23193,
+  "url": "https://shamela.ws/book/23193"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3478
+  }
+ ]
+}

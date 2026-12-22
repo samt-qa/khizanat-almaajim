@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Khizanat al-Maajim: classical Arabic dictionaries as structured JSON"
+authors:
+  - name: "samt-qa"
+repository-code: "https://github.com/samt-qa/khizanat-almaajim"
+license: CC-BY-4.0
+keywords:
+  - arabic
+  - dictionary
+  - lexicography
+  - arabic-nlp
+  - dataset
+  - quran
+abstract: >-
+  Classical Arabic dictionaries, extracted from al-Maktaba al-Shamela and
+  divided into entries that share one normalised root index, with the volume
+  and page of each entry in the cited edition.

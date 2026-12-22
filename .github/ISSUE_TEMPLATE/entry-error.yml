@@ -1,0 +1,34 @@
+name: خطأ في مدخل / Entry error
+description: جذر غير صحيح، أو مواد ملتحمة، أو خطأ في النص
+title: "[خطأ] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: معرّف المدخل / Entry id
+      placeholder: lisan-2942
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع الخطأ / Kind
+      options:
+        - جذر غير صحيح / Wrong root
+        - مادتان ملتحمتان / Two entries merged
+        - مادة مقسومة / Entry split
+        - خطأ في النص / Text error
+        - غير ذلك / Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: الموجود والصواب / Current and correct
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: الدليل / Evidence
+      description: لأخطاء النص. الطبعة والمجلد والصفحة

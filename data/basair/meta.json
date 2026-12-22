@@ -1,0 +1,29 @@
+{
+ "id": "basair",
+ "title": "بصائر ذوي التمييز في لطائف الكتاب العزيز",
+ "author": "مجد الدين الفيروزآبادي",
+ "death_ah": 817,
+ "group": "غريب القرآن",
+ "entries": 1047,
+ "with_root": 854,
+ "diacritics_per_letter": 0.25,
+ "edition": null,
+ "publisher": "المجلس الأعلى للشئون الإسلامية - لجنة إحياء التراث الإسلامي، القاهرة",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 9856,
+  "url": "https://shamela.ws/book/9856"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1007
+  },
+  {
+   "file": "02.json",
+   "first": 1008,
+   "last": 1047
+  }
+ ]
+}

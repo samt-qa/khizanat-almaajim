@@ -1,0 +1,29 @@
+{
+ "id": "muhit",
+ "title": "المحيط في اللغة",
+ "author": "الصاحب بن عباد",
+ "death_ah": 385,
+ "group": "لغة",
+ "entries": 5370,
+ "with_root": 5129,
+ "diacritics_per_letter": 0.57,
+ "edition": "الأولى، 1414 هـ - 1994 م",
+ "publisher": "عالم الكتب، بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 83,
+  "url": "https://shamela.ws/book/83"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3453
+  },
+  {
+   "file": "02.json",
+   "first": 3454,
+   "last": 5370
+  }
+ ]
+}

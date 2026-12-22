@@ -1,0 +1,39 @@
+{
+ "id": "muhkam",
+ "title": "المحكم والمحيط الأعظم",
+ "author": "ابن سيده",
+ "death_ah": 458,
+ "group": "لغة",
+ "entries": 6289,
+ "with_root": 6111,
+ "diacritics_per_letter": 0.41,
+ "edition": "الأولى، 1421 هـ - 2000 م",
+ "publisher": "دار الكتب العلمية - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 9757,
+  "url": "https://shamela.ws/book/9757"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1409
+  },
+  {
+   "file": "02.json",
+   "first": 1410,
+   "last": 3561
+  },
+  {
+   "file": "03.json",
+   "first": 3562,
+   "last": 5536
+  },
+  {
+   "file": "04.json",
+   "first": 5537,
+   "last": 6289
+  }
+ ]
+}

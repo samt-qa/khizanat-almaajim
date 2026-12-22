@@ -1,0 +1,24 @@
+{
+ "id": "tuhfa",
+ "title": "تحفة الأريب بما في القرآن من الغريب",
+ "author": "أبو حيان الأندلسي",
+ "death_ah": 745,
+ "group": "غريب القرآن",
+ "entries": 1136,
+ "with_root": 1136,
+ "diacritics_per_letter": 0.01,
+ "edition": "الأولى، 1403هـ - 1983م",
+ "publisher": "المكتب الإسلامي",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 13304,
+  "url": "https://shamela.ws/book/13304"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1136
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "bihar",
+ "title": "مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار",
+ "author": "محمد طاهر الفتني",
+ "death_ah": 986,
+ "group": "غريب الحديث",
+ "entries": 5668,
+ "with_root": 5633,
+ "diacritics_per_letter": 0.0,
+ "edition": "الثالثة، 1387 هـ - 1967م",
+ "publisher": "مطبعة مجلس دائرة المعارف العثمانية",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 13631,
+  "url": "https://shamela.ws/book/13631"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2395
+  },
+  {
+   "file": "02.json",
+   "first": 2396,
+   "last": 4775
+  },
+  {
+   "file": "03.json",
+   "first": 4776,
+   "last": 5668
+  }
+ ]
+}

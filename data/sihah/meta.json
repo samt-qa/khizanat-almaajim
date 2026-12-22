@@ -1,0 +1,29 @@
+{
+ "id": "sihah",
+ "title": "الصحاح تاج اللغة وصحاح العربية",
+ "author": "إسماعيل بن حماد الجوهري",
+ "death_ah": 393,
+ "group": "لغة",
+ "entries": 5617,
+ "with_root": 5613,
+ "diacritics_per_letter": 0.16,
+ "edition": "الرابعة 1407 هـ‍ - 1987 م",
+ "publisher": "دار العلم للملايين - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 23235,
+  "url": "https://shamela.ws/book/23235"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3696
+  },
+  {
+   "file": "02.json",
+   "first": 3697,
+   "last": 5617
+  }
+ ]
+}

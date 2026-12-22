@@ -1,0 +1,24 @@
+{
+ "id": "taymur",
+ "title": "معجم تيمور الكبير في الألفاظ العامية",
+ "author": "أحمد تيمور باشا",
+ "death_ah": 1348,
+ "group": "عامية",
+ "entries": 3885,
+ "with_root": 3102,
+ "diacritics_per_letter": 0.03,
+ "edition": "الثانية، 1422 هـ - 2002 م",
+ "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 150964,
+  "url": "https://shamela.ws/book/150964"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3885
+  }
+ ]
+}

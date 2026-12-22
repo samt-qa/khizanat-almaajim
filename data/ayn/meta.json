@@ -1,0 +1,29 @@
+{
+ "id": "ayn",
+ "title": "كتاب العين",
+ "author": "الخليل بن أحمد الفراهيدي",
+ "death_ah": 170,
+ "group": "لغة",
+ "entries": 5849,
+ "with_root": 5832,
+ "diacritics_per_letter": 0.24,
+ "edition": null,
+ "publisher": "دار ومكتبة الهلال",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 1682,
+  "url": "https://shamela.ws/book/1682"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 4802
+  },
+  {
+   "file": "02.json",
+   "first": 4803,
+   "last": 5849
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "taj",
+ "title": "تاج العروس من جواهر القاموس",
+ "author": "مرتضى الزبيدي",
+ "death_ah": 1205,
+ "group": "لغة",
+ "entries": 11851,
+ "with_root": 11796,
+ "diacritics_per_letter": 0.58,
+ "edition": null,
+ "publisher": null,
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 7030,
+  "url": "https://shamela.ws/book/7030"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 710
+  },
+  {
+   "file": "02.json",
+   "first": 711,
+   "last": 1672
+  },
+  {
+   "file": "03.json",
+   "first": 1673,
+   "last": 2800
+  },
+  {
+   "file": "04.json",
+   "first": 2801,
+   "last": 3451
+  },
+  {
+   "file": "05.json",
+   "first": 3452,
+   "last": 3958
+  },
+  {
+   "file": "06.json",
+   "first": 3959,
+   "last": 4933
+  },
+  {
+   "file": "07.json",
+   "first": 4934,
+   "last": 5870
+  },
+  {
+   "file": "08.json",
+   "first": 5871,
+   "last": 6634
+  },
+  {
+   "file": "09.json",
+   "first": 6635,
+   "last": 7331
+  },
+  {
+   "file": "10.json",
+   "first": 7332,
+   "last": 8181
+  },
+  {
+   "file": "11.json",
+   "first": 8182,
+   "last": 8981
+  },
+  {
+   "file": "12.json",
+   "first": 8982,
+   "last": 9764
+  },
+  {
+   "file": "13.json",
+   "first": 9765,
+   "last": 10705
+  },
+  {
+   "file": "14.json",
+   "first": 10706,
+   "last": 11521
+  },
+  {
+   "file": "15.json",
+   "first": 11522,
+   "last": 11851
+  }
+ ]
+}

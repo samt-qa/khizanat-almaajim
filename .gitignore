@@ -1,0 +1,7 @@
+.cache/
+__pycache__/
+*.db
+*.epub
+epub/
+# built locally, see tools/build_quran_roots.py
+quran/

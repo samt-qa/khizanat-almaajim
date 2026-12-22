@@ -1,0 +1,24 @@
+{
+ "id": "mujmal",
+ "title": "مجمل اللغة",
+ "author": "أحمد بن فارس",
+ "death_ah": 395,
+ "group": "لغة",
+ "entries": 5172,
+ "with_root": 5139,
+ "diacritics_per_letter": 0.02,
+ "edition": null,
+ "publisher": null,
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 9252,
+  "url": "https://shamela.ws/book/9252"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 5172
+  }
+ ]
+}

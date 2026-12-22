@@ -1,0 +1,39 @@
+{
+ "id": "mukhassas",
+ "title": "المخصص",
+ "author": "ابن سيده",
+ "death_ah": 458,
+ "group": "موضوعات وفروق",
+ "entries": 1728,
+ "with_root": 0,
+ "diacritics_per_letter": 0.43,
+ "edition": "الأولى، 1417هـ 1996م",
+ "publisher": "دار إحياء التراث العربي - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 3590,
+  "url": "https://shamela.ws/book/3590"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 648
+  },
+  {
+   "file": "02.json",
+   "first": 649,
+   "last": 1395
+  },
+  {
+   "file": "03.json",
+   "first": 1396,
+   "last": 1722
+  },
+  {
+   "file": "04.json",
+   "first": 1723,
+   "last": 1728
+  }
+ ]
+}

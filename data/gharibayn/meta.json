@@ -1,0 +1,24 @@
+{
+ "id": "gharibayn",
+ "title": "الغريبين في القرآن والحديث",
+ "author": "أبو عبيد الهروي",
+ "death_ah": 401,
+ "group": "غريب القرآن والحديث",
+ "entries": 2840,
+ "with_root": 2839,
+ "diacritics_per_letter": 0.01,
+ "edition": "الأولى، 1419 هـ - 1999 م",
+ "publisher": "مكتبة نزار مصطفى الباز - المملكة العربية السعودية",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 16782,
+  "url": "https://shamela.ws/book/16782"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2840
+  }
+ ]
+}

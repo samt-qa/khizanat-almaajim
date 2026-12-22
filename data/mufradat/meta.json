@@ -1,0 +1,24 @@
+{
+ "id": "mufradat",
+ "title": "المفردات في غريب القرآن",
+ "author": "الراغب الأصفهاني",
+ "death_ah": 502,
+ "group": "غريب القرآن",
+ "entries": 1634,
+ "with_root": 1633,
+ "diacritics_per_letter": 0.26,
+ "edition": "الأولى - 1412 هـ",
+ "publisher": "دار القلم، الدار الشامية - دمشق بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 23636,
+  "url": "https://shamela.ws/book/23636"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1634
+  }
+ ]
+}

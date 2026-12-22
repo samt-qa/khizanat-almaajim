@@ -1,0 +1,34 @@
+{
+ "id": "qamus",
+ "title": "القاموس المحيط",
+ "author": "مجد الدين الفيروزآبادي",
+ "death_ah": 817,
+ "group": "لغة",
+ "entries": 10371,
+ "with_root": 10297,
+ "diacritics_per_letter": 0.53,
+ "edition": "الثامنة، 1426 هـ - 2005 م",
+ "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 7283,
+  "url": "https://shamela.ws/book/7283"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 4105
+  },
+  {
+   "file": "02.json",
+   "first": 4106,
+   "last": 7882
+  },
+  {
+   "file": "03.json",
+   "first": 7883,
+   "last": 10371
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "tawqif",
+ "title": "التوقيف على مهمات التعاريف",
+ "author": "عبد الرؤوف المناوي",
+ "death_ah": 1031,
+ "group": "مصطلحات",
+ "entries": 2921,
+ "with_root": 2752,
+ "diacritics_per_letter": 0.01,
+ "edition": "الأولى، 1410 هـ - 1990 م",
+ "publisher": "عالم الكتب، القاهرة - مصر",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 10640,
+  "url": "https://shamela.ws/book/10640"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2921
+  }
+ ]
+}

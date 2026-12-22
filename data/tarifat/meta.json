@@ -1,0 +1,24 @@
+{
+ "id": "tarifat",
+ "title": "التعريفات",
+ "author": "الشريف الجرجاني",
+ "death_ah": 816,
+ "group": "مصطلحات",
+ "entries": 2083,
+ "with_root": 1954,
+ "diacritics_per_letter": 0.02,
+ "edition": "الأولى 1403هـ -1983م",
+ "publisher": "دار الكتب العلمية بيروت -لبنان",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 7312,
+  "url": "https://shamela.ws/book/7312"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2083
+  }
+ ]
+}

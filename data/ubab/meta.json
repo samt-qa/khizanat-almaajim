@@ -1,0 +1,24 @@
+{
+ "id": "ubab",
+ "title": "العباب الزاخر واللباب الفاخر",
+ "author": "رضي الدين الصغاني",
+ "death_ah": 650,
+ "group": "لغة",
+ "entries": 1554,
+ "with_root": 1554,
+ "diacritics_per_letter": 0.24,
+ "edition": null,
+ "publisher": null,
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 761,
+  "url": "https://shamela.ws/book/761"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1554
+  }
+ ]
+}

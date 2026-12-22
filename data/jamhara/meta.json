@@ -1,0 +1,29 @@
+{
+ "id": "jamhara",
+ "title": "جمهرة اللغة",
+ "author": "ابن دريد الأزدي",
+ "death_ah": 321,
+ "group": "لغة",
+ "entries": 4908,
+ "with_root": 4692,
+ "diacritics_per_letter": 0.33,
+ "edition": "الأولى، 1987م",
+ "publisher": "دار العلم للملايين - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 7032,
+  "url": "https://shamela.ws/book/7032"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 4101
+  },
+  {
+   "file": "02.json",
+   "first": 4102,
+   "last": 4908
+  }
+ ]
+}

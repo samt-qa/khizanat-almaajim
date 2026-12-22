@@ -1,0 +1,29 @@
+{
+ "id": "nihaya",
+ "title": "النهاية في غريب الحديث والأثر",
+ "author": "مجد الدين ابن الأثير",
+ "death_ah": 606,
+ "group": "غريب الحديث",
+ "entries": 4268,
+ "with_root": 4266,
+ "diacritics_per_letter": 0.64,
+ "edition": null,
+ "publisher": "المكتبة العلمية - بيروت، 1399هـ - 1979م",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 23691,
+  "url": "https://shamela.ws/book/23691"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2124
+  },
+  {
+   "file": "02.json",
+   "first": 2125,
+   "last": 4268
+  }
+ ]
+}

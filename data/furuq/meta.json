@@ -1,0 +1,24 @@
+{
+ "id": "furuq",
+ "title": "الفروق اللغوية",
+ "author": "أبو هلال العسكري",
+ "death_ah": 395,
+ "group": "موضوعات وفروق",
+ "entries": 921,
+ "with_root": 0,
+ "diacritics_per_letter": 0.35,
+ "edition": null,
+ "publisher": "دار العلم والثقافة للنشر والتوزيع، القاهرة - مصر",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 10414,
+  "url": "https://shamela.ws/book/10414"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 921
+  }
+ ]
+}

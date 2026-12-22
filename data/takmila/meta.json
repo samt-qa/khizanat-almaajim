@@ -1,0 +1,34 @@
+{
+ "id": "takmila",
+ "title": "التكملة والذيل والصلة لكتاب تاج اللغة وصحاح العربية",
+ "author": "رضي الدين الصغاني",
+ "death_ah": 650,
+ "group": "لغة",
+ "entries": 8762,
+ "with_root": 8761,
+ "diacritics_per_letter": 0.47,
+ "edition": null,
+ "publisher": "مطبعة دار الكتب، القاهرة - مصر",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 18254,
+  "url": "https://shamela.ws/book/18254"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3769
+  },
+  {
+   "file": "02.json",
+   "first": 3770,
+   "last": 7705
+  },
+  {
+   "file": "03.json",
+   "first": 7706,
+   "last": 8762
+  }
+ ]
+}

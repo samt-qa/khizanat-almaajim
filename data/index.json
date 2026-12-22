@@ -1,0 +1,1064 @@
+{
+ "dictionaries": 33,
+ "entries": 164704,
+ "roots": 15338,
+ "books": [
+  {
+   "id": "ayn",
+   "title": "كتاب العين",
+   "author": "الخليل بن أحمد الفراهيدي",
+   "death_ah": 170,
+   "group": "لغة",
+   "entries": 5849,
+   "with_root": 5832,
+   "diacritics_per_letter": 0.24,
+   "edition": null,
+   "publisher": "دار ومكتبة الهلال",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 1682,
+    "url": "https://shamela.ws/book/1682"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 4802
+    },
+    {
+     "file": "02.json",
+     "first": 4803,
+     "last": 5849
+    }
+   ]
+  },
+  {
+   "id": "jamhara",
+   "title": "جمهرة اللغة",
+   "author": "ابن دريد الأزدي",
+   "death_ah": 321,
+   "group": "لغة",
+   "entries": 4908,
+   "with_root": 4692,
+   "diacritics_per_letter": 0.33,
+   "edition": "الأولى، 1987م",
+   "publisher": "دار العلم للملايين - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7032,
+    "url": "https://shamela.ws/book/7032"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 4101
+    },
+    {
+     "file": "02.json",
+     "first": 4102,
+     "last": 4908
+    }
+   ]
+  },
+  {
+   "id": "tahdhib",
+   "title": "تهذيب اللغة",
+   "author": "أبو منصور الأزهري",
+   "death_ah": 370,
+   "group": "لغة",
+   "entries": 6303,
+   "with_root": 6189,
+   "diacritics_per_letter": 0.45,
+   "edition": "الأولى، 2001م",
+   "publisher": "دار إحياء التراث العربي - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7031,
+    "url": "https://shamela.ws/book/7031"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1344
+    },
+    {
+     "file": "02.json",
+     "first": 1345,
+     "last": 2789
+    },
+    {
+     "file": "03.json",
+     "first": 2790,
+     "last": 4298
+    },
+    {
+     "file": "04.json",
+     "first": 4299,
+     "last": 5675
+    },
+    {
+     "file": "05.json",
+     "first": 5676,
+     "last": 6303
+    }
+   ]
+  },
+  {
+   "id": "muhit",
+   "title": "المحيط في اللغة",
+   "author": "الصاحب بن عباد",
+   "death_ah": 385,
+   "group": "لغة",
+   "entries": 5370,
+   "with_root": 5129,
+   "diacritics_per_letter": 0.57,
+   "edition": "الأولى، 1414 هـ - 1994 م",
+   "publisher": "عالم الكتب، بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 83,
+    "url": "https://shamela.ws/book/83"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3453
+    },
+    {
+     "file": "02.json",
+     "first": 3454,
+     "last": 5370
+    }
+   ]
+  },
+  {
+   "id": "sihah",
+   "title": "الصحاح تاج اللغة وصحاح العربية",
+   "author": "إسماعيل بن حماد الجوهري",
+   "death_ah": 393,
+   "group": "لغة",
+   "entries": 5617,
+   "with_root": 5613,
+   "diacritics_per_letter": 0.16,
+   "edition": "الرابعة 1407 هـ‍ - 1987 م",
+   "publisher": "دار العلم للملايين - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 23235,
+    "url": "https://shamela.ws/book/23235"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3696
+    },
+    {
+     "file": "02.json",
+     "first": 3697,
+     "last": 5617
+    }
+   ]
+  },
+  {
+   "id": "furuq",
+   "title": "الفروق اللغوية",
+   "author": "أبو هلال العسكري",
+   "death_ah": 395,
+   "group": "موضوعات وفروق",
+   "entries": 921,
+   "with_root": 0,
+   "diacritics_per_letter": 0.35,
+   "edition": null,
+   "publisher": "دار العلم والثقافة للنشر والتوزيع، القاهرة - مصر",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 10414,
+    "url": "https://shamela.ws/book/10414"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 921
+    }
+   ]
+  },
+  {
+   "id": "mujmal",
+   "title": "مجمل اللغة",
+   "author": "أحمد بن فارس",
+   "death_ah": 395,
+   "group": "لغة",
+   "entries": 5172,
+   "with_root": 5139,
+   "diacritics_per_letter": 0.02,
+   "edition": null,
+   "publisher": null,
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 9252,
+    "url": "https://shamela.ws/book/9252"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 5172
+    }
+   ]
+  },
+  {
+   "id": "maqayis",
+   "title": "معجم مقاييس اللغة",
+   "author": "أحمد بن فارس",
+   "death_ah": 395,
+   "group": "لغة",
+   "entries": 4786,
+   "with_root": 4759,
+   "diacritics_per_letter": 0.24,
+   "edition": "الثانية، (1389 - 1392 هـ) (1969 - 1972 م)",
+   "publisher": "شركه مكتبة ومطبعة مصطفى البابي الحلبي وأولاده بمصر",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 21710,
+    "url": "https://shamela.ws/book/21710"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3455
+    },
+    {
+     "file": "02.json",
+     "first": 3456,
+     "last": 4786
+    }
+   ]
+  },
+  {
+   "id": "gharibayn",
+   "title": "الغريبين في القرآن والحديث",
+   "author": "أبو عبيد الهروي",
+   "death_ah": 401,
+   "group": "غريب القرآن والحديث",
+   "entries": 2840,
+   "with_root": 2839,
+   "diacritics_per_letter": 0.01,
+   "edition": "الأولى، 1419 هـ - 1999 م",
+   "publisher": "مكتبة نزار مصطفى الباز - المملكة العربية السعودية",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 16782,
+    "url": "https://shamela.ws/book/16782"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2840
+    }
+   ]
+  },
+  {
+   "id": "muhkam",
+   "title": "المحكم والمحيط الأعظم",
+   "author": "ابن سيده",
+   "death_ah": 458,
+   "group": "لغة",
+   "entries": 6289,
+   "with_root": 6111,
+   "diacritics_per_letter": 0.41,
+   "edition": "الأولى، 1421 هـ - 2000 م",
+   "publisher": "دار الكتب العلمية - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 9757,
+    "url": "https://shamela.ws/book/9757"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1409
+    },
+    {
+     "file": "02.json",
+     "first": 1410,
+     "last": 3561
+    },
+    {
+     "file": "03.json",
+     "first": 3562,
+     "last": 5536
+    },
+    {
+     "file": "04.json",
+     "first": 5537,
+     "last": 6289
+    }
+   ]
+  },
+  {
+   "id": "mukhassas",
+   "title": "المخصص",
+   "author": "ابن سيده",
+   "death_ah": 458,
+   "group": "موضوعات وفروق",
+   "entries": 1728,
+   "with_root": 0,
+   "diacritics_per_letter": 0.43,
+   "edition": "الأولى، 1417هـ 1996م",
+   "publisher": "دار إحياء التراث العربي - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 3590,
+    "url": "https://shamela.ws/book/3590"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 648
+    },
+    {
+     "file": "02.json",
+     "first": 649,
+     "last": 1395
+    },
+    {
+     "file": "03.json",
+     "first": 1396,
+     "last": 1722
+    },
+    {
+     "file": "04.json",
+     "first": 1723,
+     "last": 1728
+    }
+   ]
+  },
+  {
+   "id": "mufradat",
+   "title": "المفردات في غريب القرآن",
+   "author": "الراغب الأصفهاني",
+   "death_ah": 502,
+   "group": "غريب القرآن",
+   "entries": 1634,
+   "with_root": 1633,
+   "diacritics_per_letter": 0.26,
+   "edition": "الأولى - 1412 هـ",
+   "publisher": "دار القلم، الدار الشامية - دمشق بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 23636,
+    "url": "https://shamela.ws/book/23636"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1634
+    }
+   ]
+  },
+  {
+   "id": "asas",
+   "title": "أساس البلاغة",
+   "author": "جار الله الزمخشري",
+   "death_ah": 538,
+   "group": "لغة",
+   "entries": 3707,
+   "with_root": 3707,
+   "diacritics_per_letter": 0.02,
+   "edition": "الأولى، 1419 هـ - 1998 م",
+   "publisher": "دار الكتب العلمية، بيروت - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 21568,
+    "url": "https://shamela.ws/book/21568"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3707
+    }
+   ]
+  },
+  {
+   "id": "mashariq",
+   "title": "مشارق الأنوار على صحاح الآثار",
+   "author": "القاضي عياض",
+   "death_ah": 544,
+   "group": "غريب الحديث",
+   "entries": 2692,
+   "with_root": 2247,
+   "diacritics_per_letter": 0.28,
+   "edition": "الأولى، 1437 هـ - 2016 م",
+   "publisher": "دار الكمال المتحدة",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 10005,
+    "url": "https://shamela.ws/book/10005"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2115
+    },
+    {
+     "file": "02.json",
+     "first": 2116,
+     "last": 2692
+    }
+   ]
+  },
+  {
+   "id": "shams",
+   "title": "شمس العلوم ودواء كلام العرب من الكلوم",
+   "author": "نشوان الحميري",
+   "death_ah": 573,
+   "group": "لغة",
+   "entries": 30332,
+   "with_root": 26701,
+   "diacritics_per_letter": 0.14,
+   "edition": "الأولى، 1420 هـ - 1999 م",
+   "publisher": "دار الفكر المعاصر (بيروت - لبنان)، دار الفكر (دمشق - سورية)",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 23358,
+    "url": "https://shamela.ws/book/23358"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 9898
+    },
+    {
+     "file": "02.json",
+     "first": 9899,
+     "last": 19919
+    },
+    {
+     "file": "03.json",
+     "first": 19920,
+     "last": 30332
+    }
+   ]
+  },
+  {
+   "id": "mughith",
+   "title": "المجموع المغيث في غريبي القرآن والحديث",
+   "author": "أبو موسى المديني",
+   "death_ah": 581,
+   "group": "غريب القرآن والحديث",
+   "entries": 2369,
+   "with_root": 2364,
+   "diacritics_per_letter": 0.36,
+   "edition": "الأولى",
+   "publisher": null,
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 17124,
+    "url": "https://shamela.ws/book/17124"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2369
+    }
+   ]
+  },
+  {
+   "id": "nihaya",
+   "title": "النهاية في غريب الحديث والأثر",
+   "author": "مجد الدين ابن الأثير",
+   "death_ah": 606,
+   "group": "غريب الحديث",
+   "entries": 4268,
+   "with_root": 4266,
+   "diacritics_per_letter": 0.64,
+   "edition": null,
+   "publisher": "المكتبة العلمية - بيروت، 1399هـ - 1979م",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 23691,
+    "url": "https://shamela.ws/book/23691"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2124
+    },
+    {
+     "file": "02.json",
+     "first": 2125,
+     "last": 4268
+    }
+   ]
+  },
+  {
+   "id": "mughrib",
+   "title": "المغرب في ترتيب المعرب",
+   "author": "ناصر الدين المطرزي",
+   "death_ah": 610,
+   "group": "مصطلحات",
+   "entries": 2335,
+   "with_root": 2328,
+   "diacritics_per_letter": 0.82,
+   "edition": "دون تاريخ",
+   "publisher": "دار الكتاب العربي - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 8459,
+    "url": "https://shamela.ws/book/8459"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2335
+    }
+   ]
+  },
+  {
+   "id": "takmila",
+   "title": "التكملة والذيل والصلة لكتاب تاج اللغة وصحاح العربية",
+   "author": "رضي الدين الصغاني",
+   "death_ah": 650,
+   "group": "لغة",
+   "entries": 8762,
+   "with_root": 8761,
+   "diacritics_per_letter": 0.47,
+   "edition": null,
+   "publisher": "مطبعة دار الكتب، القاهرة - مصر",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 18254,
+    "url": "https://shamela.ws/book/18254"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3769
+    },
+    {
+     "file": "02.json",
+     "first": 3770,
+     "last": 7705
+    },
+    {
+     "file": "03.json",
+     "first": 7706,
+     "last": 8762
+    }
+   ]
+  },
+  {
+   "id": "ubab",
+   "title": "العباب الزاخر واللباب الفاخر",
+   "author": "رضي الدين الصغاني",
+   "death_ah": 650,
+   "group": "لغة",
+   "entries": 1554,
+   "with_root": 1554,
+   "diacritics_per_letter": 0.24,
+   "edition": null,
+   "publisher": null,
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 761,
+    "url": "https://shamela.ws/book/761"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1554
+    }
+   ]
+  },
+  {
+   "id": "mukhtar",
+   "title": "مختار الصحاح",
+   "author": "زين الدين الرازي",
+   "death_ah": 666,
+   "group": "لغة",
+   "entries": 3478,
+   "with_root": 3471,
+   "diacritics_per_letter": 0.84,
+   "edition": "الخامسة، 1420هـ / 1999م",
+   "publisher": "المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 23193,
+    "url": "https://shamela.ws/book/23193"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3478
+    }
+   ]
+  },
+  {
+   "id": "lisan",
+   "title": "لسان العرب",
+   "author": "ابن منظور",
+   "death_ah": 711,
+   "group": "لغة",
+   "entries": 9253,
+   "with_root": 9233,
+   "diacritics_per_letter": 0.65,
+   "edition": "الثالثة - 1414 هـ",
+   "publisher": "دار صادر - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 1687,
+    "url": "https://shamela.ws/book/1687"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 745
+    },
+    {
+     "file": "02.json",
+     "first": 746,
+     "last": 1879
+    },
+    {
+     "file": "03.json",
+     "first": 1880,
+     "last": 2675
+    },
+    {
+     "file": "04.json",
+     "first": 2676,
+     "last": 3179
+    },
+    {
+     "file": "05.json",
+     "first": 3180,
+     "last": 4269
+    },
+    {
+     "file": "06.json",
+     "first": 4270,
+     "last": 5158
+    },
+    {
+     "file": "07.json",
+     "first": 5159,
+     "last": 6020
+    },
+    {
+     "file": "08.json",
+     "first": 6021,
+     "last": 6783
+    },
+    {
+     "file": "09.json",
+     "first": 6784,
+     "last": 7530
+    },
+    {
+     "file": "10.json",
+     "first": 7531,
+     "last": 8318
+    },
+    {
+     "file": "11.json",
+     "first": 8319,
+     "last": 8897
+    },
+    {
+     "file": "12.json",
+     "first": 8898,
+     "last": 9253
+    }
+   ]
+  },
+  {
+   "id": "tuhfa",
+   "title": "تحفة الأريب بما في القرآن من الغريب",
+   "author": "أبو حيان الأندلسي",
+   "death_ah": 745,
+   "group": "غريب القرآن",
+   "entries": 1136,
+   "with_root": 1136,
+   "diacritics_per_letter": 0.01,
+   "edition": "الأولى، 1403هـ - 1983م",
+   "publisher": "المكتب الإسلامي",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 13304,
+    "url": "https://shamela.ws/book/13304"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1136
+    }
+   ]
+  },
+  {
+   "id": "umda",
+   "title": "عمدة الحفاظ في تفسير أشرف الألفاظ",
+   "author": "السمين الحلبي",
+   "death_ah": 756,
+   "group": "غريب القرآن",
+   "entries": 1708,
+   "with_root": 1701,
+   "diacritics_per_letter": 0.02,
+   "edition": "الأولى، 1417 هـ - 1996 م",
+   "publisher": "دار الكتب العلمية",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 17829,
+    "url": "https://shamela.ws/book/17829"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1708
+    }
+   ]
+  },
+  {
+   "id": "misbah",
+   "title": "المصباح المنير في غريب الشرح الكبير",
+   "author": "أحمد بن محمد الفيومي",
+   "death_ah": 770,
+   "group": "لغة",
+   "entries": 2942,
+   "with_root": 2937,
+   "diacritics_per_letter": 0.83,
+   "edition": null,
+   "publisher": "المكتبة العلمية - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 12145,
+    "url": "https://shamela.ws/book/12145"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2941
+    },
+    {
+     "file": "02.json",
+     "first": 2942,
+     "last": 2942
+    }
+   ]
+  },
+  {
+   "id": "tarifat",
+   "title": "التعريفات",
+   "author": "الشريف الجرجاني",
+   "death_ah": 816,
+   "group": "مصطلحات",
+   "entries": 2083,
+   "with_root": 1954,
+   "diacritics_per_letter": 0.02,
+   "edition": "الأولى 1403هـ -1983م",
+   "publisher": "دار الكتب العلمية بيروت -لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7312,
+    "url": "https://shamela.ws/book/7312"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2083
+    }
+   ]
+  },
+  {
+   "id": "qamus",
+   "title": "القاموس المحيط",
+   "author": "مجد الدين الفيروزآبادي",
+   "death_ah": 817,
+   "group": "لغة",
+   "entries": 10371,
+   "with_root": 10297,
+   "diacritics_per_letter": 0.53,
+   "edition": "الثامنة، 1426 هـ - 2005 م",
+   "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7283,
+    "url": "https://shamela.ws/book/7283"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 4105
+    },
+    {
+     "file": "02.json",
+     "first": 4106,
+     "last": 7882
+    },
+    {
+     "file": "03.json",
+     "first": 7883,
+     "last": 10371
+    }
+   ]
+  },
+  {
+   "id": "basair",
+   "title": "بصائر ذوي التمييز في لطائف الكتاب العزيز",
+   "author": "مجد الدين الفيروزآبادي",
+   "death_ah": 817,
+   "group": "غريب القرآن",
+   "entries": 1047,
+   "with_root": 854,
+   "diacritics_per_letter": 0.25,
+   "edition": null,
+   "publisher": "المجلس الأعلى للشئون الإسلامية - لجنة إحياء التراث الإسلامي، القاهرة",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 9856,
+    "url": "https://shamela.ws/book/9856"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1007
+    },
+    {
+     "file": "02.json",
+     "first": 1008,
+     "last": 1047
+    }
+   ]
+  },
+  {
+   "id": "bihar",
+   "title": "مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار",
+   "author": "محمد طاهر الفتني",
+   "death_ah": 986,
+   "group": "غريب الحديث",
+   "entries": 5668,
+   "with_root": 5633,
+   "diacritics_per_letter": 0.0,
+   "edition": "الثالثة، 1387 هـ - 1967م",
+   "publisher": "مطبعة مجلس دائرة المعارف العثمانية",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 13631,
+    "url": "https://shamela.ws/book/13631"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2395
+    },
+    {
+     "file": "02.json",
+     "first": 2396,
+     "last": 4775
+    },
+    {
+     "file": "03.json",
+     "first": 4776,
+     "last": 5668
+    }
+   ]
+  },
+  {
+   "id": "tawqif",
+   "title": "التوقيف على مهمات التعاريف",
+   "author": "عبد الرؤوف المناوي",
+   "death_ah": 1031,
+   "group": "مصطلحات",
+   "entries": 2921,
+   "with_root": 2752,
+   "diacritics_per_letter": 0.01,
+   "edition": "الأولى، 1410 هـ - 1990 م",
+   "publisher": "عالم الكتب، القاهرة - مصر",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 10640,
+    "url": "https://shamela.ws/book/10640"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2921
+    }
+   ]
+  },
+  {
+   "id": "kulliyyat",
+   "title": "الكليات",
+   "author": "أبو البقاء الكفوي",
+   "death_ah": 1094,
+   "group": "مصطلحات",
+   "entries": 925,
+   "with_root": 865,
+   "diacritics_per_letter": 0.36,
+   "edition": null,
+   "publisher": "مؤسسة الرسالة - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7037,
+    "url": "https://shamela.ws/book/7037"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 851
+    },
+    {
+     "file": "02.json",
+     "first": 852,
+     "last": 925
+    }
+   ]
+  },
+  {
+   "id": "taj",
+   "title": "تاج العروس من جواهر القاموس",
+   "author": "مرتضى الزبيدي",
+   "death_ah": 1205,
+   "group": "لغة",
+   "entries": 11851,
+   "with_root": 11796,
+   "diacritics_per_letter": 0.58,
+   "edition": null,
+   "publisher": null,
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7030,
+    "url": "https://shamela.ws/book/7030"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 710
+    },
+    {
+     "file": "02.json",
+     "first": 711,
+     "last": 1672
+    },
+    {
+     "file": "03.json",
+     "first": 1673,
+     "last": 2800
+    },
+    {
+     "file": "04.json",
+     "first": 2801,
+     "last": 3451
+    },
+    {
+     "file": "05.json",
+     "first": 3452,
+     "last": 3958
+    },
+    {
+     "file": "06.json",
+     "first": 3959,
+     "last": 4933
+    },
+    {
+     "file": "07.json",
+     "first": 4934,
+     "last": 5870
+    },
+    {
+     "file": "08.json",
+     "first": 5871,
+     "last": 6634
+    },
+    {
+     "file": "09.json",
+     "first": 6635,
+     "last": 7331
+    },
+    {
+     "file": "10.json",
+     "first": 7332,
+     "last": 8181
+    },
+    {
+     "file": "11.json",
+     "first": 8182,
+     "last": 8981
+    },
+    {
+     "file": "12.json",
+     "first": 8982,
+     "last": 9764
+    },
+    {
+     "file": "13.json",
+     "first": 9765,
+     "last": 10705
+    },
+    {
+     "file": "14.json",
+     "first": 10706,
+     "last": 11521
+    },
+    {
+     "file": "15.json",
+     "first": 11522,
+     "last": 11851
+    }
+   ]
+  },
+  {
+   "id": "taymur",
+   "title": "معجم تيمور الكبير في الألفاظ العامية",
+   "author": "أحمد تيمور باشا",
+   "death_ah": 1348,
+   "group": "عامية",
+   "entries": 3885,
+   "with_root": 3102,
+   "diacritics_per_letter": 0.03,
+   "edition": "الثانية، 1422 هـ - 2002 م",
+   "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 150964,
+    "url": "https://shamela.ws/book/150964"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3885
+    }
+   ]
+  }
+ ]
+}

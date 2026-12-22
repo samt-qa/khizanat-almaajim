@@ -1,1 +1,203 @@
-# khizanat-almaajim
+<div align="center" dir="rtl">
+
+<img src="assets/banner.png" width="100%" alt="خزانة المعاجم: معاجم العربية التراثية في بنية واحدة، يجمعها الجذر">
+
+<h3>معاجم العربية التراثية بصيغة JSON موحّدة، جاهزة للتطبيقات والمواقع</h3>
+
+<!-- badges -->
+![Dictionaries](https://img.shields.io/badge/dictionaries-33-8A1538)
+![Entries](https://img.shields.io/badge/entries-164%2C704-8A1538)
+![Roots](https://img.shields.io/badge/roots-15%2C338-8A1538)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-5C0E26)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-5C0E26)](LICENSE-DATA.md)
+<!-- /badges -->
+
+[المعاجم](#المعاجم) · [البدء السريع](#البدء-السريع) · [بنية البيانات](docs/DATA.md) · [الجودة](docs/QUALITY.md) · [المصادر](docs/SOURCES.md) · [المساهمة](CONTRIBUTING.md) · [English](#english)
+
+</div>
+
+<div dir="rtl">
+
+## الفكرة
+
+لكل معجم ترتيبه: هذا على أوائل الأصول، وذاك على أواخرها، وآخر على مخارج الحروف. هنا يجتمع الكل في بنية واحدة، وتصل إلى المادة بجذرها أينما كانت.
+
+<!-- summary -->
+**33 معجمًا، و164,704 مدخلًا، و15,338 جذرًا.**
+<!-- /summary -->
+
+مثال ذلك جذر **صبر**:
+
+<!-- sample -->
+| المعجم | أول المادة | الموضع |
+|---|---|---|
+| معجم مقاييس اللغة | الصاد والباء والراء أصول ثلاثة: الأول الحبْس، والثانى أعالى الشئ، والثالث … | 3/329 |
+| الصحاح تاج اللغة وصحاح العربية | الصَبْرُ: حَبس النفس عن الجزع. وقد صَبَر فلانٌ عند المصيبة يَصْبِرُ … | 2/706 |
+| المفردات في غريب القرآن | الصَّبْرُ: الإمساك في ضيق، يقال: صَبَرْتُ الدّابّة: حبستها بلا علف، وصَبَرْتُ … | 1/474 |
+| المصباح المنير في غريب الشرح الكبير | صَبَرْتُ صَبْرًا مِنْ بَابِ ضَرَبَ حَبَسْتُ النَّفْسَ عَنْ الْجَزَعِ وَاصْطَبَرْتُ مِثْلُهُ … | 1/331 |
+| تاج العروس من جواهر القاموس | صَبَرَهُ عنْهُ يَصْبِرُهُ صبْراً: حَبَسَهُ، قَالَ الحُطَيْئَةُ: قلْتُ لَهَا أَصْبِرُهَا جاهِداً … | 12/271 |
+<!-- /sample -->
+
+- **مفتاح واحد:** الجذر مكتوب بطريقة واحدة في كل المعاجم، فلا فرق بين «دعا» و«دعو» ولا بين «شد» و«شدد».
+- **موثّق:** مع المدخل رقم المجلد والصفحة في الطبعة المذكورة.
+- **بلا إنترنت إن شئت:** أمر واحد يبني قاعدة SQLite فيها بحث نصي يتجاهل التشكيل والهمزات.
+- **قابل لإعادة البناء:** كل ما في `data` تُنتجه الأدوات في `tools`، ويمكن استبدال نص أي معجم بنسخة EPUB أفضل.
+
+## المعاجم
+
+<!-- dictionaries -->
+### معاجم اللغة
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [كتاب العين](data/ayn) | الخليل بن أحمد الفراهيدي | 170 | 5,849 | قليل | `ayn` |
+| [جمهرة اللغة](data/jamhara) | ابن دريد الأزدي | 321 | 4,908 | قليل | `jamhara` |
+| [تهذيب اللغة](data/tahdhib) | أبو منصور الأزهري | 370 | 6,303 | كثير | `tahdhib` |
+| [المحيط في اللغة](data/muhit) | الصاحب بن عباد | 385 | 5,370 | كثير | `muhit` |
+| [الصحاح تاج اللغة وصحاح العربية](data/sihah) | إسماعيل بن حماد الجوهري | 393 | 5,617 | قليل | `sihah` |
+| [مجمل اللغة](data/mujmal) | أحمد بن فارس | 395 | 5,172 | بلا | `mujmal` |
+| [معجم مقاييس اللغة](data/maqayis) | أحمد بن فارس | 395 | 4,786 | قليل | `maqayis` |
+| [المحكم والمحيط الأعظم](data/muhkam) | ابن سيده | 458 | 6,289 | كثير | `muhkam` |
+| [أساس البلاغة](data/asas) | جار الله الزمخشري | 538 | 3,707 | بلا | `asas` |
+| [شمس العلوم ودواء كلام العرب من الكلوم](data/shams) | نشوان الحميري | 573 | 30,332 | قليل | `shams` |
+| [التكملة والذيل والصلة لكتاب تاج اللغة وصحاح العربية](data/takmila) | رضي الدين الصغاني | 650 | 8,762 | كثير | `takmila` |
+| [العباب الزاخر واللباب الفاخر](data/ubab) | رضي الدين الصغاني | 650 | 1,554 | قليل | `ubab` |
+| [مختار الصحاح](data/mukhtar) | زين الدين الرازي | 666 | 3,478 | كامل تقريبًا | `mukhtar` |
+| [لسان العرب](data/lisan) | ابن منظور | 711 | 9,253 | كامل تقريبًا | `lisan` |
+| [المصباح المنير في غريب الشرح الكبير](data/misbah) | أحمد بن محمد الفيومي | 770 | 2,942 | كامل تقريبًا | `misbah` |
+| [القاموس المحيط](data/qamus) | مجد الدين الفيروزآبادي | 817 | 10,371 | كثير | `qamus` |
+| [تاج العروس من جواهر القاموس](data/taj) | مرتضى الزبيدي | 1205 | 11,851 | كثير | `taj` |
+
+### غريب القرآن
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [المفردات في غريب القرآن](data/mufradat) | الراغب الأصفهاني | 502 | 1,634 | قليل | `mufradat` |
+| [تحفة الأريب بما في القرآن من الغريب](data/tuhfa) | أبو حيان الأندلسي | 745 | 1,136 | بلا | `tuhfa` |
+| [عمدة الحفاظ في تفسير أشرف الألفاظ](data/umda) | السمين الحلبي | 756 | 1,708 | بلا | `umda` |
+| [بصائر ذوي التمييز في لطائف الكتاب العزيز](data/basair) | مجد الدين الفيروزآبادي | 817 | 1,047 | قليل | `basair` |
+
+### غريب الحديث
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [مشارق الأنوار على صحاح الآثار](data/mashariq) | القاضي عياض | 544 | 2,692 | قليل | `mashariq` |
+| [النهاية في غريب الحديث والأثر](data/nihaya) | مجد الدين ابن الأثير | 606 | 4,268 | كامل تقريبًا | `nihaya` |
+| [مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار](data/bihar) | محمد طاهر الفتني | 986 | 5,668 | بلا | `bihar` |
+
+### غريب القرآن والحديث معًا
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [الغريبين في القرآن والحديث](data/gharibayn) | أبو عبيد الهروي | 401 | 2,840 | بلا | `gharibayn` |
+| [المجموع المغيث في غريبي القرآن والحديث](data/mughith) | أبو موسى المديني | 581 | 2,369 | قليل | `mughith` |
+
+### المصطلحات
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [المغرب في ترتيب المعرب](data/mughrib) | ناصر الدين المطرزي | 610 | 2,335 | كامل تقريبًا | `mughrib` |
+| [التعريفات](data/tarifat) | الشريف الجرجاني | 816 | 2,083 | بلا | `tarifat` |
+| [التوقيف على مهمات التعاريف](data/tawqif) | عبد الرؤوف المناوي | 1031 | 2,921 | بلا | `tawqif` |
+| [الكليات](data/kulliyyat) | أبو البقاء الكفوي | 1094 | 925 | قليل | `kulliyyat` |
+
+### الموضوعات والفروق
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [الفروق اللغوية](data/furuq) | أبو هلال العسكري | 395 | 921 | قليل | `furuq` |
+| [المخصص](data/mukhassas) | ابن سيده | 458 | 1,728 | كثير | `mukhassas` |
+
+### العامية
+
+| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
+|---|---|---|---:|---|---|
+| [معجم تيمور الكبير في الألفاظ العامية](data/taymur) | أحمد تيمور باشا | 1348 | 3,885 | بلا | `taymur` |
+<!-- /dictionaries -->
+
+## البدء السريع
+
+كل ما قيل في جذر «صبر»، من المتصفح أو Node.js، بلا تنزيل المستودع:
+
+</div>
+
+```js
+const base = 'https://raw.githubusercontent.com/samt-qa/khizanat-almaajim/main/data';
+const get = (p) => fetch(`${base}/${p}`).then((r) => r.json());
+
+const [index, roots] = await Promise.all([get('index.json'), get('roots.json')]);
+
+for (const [id, numbers] of Object.entries(roots['صبر'])) {
+  const book = index.books.find((b) => b.id === id);
+  for (const n of numbers) {
+    const part = book.files.find((f) => n >= f.first && n <= f.last);
+    const entries = await get(`${id}/${part.file}`);
+    console.log(book.title, entries[n - part.first].text);
+  }
+}
+```
+
+<div dir="rtl">
+
+في تطبيق منشور، انسخ الملفات التي تحتاجها إلى خادمك أو داخل التطبيق.
+
+قاعدة SQLite للتطبيقات التي تعمل دون اتصال:
+
+</div>
+
+```bash
+git clone --depth 1 https://github.com/samt-qa/khizanat-almaajim
+cd khizanat-almaajim
+python tools/build_sqlite.py                                 # كل المعاجم
+python tools/build_sqlite.py -o small.db mufradat umda       # معاجم مختارة
+```
+
+```sql
+SELECT book, head, text FROM entries WHERE root = 'صبر';
+```
+
+<div dir="rtl">
+
+شرح الحقول والبحث النصي في [docs/DATA.md](docs/DATA.md).
+
+## خريطة المستودع
+
+| المسار | ما فيه |
+|---|---|
+| [`data`](data) | المعاجم، كل معجم في مجلد، مع الفهرس العام وفهرس الجذور |
+| [`docs/DATA.md`](docs/DATA.md) | بنية البيانات وشرح الحقول |
+| [`docs/QUALITY.md`](docs/QUALITY.md) | الفحوص ونتائجها والحدود المعروفة |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | مصدر كل كتاب وطبعته وحقوقه |
+| [`docs/BUILD.md`](docs/BUILD.md) | إعادة البناء، وفهرس جذور القرآن |
+| [`docs/EPUB.md`](docs/EPUB.md) | إضافة معجم أو تحسينه من EPUB، والكتب المطلوبة |
+| [`tools`](tools) و[`tests`](tests) | أدوات البناء والفحص، واختباراتها |
+
+## قبل أن تعتمد عليها
+
+- التقسيم إلى مداخل آلي. بقيت مواد ملتحمة بما قبلها، وأكثرها في «تهذيب اللغة».
+- المعاجم المرتبة على الكلمات، مثل القاموس المحيط، جذورها مستنتجة، وعليها `root_inferred`، وفيها أخطاء.
+- أخطاء الطباعة وبعض الصفحات الناقصة في المصدر باقية كما هي.
+
+الأرقام والتفاصيل في [docs/QUALITY.md](docs/QUALITY.md). وإذا وجدت خطأ فأخبرنا من [قالب البلاغ](https://github.com/samt-qa/khizanat-almaajim/issues/new/choose).
+
+## الرخصة
+
+- **الأدوات:** [MIT](LICENSE).
+- **تنظيم البيانات والتوثيق:** [CC BY 4.0](LICENSE-DATA.md). استعملها كما شئت، واذكر المشروع.
+- **نصوص المعاجم:** تراث في الملك العام. حواشي المحققين ومقدماتهم غير منقولة. التفصيل في [LICENSE-DATA.md](LICENSE-DATA.md).
+
+</div>
+
+## English
+
+**Khizanat al-Maʿajim** (“The Treasury of Dictionaries”) is a set of classical Arabic dictionaries in one JSON structure: general lexicons, Qurʾan and hadith vocabulary, and technical terms. Entries share one normalised spelling of the root across all the books, and carry their volume and page in the cited edition.
+
+- `data/index.json` lists the dictionaries; `data/roots.json` maps each root to its entries in every dictionary.
+- `python tools/build_sqlite.py` builds one SQLite file with full-text search.
+- Entries were split automatically. Known gaps and measured coverage are in [docs/QUALITY.md](docs/QUALITY.md) (Arabic).
+- Code is MIT, the data structure is CC BY 4.0, and the dictionary texts are in the public domain. See [LICENSE-DATA.md](LICENSE-DATA.md).
+
+<div align="center">
+<br>
+<a href="https://github.com/samt-qa"><b>سَمْت · Samt</b></a>
+</div>

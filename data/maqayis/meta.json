@@ -1,0 +1,29 @@
+{
+ "id": "maqayis",
+ "title": "معجم مقاييس اللغة",
+ "author": "أحمد بن فارس",
+ "death_ah": 395,
+ "group": "لغة",
+ "entries": 4786,
+ "with_root": 4759,
+ "diacritics_per_letter": 0.24,
+ "edition": "الثانية، (1389 - 1392 هـ) (1969 - 1972 م)",
+ "publisher": "شركه مكتبة ومطبعة مصطفى البابي الحلبي وأولاده بمصر",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 21710,
+  "url": "https://shamela.ws/book/21710"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 3455
+  },
+  {
+   "file": "02.json",
+   "first": 3456,
+   "last": 4786
+  }
+ ]
+}

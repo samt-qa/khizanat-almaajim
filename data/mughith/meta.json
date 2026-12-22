@@ -1,0 +1,24 @@
+{
+ "id": "mughith",
+ "title": "المجموع المغيث في غريبي القرآن والحديث",
+ "author": "أبو موسى المديني",
+ "death_ah": 581,
+ "group": "غريب القرآن والحديث",
+ "entries": 2369,
+ "with_root": 2364,
+ "diacritics_per_letter": 0.36,
+ "edition": "الأولى",
+ "publisher": null,
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 17124,
+  "url": "https://shamela.ws/book/17124"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2369
+  }
+ ]
+}

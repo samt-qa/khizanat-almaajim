@@ -1,0 +1,29 @@
+{
+ "id": "misbah",
+ "title": "المصباح المنير في غريب الشرح الكبير",
+ "author": "أحمد بن محمد الفيومي",
+ "death_ah": 770,
+ "group": "لغة",
+ "entries": 2942,
+ "with_root": 2937,
+ "diacritics_per_letter": 0.83,
+ "edition": null,
+ "publisher": "المكتبة العلمية - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 12145,
+  "url": "https://shamela.ws/book/12145"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2941
+  },
+  {
+   "file": "02.json",
+   "first": 2942,
+   "last": 2942
+  }
+ ]
+}

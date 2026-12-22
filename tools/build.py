@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Build data/<id>/*.json from cached book pages.
+
+    python tools/build.py                 # every dictionary
+    python tools/build.py lisan qamus     # some of them
+
+Pages come from .cache/pages/<shamela id>.jsonl (see tools/fetch_shamela.py and tools/import_epub.py):
+one JSON object per page: {"vol": 1, "page": 12, "text": "...", "notes": true}
+"""
+import json
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import parsers
+import roots
+from arabic import letters, root_key, sort_rank, spelled
+from catalog import BOOKS
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = ROOT / '.cache' / 'pages'
+DATA = ROOT / 'data'
+PART_BYTES = 4_000_000
+EDITOR = r'(مراجع التحقيق|فهارس الكتاب|فهرس الموضوعات|مقدمة المحقق|نماذج المخطوطات)'
+
+
+def tidy(s):
+    s = s.replace('\u200c', ' ').replace('***', ' ').replace('؟؟', ' ')
+    s = re.sub(r'[^\S\u2028]+', ' ', s)
+    s = re.sub(r' ?(?:\u2028 ?)+', '\n', s)
+    s = re.sub(r' ([.،؛:؟!])', r'\1', s)
+    return s.strip(' -*\n')
+
+
+def number(x):
+    try:
+        return int(float(x))
+    except (TypeError, ValueError):
+        return None
+
+
+def parse(bid):
+    sid, _, title, author, death, group, parser, opts = BOOKS[bid]
+    pages, meta = [], {}
+    with open(PAGES / f'{sid}.jsonl', encoding='utf-8') as f:
+        for line in f:
+            p = json.loads(line)
+            if 'meta' in p:
+                meta = p['meta']
+                continue
+            pages.append((p['vol'], p['page'], p['text'], p['notes']))
+    drop = opts.get('drop')
+    book = parsers.Book(pages, drop)
+    fn = getattr(parsers, parser)
+    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue')}
+    lo, hi = 0, len(book.text)
+    if 'from' in opts:
+        lo = re.search(r'\u200c \u200c *' + re.escape(opts['from']), book.text).start()
+    if 'until' in opts:
+        hi = [m.start() for m in re.finditer(r'\u200c \u200c *' + re.escape(opts['until']), book.text)][-1]
+    raw = [e for e in fn(book, **keep) if lo <= e['start'] < hi]
+    if 'rescue' in opts:
+        raw = parsers.rescue(book, raw, *opts['rescue'])
+    raw.sort(key=lambda e: (e['start'], e['head'] is not None))
+    entries, first = [], None
+    dropped = 0
+    for i, e in enumerate(raw):
+        end = raw[i + 1]['start'] if i + 1 < len(raw) else hi
+        end = max(end, e['body'])
+        text = tidy(book.text[e['body']:end])
+        if e['head'] and re.match(EDITOR, e['head'] + ' ' + text[:40]):
+            continue
+        if e['head'] is None:
+            # a section title; long prose under it is the author's introduction to the chapter
+            if first is None or len(text) < 250:
+                dropped += len(text)
+                continue
+            e = dict(e, head=parsers.title_of(book.text[e['start']:e['start'] + 90]) or e['chapter'] or '', section=True)
+        elif first is None:
+            first = e['start']
+        if not text:
+            text = ''
+        vol, page = book.loc(e['start'])
+        entries.append({k: v for k, v in {
+            'id': None, 'root': e['root'], 'head': tidy(e['head']), 'text': text,
+            'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
+            'section': e.get('section'), '_hint': e.get('hint'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
+    merged = []
+    for e in entries:                 # 'أرخ:' + 'الإراخ: بقر الوحش' is one article
+        prev = merged[-1] if merged else None
+        if prev and prev['root'] and not prev['text'] and not e.get('section') and spelled(prev['root'], e['head']):
+            same = root_key(prev['root']) == root_key(e['root'] or '')
+            prev['text'] = e['text'] if same else f"{e['head']}: {e['text']}"
+            continue
+        if parser == 'jamhara' and not e['text']:
+            continue                       # '(ج ر ه)' only announces the permutations that follow
+        if e['root'] and letters(e['root']).startswith('ال') and len(letters(e['root'])) > 4:
+            e['root'] = None
+        merged.append(e)
+    entries = merged
+    n = 0
+    out = []
+    for e in entries:
+        if not e['text'] and not e['head']:
+            continue
+        n += 1
+        e['id'] = f'{bid}-{n}'
+        out.append(e)
+    kept = sum(len(e['text']) for e in out)
+    kept += sum(len(e['head']) + 6 for e in out)
+    total = hi - (first or 0)
+    return bid, meta, out, {'coverage': min(1, round(kept / max(total, 1), 3)), 'front_matter_chars': first or 0}
+
+
+def write(bid, meta, entries, stats):
+    sid, _, title, author, death, group, parser, _o = BOOKS[bid]
+    d = DATA / bid
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob('*.json'):
+        old.unlink()
+    parts, cur, size, spans = [], [], 0, []
+    for n, e in enumerate(entries, 1):
+        line = json.dumps({k: v for k, v in e.items() if not k.startswith('_')}, ensure_ascii=False)
+        b = len(line.encode()) + 2
+        if cur and size + b > PART_BYTES:
+            parts.append(cur)
+            cur, size = [], 0
+        if not cur:
+            spans.append(n)
+        cur.append(line)
+        size += b
+    parts.append(cur)
+    files = []
+    for i, p in enumerate(parts, 1):
+        name = f'{i:02d}.json'
+        (d / name).write_text('[\n' + ',\n'.join(p) + '\n]\n', encoding='utf-8')
+        files.append({'file': name, 'first': spans[i - 1], 'last': spans[i - 1] + len(p) - 1})
+    text = ''.join(e['text'] for e in entries[:: max(1, len(entries) // 400)])
+    info = {
+        'id': bid, 'title': title, 'author': author, 'death_ah': death, 'group': group,
+        'entries': len(entries), 'with_root': sum(1 for e in entries if e['root']),
+        'diacritics_per_letter': round(len(re.findall('[\u064b-\u0652]', text)) / max(len(letters(text)), 1), 2),
+        'edition': meta.get('edition'), 'publisher': meta.get('publisher'),
+        'source': {'library': 'EPUB'} if meta.get('from') == 'epub' else
+                  {'library': 'المكتبة الشاملة', 'book_id': sid, 'url': f'https://shamela.ws/book/{sid}'},
+        'files': files,
+    }
+    (d / 'meta.json').write_text(json.dumps(info, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return info
+
+
+def fill(path, parts):
+    """Replace what stands between <!-- name --> and <!-- /name -->."""
+    f = ROOT / path
+    text = f.read_text(encoding='utf-8')
+    for name, body in parts.items():
+        text = re.sub(f'<!-- {name} -->.*?<!-- /{name} -->', lambda _: f'<!-- {name} -->\n{body}\n<!-- /{name} -->', text, flags=re.S)
+    f.write_text(text, encoding='utf-8')
+
+
+SECTIONS = {'لغة': 'معاجم اللغة', 'غريب القرآن': 'غريب القرآن', 'غريب الحديث': 'غريب الحديث', 'غريب القرآن والحديث': 'غريب القرآن والحديث معًا',
+            'مصطلحات': 'المصطلحات', 'موضوعات وفروق': 'الموضوعات والفروق', 'عامية': 'العامية'}
+SAMPLE = ('صبر', ('maqayis', 'sihah', 'mufradat', 'misbah', 'taj'))
+
+
+def vocalised(rate):
+    return 'كامل تقريبًا' if rate >= 0.6 else 'كثير' if rate >= 0.4 else 'قليل' if rate >= 0.1 else 'بلا'
+
+
+def sample(books, index):
+    """The opening words of one root in a few dictionaries."""
+    root, ids = SAMPLE
+    rows = ['| المعجم | أول المادة | الموضع |', '|---|---|---|']
+    for b in (b for i in ids for b in books if b['id'] == i and i in index.get(root, {})):
+        n = index[root][b['id']][0]
+        part = next(f for f in b['files'] if f['first'] <= n <= f['last'])
+        e = json.loads((DATA / b['id'] / part['file']).read_text(encoding='utf-8'))[n - part['first']]
+        text = ' '.join(re.sub(r'[()]', '', e['text']).split()[:11]).rstrip('،:. ')
+        rows.append(f"| {b['title']} | {text} … | {e['vol']}/{e['page']} |")
+    return '\n'.join(rows)
+
+
+def documents(books, index):
+    """Refresh the figures and tables in the Arabic documents."""
+    tables = []
+    for g in [*SECTIONS, *dict.fromkeys(b['group'] for b in books if b['group'] not in SECTIONS)]:
+        rows = [f"| [{b['title']}](data/{b['id']}) | {b['author']} | {b['death_ah']} | {b['entries']:,} | {vocalised(b['diacritics_per_letter'])} | `{b['id']}` |"
+                for b in books if b['group'] == g]
+        if rows:
+            tables.append(f'### {SECTIONS.get(g, g)}\n\n| المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |\n|---|---|---|---:|---|---|\n' + '\n'.join(rows))
+    entries = sum(b['entries'] for b in books)
+    shield = 'https://img.shields.io/badge/'
+    number = lambda n: f'{n:,}'.replace(',', '%2C')
+    fill('README.md', {
+        'badges': '\n'.join([
+            f'![Dictionaries]({shield}dictionaries-{len(books)}-8A1538)',
+            f'![Entries]({shield}entries-{number(entries)}-8A1538)',
+            f'![Roots]({shield}roots-{number(len(index))}-8A1538)',
+            f'[![Code: MIT]({shield}code-MIT-5C0E26)](LICENSE)',
+            f'[![Data: CC BY 4.0]({shield}data-CC%20BY%204.0-5C0E26)](LICENSE-DATA.md)']),
+        'summary': f'**{len(books)} معجمًا، و{entries:,} مدخلًا، و{len(index):,} جذرًا.**',
+        'sample': sample(books, index),
+        'dictionaries': '\n\n'.join(tables)})
+    fill('docs/SOURCES.md', {'books': '\n'.join(
+        ['| المعجم | الناشر | الطبعة | المصدر |', '|---|---|---|---|']
+        + [f"| {b['title']} | {b['publisher'] or '—'} | {b['edition'] or '—'} | {'[' + str(b['source']['book_id']) + '](' + b['source']['url'] + ')' if 'url' in b['source'] else 'EPUB'} |" for b in books])})
+
+
+def write_index():
+    """data/index.json (catalogue) and data/roots.json: root -> {dictionary: [entry numbers]}."""
+    books, index = [], {}
+    for d in sorted(DATA.iterdir()):
+        if not (d / 'meta.json').exists():
+            continue
+        info = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+        books.append(info)
+        n = 0
+        for f in info['files']:
+            for e in json.loads((d / f['file']).read_text(encoding='utf-8')):
+                n += 1
+                for r in filter(None, (e.get('root'), e.get('root_alt'))):
+                    index.setdefault(r, {}).setdefault(info['id'], []).append(n)
+    books.sort(key=lambda b: (b['death_ah'], b['title']))
+    index = {r: dict(sorted(index[r].items())) for r in sorted(index, key=sort_rank)}
+    (DATA / 'index.json').write_text(json.dumps(
+        {'dictionaries': len(books), 'entries': sum(b['entries'] for b in books), 'roots': len(index), 'books': books},
+        ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    body = ',\n'.join(f'{json.dumps(r, ensure_ascii=False)}:{json.dumps(v, separators=(",", ":"))}' for r, v in index.items())
+    (DATA / 'roots.json').write_text('{\n' + body + '\n}\n', encoding='utf-8')
+    documents(books, index)
+    print(len(books), 'dictionaries,', sum(b['entries'] for b in books), 'entries,', len(index), 'roots')
+
+
+def main():
+    ids = sys.argv[1:] or list(BOOKS)
+    DATA.mkdir(exist_ok=True)
+    results = {}
+    with ProcessPoolExecutor(4) as ex:
+        order = sorted(ids, key=lambda b: -(PAGES / f'{BOOKS[b][0]}.jsonl').stat().st_size)
+        for bid, meta, entries, stats in ex.map(parse, order):
+            results[bid] = (meta, entries, stats)
+        known = roots.attested(results, DATA)
+        jobs = [(bid, results[bid][1], known) for bid in results if bid in roots.INFER]
+        for bid, entries in ex.map(roots.infer_book, *zip(*jobs)) if jobs else ():
+            results[bid] = (results[bid][0], entries, results[bid][2])
+    table = roots.weak_table([e['root'] for e in results[b][1]] for b in roots.DISTINGUISH if b in results) \
+        if len(ids) == len(BOOKS) else json.loads((ROOT / 'tools' / 'weak_roots.json').read_text(encoding='utf-8'))
+    if len(ids) == len(BOOKS):
+        (ROOT / 'tools' / 'weak_roots.json').write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+    for bid in ids:
+        meta, entries, stats = results[bid]
+        for e in entries:
+            if e['root']:
+                e['root'], alt = roots.canonical(e['root'], table)
+                if alt:
+                    e['root_alt'] = alt
+        info = write(bid, meta, entries, stats)
+        print(f"{bid:10s} entries {info['entries']:6d}  root {info['with_root']:6d}  coverage {stats['coverage']:.3f}  "
+              f"tashkil {info['diacritics_per_letter']:.2f}  parts {len(info['files'])}")
+    write_index()
+
+
+if __name__ == '__main__':
+    main()

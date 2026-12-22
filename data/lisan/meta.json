@@ -1,0 +1,79 @@
+{
+ "id": "lisan",
+ "title": "لسان العرب",
+ "author": "ابن منظور",
+ "death_ah": 711,
+ "group": "لغة",
+ "entries": 9253,
+ "with_root": 9233,
+ "diacritics_per_letter": 0.65,
+ "edition": "الثالثة - 1414 هـ",
+ "publisher": "دار صادر - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 1687,
+  "url": "https://shamela.ws/book/1687"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 745
+  },
+  {
+   "file": "02.json",
+   "first": 746,
+   "last": 1879
+  },
+  {
+   "file": "03.json",
+   "first": 1880,
+   "last": 2675
+  },
+  {
+   "file": "04.json",
+   "first": 2676,
+   "last": 3179
+  },
+  {
+   "file": "05.json",
+   "first": 3180,
+   "last": 4269
+  },
+  {
+   "file": "06.json",
+   "first": 4270,
+   "last": 5158
+  },
+  {
+   "file": "07.json",
+   "first": 5159,
+   "last": 6020
+  },
+  {
+   "file": "08.json",
+   "first": 6021,
+   "last": 6783
+  },
+  {
+   "file": "09.json",
+   "first": 6784,
+   "last": 7530
+  },
+  {
+   "file": "10.json",
+   "first": 7531,
+   "last": 8318
+  },
+  {
+   "file": "11.json",
+   "first": 8319,
+   "last": 8897
+  },
+  {
+   "file": "12.json",
+   "first": 8898,
+   "last": 9253
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "shams",
+ "title": "شمس العلوم ودواء كلام العرب من الكلوم",
+ "author": "نشوان الحميري",
+ "death_ah": 573,
+ "group": "لغة",
+ "entries": 30332,
+ "with_root": 26701,
+ "diacritics_per_letter": 0.14,
+ "edition": "الأولى، 1420 هـ - 1999 م",
+ "publisher": "دار الفكر المعاصر (بيروت - لبنان)، دار الفكر (دمشق - سورية)",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 23358,
+  "url": "https://shamela.ws/book/23358"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 9898
+  },
+  {
+   "file": "02.json",
+   "first": 9899,
+   "last": 19919
+  },
+  {
+   "file": "03.json",
+   "first": 19920,
+   "last": 30332
+  }
+ ]
+}

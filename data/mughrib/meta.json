@@ -1,0 +1,24 @@
+{
+ "id": "mughrib",
+ "title": "المغرب في ترتيب المعرب",
+ "author": "ناصر الدين المطرزي",
+ "death_ah": 610,
+ "group": "مصطلحات",
+ "entries": 2335,
+ "with_root": 2328,
+ "diacritics_per_letter": 0.82,
+ "edition": "دون تاريخ",
+ "publisher": "دار الكتاب العربي - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 8459,
+  "url": "https://shamela.ws/book/8459"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2335
+  }
+ ]
+}
