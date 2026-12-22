@@ -1,7 +1,7 @@
 {
- "dictionaries": 38,
- "entries": 200484,
- "roots": 15435,
+ "dictionaries": 45,
+ "entries": 230806,
+ "roots": 15562,
  "books": [
   {
    "id": "ayn",
@@ -29,6 +29,78 @@
      "file": "02.json",
      "first": 4803,
      "last": 5849
+    }
+   ]
+  },
+  {
+   "id": "jim",
+   "title": "الجيم",
+   "author": "أبو عمرو الشيباني",
+   "death_ah": 206,
+   "group": "لغة",
+   "entries": 9799,
+   "with_root": 9251,
+   "diacritics_per_letter": 0.23,
+   "edition": "١٣٩٤ هـ - ١٩٧٤ م",
+   "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7302,
+    "url": "https://shamela.ws/book/7302"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 9799
+    }
+   ]
+  },
+  {
+   "id": "qutayba",
+   "title": "غريب القرآن",
+   "author": "ابن قتيبة",
+   "death_ah": 276,
+   "group": "غريب القرآن",
+   "entries": 3653,
+   "with_root": 1706,
+   "diacritics_per_letter": 0.2,
+   "edition": null,
+   "publisher": "دار الكتب العلمية (لعلها مصورة عن الطبعة المصرية)",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 3259,
+    "url": "https://shamela.ws/book/3259"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3653
+    }
+   ]
+  },
+  {
+   "id": "harbi",
+   "title": "غريب الحديث للحربي",
+   "author": "إبراهيم الحربي",
+   "death_ah": 285,
+   "group": "غريب الحديث",
+   "entries": 384,
+   "with_root": 379,
+   "diacritics_per_letter": 0.86,
+   "edition": "الأولى، ١٤٠٥",
+   "publisher": "جامعة أم القرى - مكة المكرمة",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 13133,
+    "url": "https://shamela.ws/book/13133"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 384
     }
    ]
   },
@@ -425,6 +497,54 @@
    ]
   },
   {
+   "id": "afal",
+   "title": "كتاب الأفعال",
+   "author": "ابن القطاع الصقلي",
+   "death_ah": 515,
+   "group": "لغة",
+   "entries": 5927,
+   "with_root": 5806,
+   "diacritics_per_letter": 0.12,
+   "edition": "الأولى ١٤٠٣هـ -١٩٨٣م",
+   "publisher": "عالم الكتب",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 12050,
+    "url": "https://shamela.ws/book/12050"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 5927
+    }
+   ]
+  },
+  {
+   "id": "talaba",
+   "title": "طلبة الطلبة",
+   "author": "أبو حفص النسفي",
+   "death_ah": 537,
+   "group": "مصطلحات",
+   "entries": 1702,
+   "with_root": 1690,
+   "diacritics_per_letter": 0.83,
+   "edition": "بدون طبعة",
+   "publisher": "المطبعة العامرة، مكتبة المثنى ببغداد",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 6039,
+    "url": "https://shamela.ws/book/6039"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1702
+    }
+   ]
+  },
+  {
    "id": "asas",
    "title": "أساس البلاغة",
    "author": "جار الله الزمخشري",
@@ -560,6 +680,30 @@
    ]
   },
   {
+   "id": "ibnjawzi",
+   "title": "غريب الحديث لابن الجوزي",
+   "author": "ابن الجوزي",
+   "death_ah": 597,
+   "group": "غريب الحديث",
+   "entries": 6283,
+   "with_root": 6107,
+   "diacritics_per_letter": 0.33,
+   "edition": "الأولى، ١٤٠٥ - ١٩٨٥",
+   "publisher": "دار الكتب العلمية - بيروت - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 2911,
+    "url": "https://shamela.ws/book/2911"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 6283
+    }
+   ]
+  },
+  {
    "id": "nihaya",
    "title": "النهاية في غريب الحديث والأثر",
    "author": "مجد الدين ابن الأثير",
@@ -691,6 +835,30 @@
      "file": "01.json",
      "first": 1,
      "last": 3478
+    }
+   ]
+  },
+  {
+   "id": "mutli",
+   "title": "المطلع على ألفاظ المقنع",
+   "author": "شمس الدين البعلي",
+   "death_ah": 709,
+   "group": "مصطلحات",
+   "entries": 2574,
+   "with_root": 2472,
+   "diacritics_per_letter": 0.04,
+   "edition": "الطبعة الأولى ١٤٢٣ هـ - ٢٠٠٣ م",
+   "publisher": "مكتبة السوادي للتوزيع",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 11809,
+    "url": "https://shamela.ws/book/11809"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2574
     }
    ]
   },

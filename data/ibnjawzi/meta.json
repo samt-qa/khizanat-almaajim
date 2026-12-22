@@ -1,0 +1,24 @@
+{
+ "id": "ibnjawzi",
+ "title": "غريب الحديث لابن الجوزي",
+ "author": "ابن الجوزي",
+ "death_ah": 597,
+ "group": "غريب الحديث",
+ "entries": 6283,
+ "with_root": 6107,
+ "diacritics_per_letter": 0.33,
+ "edition": "الأولى، ١٤٠٥ - ١٩٨٥",
+ "publisher": "دار الكتب العلمية - بيروت - لبنان",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 2911,
+  "url": "https://shamela.ws/book/2911"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 6283
+  }
+ ]
+}

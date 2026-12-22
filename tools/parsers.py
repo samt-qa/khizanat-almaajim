@@ -5,7 +5,9 @@ Every parser receives a Book (joined text + page map) and yields dicts:
 `start`/`body` are offsets of the entry and of its text in Book.text.
 """
 import bisect
+import json
 import re
+from pathlib import Path
 
 from arabic import (HAMZA, LETTER_NAMES, RANK, WEAK, letter_names, letters, root_key, same_letter, sort_rank, spelled, strip)
 
@@ -857,3 +859,17 @@ def shams(book):
             yield entry(a, a, None, None, chapter)
         else:
             yield entry(a, a, None, None, chapter)      # patterns: «فَعْلٌ، بفتح الفاء»
+
+
+FOUR = ('علضه', 'عضله', 'علفت', 'خلصت')      # real roots of four letters
+
+
+def without_suffix(entries, extra='ت'):
+    """'وَعُسَتِ الأرض', 'لَكَزَه': a verb taken with its suffix for a root of four letters. The three before it are the root."""
+    path = Path(__file__).resolve().parent.parent / 'data' / 'roots.json'
+    known = {r for r, d in json.loads(path.read_text(encoding='utf-8')).items() if {'lisan', 'taj', 'qamus', 'sihah'} & set(d)}
+    for e in entries:
+        r = (e['root'] or '').replace('ء', 'أ')
+        if len(r) == 4 and r[-1] in extra and r[:2] != r[2:] and r not in FOUR and r[:3] in known:
+            e['root'], e['inferred'] = r[:3], True
+        yield e

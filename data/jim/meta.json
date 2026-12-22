@@ -1,0 +1,24 @@
+{
+ "id": "jim",
+ "title": "الجيم",
+ "author": "أبو عمرو الشيباني",
+ "death_ah": 206,
+ "group": "لغة",
+ "entries": 9799,
+ "with_root": 9251,
+ "diacritics_per_letter": 0.23,
+ "edition": "١٣٩٤ هـ - ١٩٧٤ م",
+ "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 7302,
+  "url": "https://shamela.ws/book/7302"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 9799
+  }
+ ]
+}

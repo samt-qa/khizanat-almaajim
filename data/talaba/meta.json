@@ -1,0 +1,24 @@
+{
+ "id": "talaba",
+ "title": "طلبة الطلبة",
+ "author": "أبو حفص النسفي",
+ "death_ah": 537,
+ "group": "مصطلحات",
+ "entries": 1702,
+ "with_root": 1690,
+ "diacritics_per_letter": 0.83,
+ "edition": "بدون طبعة",
+ "publisher": "المطبعة العامرة، مكتبة المثنى ببغداد",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 6039,
+  "url": "https://shamela.ws/book/6039"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1702
+  }
+ ]
+}

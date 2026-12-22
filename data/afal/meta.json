@@ -1,0 +1,24 @@
+{
+ "id": "afal",
+ "title": "كتاب الأفعال",
+ "author": "ابن القطاع الصقلي",
+ "death_ah": 515,
+ "group": "لغة",
+ "entries": 5927,
+ "with_root": 5806,
+ "diacritics_per_letter": 0.12,
+ "edition": "الأولى ١٤٠٣هـ -١٩٨٣م",
+ "publisher": "عالم الكتب",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 12050,
+  "url": "https://shamela.ws/book/12050"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 5927
+  }
+ ]
+}

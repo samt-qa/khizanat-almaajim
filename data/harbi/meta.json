@@ -1,0 +1,24 @@
+{
+ "id": "harbi",
+ "title": "غريب الحديث للحربي",
+ "author": "إبراهيم الحربي",
+ "death_ah": 285,
+ "group": "غريب الحديث",
+ "entries": 384,
+ "with_root": 379,
+ "diacritics_per_letter": 0.86,
+ "edition": "الأولى، ١٤٠٥",
+ "publisher": "جامعة أم القرى - مكة المكرمة",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 13133,
+  "url": "https://shamela.ws/book/13133"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 384
+  }
+ ]
+}
