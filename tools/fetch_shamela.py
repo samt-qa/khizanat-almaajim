@@ -28,6 +28,8 @@ def main(src=None):
     pages.mkdir(parents=True, exist_ok=True)
     want = defaultdict(set)
     for v in BOOKS.values():
+        if v[1] == 'turath':
+            continue
         want[v[1]].add(str(v[0]))
     for cat, ids in want.items():
         f = Path(src, f'c{cat:03d}.parquet') if src else cache / f'c{cat:03d}.parquet'

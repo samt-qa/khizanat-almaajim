@@ -1,4 +1,7 @@
-"""The dictionaries built from the Shamela page export (book ids are shamela.ws ids)."""
+"""The dictionaries (book ids are shamela.ws ids).
+
+The second field is the category file of the Shamela page export, or 'turath' for books fetched from Turath.
+"""
 # Options: 'from' / 'until' are the headings where the author's text begins and ends
 # (what lies outside is a modern editor's preface or index, and is not copied).
 # 'rescue': (pattern, rhyme order) finds heads whose heading mark is missing in the source.
@@ -38,4 +41,13 @@ BOOKS = {
  'furuq':     (10414, 30, 'الفروق اللغوية', 'أبو هلال العسكري', 395, 'موضوعات وفروق', 'furuq', {}),
  'mukhassas': (3590, 30, 'المخصص', 'ابن سيده', 458, 'موضوعات وفروق', 'theme', {}),
  'taymur':    (150964, 29, 'معجم تيمور الكبير في الألفاظ العامية', 'أحمد تيمور باشا', 1348, 'عامية', 'colon', {'words': True, 'from': 'أما بعد'}),
+ 'faiq': (7015, 'turath', 'الفائق في غريب الحديث والأثر', 'جار الله الزمخشري', 538, 'غريب الحديث', 'faiq',
+             {'drop': r'^\s*[٠-٩]{1,2} ?- ?|\] ?[٠-٩]{1,3} ?\[|\[[٠-٩ ]+\]|\([٠-٩ ]+\)|[٠-٩]+(?: ?-)?'}),
+ 'diwan': (9263, 'turath', 'معجم ديوان الأدب', 'أبو إبراهيم الفارابي', 350, 'لغة', 'diwan', {}),
+ 'sijistani': (22910, 'turath', 'غريب القرآن المسمى بنزهة القلوب', 'أبو بكر السجستاني', 330, 'غريب القرآن', 'sijistani', {}),
+ 'dustur': (7038, 'turath', 'دستور العلماء', 'عبد النبي الأحمد نكري', 1173, 'مصطلحات', 'dustur', {'until': '(بِسم الله الرَّحْمَن الرَّحِيم)'}),
+ 'kashshaf': (2573, 'turath', 'كشاف اصطلاحات الفنون والعلوم', 'محمد علي التهانوي', 1158, 'مصطلحات', 'kashshaf', {}),
 }
+
+# pages missing from the export, completed from Turath
+TURATH_PAGES = {'tawqif': [54]}

@@ -1,0 +1,24 @@
+{
+ "id": "sijistani",
+ "title": "غريب القرآن المسمى بنزهة القلوب",
+ "author": "أبو بكر السجستاني",
+ "death_ah": 330,
+ "group": "غريب القرآن",
+ "entries": 2184,
+ "with_root": 2153,
+ "diacritics_per_letter": 0.32,
+ "edition": "الأولى، ١٤١٦ هـ - ١٩٩٥ م",
+ "publisher": "دار قتيبة - سوريا",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 22910,
+  "url": "https://shamela.ws/book/22910"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 2184
+  }
+ ]
+}

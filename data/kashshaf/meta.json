@@ -1,0 +1,29 @@
+{
+ "id": "kashshaf",
+ "title": "كشاف اصطلاحات الفنون والعلوم",
+ "author": "محمد علي التهانوي",
+ "death_ah": 1158,
+ "group": "مصطلحات",
+ "entries": 3214,
+ "with_root": 2962,
+ "diacritics_per_letter": 0.03,
+ "edition": "الأولى - ١٩٩٦ م.",
+ "publisher": "مكتبة لبنان ناشرون - بيروت",
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 2573,
+  "url": "https://shamela.ws/book/2573"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 1741
+  },
+  {
+   "file": "02.json",
+   "first": 1742,
+   "last": 3214
+  }
+ ]
+}

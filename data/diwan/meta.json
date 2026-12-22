@@ -1,0 +1,34 @@
+{
+ "id": "diwan",
+ "title": "معجم ديوان الأدب",
+ "author": "أبو إبراهيم الفارابي",
+ "death_ah": 350,
+ "group": "لغة",
+ "entries": 24050,
+ "with_root": 23791,
+ "diacritics_per_letter": 0.41,
+ "edition": "١٤٢٤ هـ - ٢٠٠٣ م",
+ "publisher": null,
+ "source": {
+  "library": "المكتبة الشاملة",
+  "book_id": 9263,
+  "url": "https://shamela.ws/book/9263"
+ },
+ "files": [
+  {
+   "file": "01.json",
+   "first": 1,
+   "last": 11347
+  },
+  {
+   "file": "02.json",
+   "first": 11348,
+   "last": 22525
+  },
+  {
+   "file": "03.json",
+   "first": 22526,
+   "last": 24050
+  }
+ ]
+}

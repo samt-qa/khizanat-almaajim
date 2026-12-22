@@ -359,23 +359,28 @@ def order_from_word(names, word, limit=4):
     w = letters(word).translate(HAMZA)
     w = w[2:] if w.startswith('ال') and len(w) > 4 else w
     best = None
-    for perm_ in set(permutations(names)):
-        i, cost, ok = 0, 0, True
-        for c in perm_:
+    for perm_ in sorted(set(permutations(names))):
+        i, cost, ok, lost = 0, 0, True, 9
+        for at, c in enumerate(perm_):
             j = i
             while j < len(w) and not same_letter(w[j], c):
                 j += 1
             if j == len(w):
                 if c in WEAK:
                     cost += 3
+                    lost = min(lost, at)
                     continue
                 ok = False
                 break
             cost += j - i
             i = j + 1
-        if ok and (best is None or cost < best[0]):
-            best = (cost, ''.join(perm_))
-    return root_key(best[1]).replace('ء', 'أ') if best and best[0] <= limit else None
+        # equal costs: the letters as they stand in the word, not a verb's prefix ت, and a lost weak letter last (خَبَتْ > خبو)
+        word_ = ''.join(perm_)
+        rank = (cost, root_key(word_) not in root_key(w), w[:1] == 'ت' == perm_[0] and 'ت' in w[1:-1],
+                w[-1:] == 'ء' != perm_[-1].translate(HAMZA), -lost, word_)
+        if ok and (best is None or rank < best):
+            best = rank
+    return root_key(best[-1]).replace('ء', 'أ') if best and best[0] <= limit else None
 
 
 def after_root(s, pos):

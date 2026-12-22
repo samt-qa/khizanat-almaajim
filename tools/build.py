@@ -7,6 +7,7 @@
 Pages come from .cache/pages/<shamela id>.jsonl (see tools/fetch_shamela.py and tools/import_epub.py):
 one JSON object per page: {"vol": 1, "page": 12, "text": "...", "notes": true}
 """
+import importlib
 import json
 import re
 import sys
@@ -52,7 +53,7 @@ def parse(bid):
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
     drop = opts.get('drop')
     book = parsers.Book(pages, drop)
-    fn = getattr(parsers, parser)
+    fn = getattr(parsers, parser, None) or getattr(importlib.import_module('parser_' + parser), parser)
     keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue')}
     lo, hi = 0, len(book.text)
     if 'from' in opts:
@@ -83,7 +84,7 @@ def parse(bid):
             text = ''
         vol, page = book.loc(e['start'])
         entries.append({k: v for k, v in {
-            'id': None, 'root': e['root'], 'head': tidy(e['head']), 'text': text,
+            'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'head': tidy(e['head']), 'text': text,
             'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
             'section': e.get('section'), '_hint': e.get('hint'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
     merged = []

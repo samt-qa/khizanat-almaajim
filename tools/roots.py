@@ -6,7 +6,7 @@ from collections import defaultdict
 from arabic import HAMZA, WEAK, letters, root_key, same_letter
 
 EXPLICIT = ('lisan', 'taj', 'sihah', 'muhkam', 'maqayis', 'mukhtar', 'takmila', 'nihaya', 'asas', 'ubab', 'misbah')
-INFER = ('taj', 'qamus', 'shams', 'basair', 'tarifat', 'tawqif', 'kulliyyat', 'taymur', 'tuhfa', 'mufradat')
+INFER = ('taj', 'qamus', 'shams', 'basair', 'tarifat', 'tawqif', 'kulliyyat', 'taymur', 'tuhfa', 'mufradat', 'dustur', 'kashshaf')
 
 
 
@@ -138,8 +138,8 @@ def infer_book(bid, entries, known):
         if e['root'] or e.get('section') or re.match('سورة |ذكر ', e['head']):
             continue
         head = re.split(r'[\s:،]', re.sub(r'^\W+', '', e['head']))[0]
-        hint = tuple(e.get('_hint') or ()) + (None, None, None)
-        r = infer(head, index, hint[0], hint[1], hint[2], e.get('_exact', False))
+        hint = tuple(e.get('_hint') or ()) + (None, None, None, None)
+        r = hint[3] or infer(head, index, hint[0], hint[1], hint[2], e.get('_exact', False))
         if not r and hint[0] and hint[1]:         # 'رجلٌ خِنْثَبَةٌ': the word treated comes after the first
             for w in e['text'].split()[1:5]:
                 r = infer(w, index, hint[0], hint[1], hint[2], e.get('_exact', False))

@@ -1,7 +1,7 @@
 {
- "dictionaries": 33,
- "entries": 164704,
- "roots": 15338,
+ "dictionaries": 38,
+ "entries": 200484,
+ "roots": 15435,
  "books": [
   {
    "id": "ayn",
@@ -58,6 +58,64 @@
      "file": "02.json",
      "first": 4102,
      "last": 4908
+    }
+   ]
+  },
+  {
+   "id": "sijistani",
+   "title": "غريب القرآن المسمى بنزهة القلوب",
+   "author": "أبو بكر السجستاني",
+   "death_ah": 330,
+   "group": "غريب القرآن",
+   "entries": 2184,
+   "with_root": 2153,
+   "diacritics_per_letter": 0.32,
+   "edition": "الأولى، ١٤١٦ هـ - ١٩٩٥ م",
+   "publisher": "دار قتيبة - سوريا",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 22910,
+    "url": "https://shamela.ws/book/22910"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2184
+    }
+   ]
+  },
+  {
+   "id": "diwan",
+   "title": "معجم ديوان الأدب",
+   "author": "أبو إبراهيم الفارابي",
+   "death_ah": 350,
+   "group": "لغة",
+   "entries": 24050,
+   "with_root": 23791,
+   "diacritics_per_letter": 0.41,
+   "edition": "١٤٢٤ هـ - ٢٠٠٣ م",
+   "publisher": null,
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 9263,
+    "url": "https://shamela.ws/book/9263"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 11347
+    },
+    {
+     "file": "02.json",
+     "first": 11348,
+     "last": 22525
+    },
+    {
+     "file": "03.json",
+     "first": 22526,
+     "last": 24050
     }
    ]
   },
@@ -387,6 +445,30 @@
      "file": "01.json",
      "first": 1,
      "last": 3707
+    }
+   ]
+  },
+  {
+   "id": "faiq",
+   "title": "الفائق في غريب الحديث والأثر",
+   "author": "جار الله الزمخشري",
+   "death_ah": 538,
+   "group": "غريب الحديث",
+   "entries": 3498,
+   "with_root": 3175,
+   "diacritics_per_letter": 0.33,
+   "edition": "الثانية",
+   "publisher": "دار المعرفة - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7015,
+    "url": "https://shamela.ws/book/7015"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 3498
     }
    ]
   },
@@ -895,8 +977,8 @@
    "author": "عبد الرؤوف المناوي",
    "death_ah": 1031,
    "group": "مصطلحات",
-   "entries": 2921,
-   "with_root": 2752,
+   "entries": 2932,
+   "with_root": 2761,
    "diacritics_per_letter": 0.01,
    "edition": "الأولى، 1410 هـ - 1990 م",
    "publisher": "عالم الكتب، القاهرة - مصر",
@@ -909,7 +991,7 @@
     {
      "file": "01.json",
      "first": 1,
-     "last": 2921
+     "last": 2932
     }
    ]
   },
@@ -939,6 +1021,64 @@
      "file": "02.json",
      "first": 852,
      "last": 925
+    }
+   ]
+  },
+  {
+   "id": "kashshaf",
+   "title": "كشاف اصطلاحات الفنون والعلوم",
+   "author": "محمد علي التهانوي",
+   "death_ah": 1158,
+   "group": "مصطلحات",
+   "entries": 3214,
+   "with_root": 2962,
+   "diacritics_per_letter": 0.03,
+   "edition": "الأولى - ١٩٩٦ م.",
+   "publisher": "مكتبة لبنان ناشرون - بيروت",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 2573,
+    "url": "https://shamela.ws/book/2573"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 1741
+    },
+    {
+     "file": "02.json",
+     "first": 1742,
+     "last": 3214
+    }
+   ]
+  },
+  {
+   "id": "dustur",
+   "title": "دستور العلماء",
+   "author": "عبد النبي الأحمد نكري",
+   "death_ah": 1173,
+   "group": "مصطلحات",
+   "entries": 2823,
+   "with_root": 2721,
+   "diacritics_per_letter": 0.37,
+   "edition": "الأولى، ١٤٢١ هـ - ٢٠٠٠ م",
+   "publisher": "دار الكتب العلمية، بيروت - لبنان",
+   "source": {
+    "library": "المكتبة الشاملة",
+    "book_id": 7038,
+    "url": "https://shamela.ws/book/7038"
+   },
+   "files": [
+    {
+     "file": "01.json",
+     "first": 1,
+     "last": 2542
+    },
+    {
+     "file": "02.json",
+     "first": 2543,
+     "last": 2823
     }
    ]
   },
