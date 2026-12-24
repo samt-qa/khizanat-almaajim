@@ -14,6 +14,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import ids
 import parsers
 import roots
 from arabic import letter_names, letters, root_key, sort_rank, spelled, strip
@@ -22,6 +23,7 @@ from catalog import BOOKS
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / '.cache' / 'pages'
 FIX = json.loads((ROOT / 'tools' / 'heads_fix.json').read_text(encoding='utf-8'))
+RESTORED = json.loads((ROOT / 'tools' / 'restored.json').read_text(encoding='utf-8'))
 DATA = ROOT / 'data'
 PART_BYTES = 4_000_000
 EDITOR = r'(مراجع التحقيق|فهارس الكتاب|فهرس الموضوعات|مقدمة المحقق|نماذج المخطوطات)'
@@ -63,11 +65,14 @@ def correct(book, raw, table, words=False):
                 used.add(i)
                 if new == '-':            # the publisher's words
                     out.append(dict(e, cut=True))
+                elif new == '?':          # an article without a root
+                    out.append(dict(e, root=None, inferred=None, none=True, head=word[0] if word else e['head']))
                 elif new == '':           # the introduction of a chapter
                     out.append(dict(e, head=None, root=None, body=e['start']))
                 elif new:                 # one head, or several that share the article
                     first, *more = new.split()
-                    out.append(dict(e, head=word[0] if word else e['head'] if words else '، '.join([first, *more]), root=first, exact=True, **({'also': more} if more else {})))
+                    out.append(dict(e, head=word[0] if word else e['head'] if words else '، '.join([first, *more]), root=first, exact=True,
+                                    **({'also': more} if more else {}), **({'inferred': True} if words else {})))
                 break
         else:
             out.append(e)
@@ -114,6 +119,25 @@ def restore(pages, passages):
     if todo:
         raise ValueError(f'no page for {list(todo)}')
     return out
+
+
+def mend(pages, rows):
+    """Put back sentences that the source lost (tools/restored.json). 'after' is the text just before the gap, 'cut' a
+    broken piece that goes; a row without 'after' is a whole page."""
+    pages = [list(p) for p in pages]
+    for r in rows:
+        if 'after' not in r:
+            i = max((number(p[1]), i) for i, p in enumerate(pages) if number(p[0]) == r['vol'] and (number(p[1]) or r['page']) < r['page'])[1]
+            pages.insert(i + 1, [pages[i][0], type(pages[i][1])(r['page']), r['text'], False])
+            continue
+        found = [p for p in pages if (p[0], p[1]) == (r['vol'], r['page']) and r['after'] in p[2]]
+        if len(found) != 1 or r['after'] and found[0][2].count(r['after']) != 1:
+            raise ValueError(f"no single place for {r['vol']}:{r['page']} {r['after']!r}")
+        head, tail = found[0][2].split(r['after']) if r['after'] else ('', found[0][2])
+        if not tail.startswith(cut := r.get('cut', '')):
+            raise ValueError(f"{cut!r} does not follow {r['after']!r}")
+        found[0][2] = head + r['after'] + r['text'] + tail[len(cut):]
+    return pages
 
 
 # books that print a short article right after the chapter title, without a heading of its own
@@ -169,6 +193,8 @@ def parse(bid):
                 meta = p['meta']
                 continue
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
+    if bid in RESTORED:
+        pages = mend(pages, RESTORED[bid])
     if 'missing' in opts:
         pages = restore(pages, json.loads((ROOT / 'tools' / opts['missing']).read_text(encoding='utf-8')))
     if 'marks' in opts:                    # a printed number that shows where a head stands: '12 - (أ ت ي)'
@@ -212,7 +238,7 @@ def parse(bid):
         entries.append({k: v for k, v in {
             'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'root_also': e.get('also') or None, 'head': tidy(e['head']), 'text': text,
             'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
-            'section': e.get('section'), '_hint': e.get('hint'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
+            'section': e.get('section'), '_hint': e.get('hint'), '_none': e.get('none'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
     merged = []
     for e in entries:                 # 'أرخ:' + 'الإراخ: بقر الوحش' is one article
         prev = merged[-1] if merged else None
@@ -234,18 +260,12 @@ def parse(bid):
             e['root'] = None
         merged.append(e)
     entries = merged
-    n = 0
-    out = []
-    for e in entries:
-        if not e['text'] and not e['head']:
-            continue
-        n += 1
-        e['id'] = f'{bid}-{n}'
-        out.append(e)
+    out = [e for e in entries if e['text'] or e['head']]
+    gone = ids.number(bid, out)
     kept = sum(len(e['text']) for e in out)
     kept += sum(len(e['head']) + 6 for e in out)
     total = hi - (first or 0)
-    return bid, meta, out, {'coverage': min(1, round(kept / max(total, 1), 3)), 'front_matter_chars': first or 0}
+    return bid, meta, out, {'coverage': min(1, round(kept / max(total, 1), 3)), 'front_matter_chars': first or 0, 'gone': gone}
 
 
 def write(bid, meta, entries, stats):
@@ -270,7 +290,7 @@ def write(bid, meta, entries, stats):
     for i, p in enumerate(parts, 1):
         name = f'{i:02d}.json'
         (d / name).write_text('[\n' + ',\n'.join(p) + '\n]\n', encoding='utf-8')
-        files.append({'file': name, 'first': spans[i - 1], 'last': spans[i - 1] + len(p) - 1})
+        files.append({'file': name, 'first': spans[i - 1], 'last': spans[i - 1] + len(p) - 1, 'ids': ids.runs(entries[spans[i - 1] - 1:spans[i - 1] - 1 + len(p)])})
     text = ''.join(e['text'] for e in entries[:: max(1, len(entries) // 400)])
     info = {
         'id': bid, 'title': title, 'author': author, 'death_ah': death, 'group': group,
@@ -343,7 +363,7 @@ def documents(books, index):
 
 
 def write_index():
-    """data/index.json (catalogue) and data/roots.json: root -> {dictionary: [entry numbers]}."""
+    """data/index.json (catalogue) and data/roots.json: root -> {dictionary: [positions]}."""
     books, index = [], {}
     for d in sorted(DATA.iterdir()):
         if not (d / 'meta.json').exists():
@@ -359,7 +379,7 @@ def write_index():
     books.sort(key=lambda b: (b['death_ah'], b['title']))
     index = {r: dict(sorted(index[r].items())) for r in sorted(index, key=sort_rank)}
     (DATA / 'index.json').write_text(json.dumps(
-        {'dictionaries': len(books), 'entries': sum(b['entries'] for b in books), 'roots': len(index), 'books': books},
+        {'version': (ROOT / 'VERSION').read_text(encoding='utf-8').strip(), 'dictionaries': len(books), 'entries': sum(b['entries'] for b in books), 'roots': len(index), 'books': books},
         ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     body = ',\n'.join(f'{json.dumps(r, ensure_ascii=False)}:{json.dumps(v, separators=(",", ":"))}' for r, v in index.items())
     (DATA / 'roots.json').write_text('{\n' + body + '\n}\n', encoding='utf-8')
@@ -368,11 +388,11 @@ def write_index():
 
 
 def main():
-    ids = sys.argv[1:] or list(BOOKS)
+    chosen = sys.argv[1:] or list(BOOKS)
     DATA.mkdir(exist_ok=True)
     results = {}
     with ProcessPoolExecutor(4) as ex:
-        order = sorted(ids, key=lambda b: -(PAGES / f'{BOOKS[b][0]}.jsonl').stat().st_size)
+        order = sorted(chosen, key=lambda b: -(PAGES / f'{BOOKS[b][0]}.jsonl').stat().st_size)
         for bid, meta, entries, stats in ex.map(parse, order):
             results[bid] = (meta, entries, stats)
         known = roots.attested(results, DATA)
@@ -380,10 +400,10 @@ def main():
         for bid, entries in ex.map(roots.infer_book, *zip(*jobs)) if jobs else ():
             results[bid] = (results[bid][0], entries, results[bid][2])
     table = roots.weak_table([r for e in results[b][1] for r in (e['root'], *e.get('root_also', ()))] for b in roots.DISTINGUISH if b in results) \
-        if len(ids) == len(BOOKS) else json.loads((ROOT / 'tools' / 'weak_roots.json').read_text(encoding='utf-8'))
-    if len(ids) == len(BOOKS):
+        if len(chosen) == len(BOOKS) else json.loads((ROOT / 'tools' / 'weak_roots.json').read_text(encoding='utf-8'))
+    if len(chosen) == len(BOOKS):
         (ROOT / 'tools' / 'weak_roots.json').write_text(json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
-    for bid in ids:
+    for bid in chosen:
         meta, entries, stats = results[bid]
         for e in entries:
             if e['root']:
@@ -396,6 +416,13 @@ def main():
         info = write(bid, meta, entries, stats)
         print(f"{bid:10s} entries {info['entries']:6d}  root {info['with_root']:6d}  coverage {stats['coverage']:.3f}  "
               f"tashkil {info['diacritics_per_letter']:.2f}  parts {len(info['files'])}")
+    moved = DATA / 'moved.json'            # the entries that were joined to another since version 1.0
+    gone = {a: b for a, b in (json.loads(moved.read_text(encoding='utf-8')) if moved.exists() else {}).items() if a.rsplit('-', 1)[0] not in chosen}
+    for bid in chosen:
+        gone.update(results[bid][2]['gone'])
+    order = {b: i for i, b in enumerate(BOOKS)}
+    rows = sorted(gone.items(), key=lambda x: (order[x[0].rsplit('-', 1)[0]], int(x[0].rsplit('-', 1)[1])))
+    moved.write_text('{' + ','.join(f'\n{json.dumps(a)}: {json.dumps(b)}' for a, b in rows) + '\n}\n', encoding='utf-8')
     write_index()
 
 

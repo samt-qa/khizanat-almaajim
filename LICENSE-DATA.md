@@ -10,7 +10,7 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 - The structure added to the texts in `data/`: division into entries, normalised roots, and indexes / التنظيم المضاف إلى النصوص: التقسيم والجذور الموحّدة والفهارس
 - `README.md` and `docs/` / التوثيق
 
-The code (`tools/`, `tests/`) is under the MIT license in [`LICENSE`](LICENSE).
+The code (`tools/`, `tests/`, `examples/`) is under the MIT license in [`LICENSE`](LICENSE).
 
 ## What is NOT covered / ما لا تشمله
 

@@ -5,7 +5,7 @@
  "death_ah": 1348,
  "group": "عامية",
  "entries": 3889,
- "with_root": 3141,
+ "with_root": 3040,
  "diacritics_per_letter": 0.02,
  "edition": "الثانية، 1422 هـ - 2002 م",
  "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
@@ -18,7 +18,13 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3889
+   "last": 3889,
+   "ids": [
+    [
+     1,
+     3889
+    ]
+   ]
   }
  ]
 }

@@ -9,6 +9,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import ids
 from arabic import spelled
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
@@ -18,14 +19,18 @@ def check(bid):
     d, errors = DATA / bid, []
     info = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
     n = empty = rooted = good = marks = 0
+    seen = set()
     for f in info['files']:
         rows = json.loads((d / f['file']).read_text(encoding='utf-8'))
         if f['first'] != n + 1 or f['last'] != n + len(rows):
             errors.append(f'{bid}/{f["file"]}: wrong range')
+        if f['ids'] != ids.runs(rows):
+            errors.append(f'{bid}/{f["file"]}: wrong ids')
         for e in rows:
             n += 1
-            if e['id'] != f'{bid}-{n}':
+            if not re.fullmatch(bid + r'-[1-9]\d*', e['id']) or e['id'] in seen:
                 errors.append(f'{bid}: id {e["id"]} at {n}')
+            seen.add(e['id'])
             if not isinstance(e.get('head'), str) or not isinstance(e.get('text'), str) or 'root' not in e:
                 errors.append(f'{e["id"]}: missing field')
             if re.search('[\u200c\ufffd⦗⦘]|<[a-zA-Z/]', e['text']):
@@ -56,6 +61,8 @@ def main():
         for bid, nums in where.items():
             if bid not in sizes or not all(1 <= x <= sizes[bid] for x in nums):
                 failed.append(f'roots.json: {r} -> {bid} {nums[:3]}')
+    if ids.check():
+        failed.append('ids of the last release are lost: see docs/RELEASES.md')
     if total != index['entries']:
         failed.append(f'index.json says {index["entries"]}, found {total}')
     print('total', total, '-', 'OK' if not failed else f'{len(failed)} problems')

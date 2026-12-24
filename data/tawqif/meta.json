@@ -4,8 +4,8 @@
  "author": "عبد الرؤوف المناوي",
  "death_ah": 1031,
  "group": "مصطلحات",
- "entries": 2943,
- "with_root": 2924,
+ "entries": 2952,
+ "with_root": 2933,
  "diacritics_per_letter": 0.01,
  "edition": "الأولى، 1410 هـ - 1990 م",
  "publisher": "عالم الكتب، القاهرة - مصر",
@@ -18,7 +18,13 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2943
+   "last": 2952,
+   "ids": [
+    [
+     1,
+     2952
+    ]
+   ]
   }
  ]
 }

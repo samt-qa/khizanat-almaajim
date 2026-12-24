@@ -6,7 +6,7 @@ body:
     id: entry
     attributes:
       label: معرّف المدخل / Entry id
-      placeholder: lisan-2942
+      placeholder: lisan-2976
     validations:
       required: true
   - type: dropdown

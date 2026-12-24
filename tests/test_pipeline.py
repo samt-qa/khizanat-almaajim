@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import import_epub  # noqa: E402
 import parsers  # noqa: E402
 from arabic import letter_names, letters, root_key  # noqa: E402
-from build import tidy  # noqa: E402
+from build import mend, tidy  # noqa: E402
 from roots import canonical, infer  # noqa: E402
 
 PAGE = '''<html xmlns="http://www.w3.org/1999/xhtml"><head><title>x</title></head><body>
@@ -91,6 +91,20 @@ class Roots(unittest.TestCase):
         self.assertEqual(root_key('آمَ'), 'ءمم')
 
 
+class Mend(unittest.TestCase):
+    """tools/restored.json: sentences and pages that the source lost."""
+    PAGES = [('1', '7', 'أبد: الدهر. أبر: لقـ', False), ('1', '9', 'أبق: هرب.', False)]
+
+    def test_sentence_and_page(self):
+        got = mend(self.PAGES, [{'vol': '1', 'page': '7', 'after': 'أبر: ', 'cut': 'لقـ', 'text': 'لقح.'}, {'vol': 1, 'page': 8, 'text': 'أبس: قهر.'}])
+        self.assertEqual([p[2] for p in got], ['أبد: الدهر. أبر: لقح.', 'أبس: قهر.', 'أبق: هرب.'])
+
+    def test_no_single_place(self):
+        for row in ({'after': 'ليس هنا', 'text': 'x'}, {'after': 'أب', 'text': 'x'}, {'after': 'أبد: ', 'cut': 'السنة', 'text': 'x'}):
+            with self.assertRaises(ValueError):
+                mend(self.PAGES, [{'vol': '1', 'page': '7', **row}])
+
+
 class Data(unittest.TestCase):
     def test_known_articles(self):
         roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
@@ -121,6 +135,24 @@ class Data(unittest.TestCase):
                             'jamhara': 'دفر ركس صعب', 'ayn': 'عقق', 'qamus': 'ذأب كحل بيض', 'shams': 'بيض'}.items():
             for root in words.split():
                 self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
+
+    def test_articles_once_missing(self):
+        """Articles whose text the source lost: tools/restored.json."""
+        roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
+        for book, words in {'muhkam': 'سوك جفن نبج مجن منج فجم', 'asas': 'رحم رذذ', 'afal': 'عجم', 'mughrib': 'أوق بجح بجر بجل بهرم قمطر وضح', 'mashariq': 'عجو',
+                            'muhit': 'غضب شغل صغغ ضمغ', 'mujmal': 'صعق صعف صعل صعن صعو', 'misbah': 'جعل حسن سجد سرق قرن نكح بدأ جزأ'}.items():
+            for root in words.split():
+                self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
+
+    def test_inferred_roots_corrected(self):
+        """A corrected root is still marked as inferred, for the author did not state it; a word without a root has none."""
+        def book(bid):
+            return [e for f in (ROOT / 'data' / bid).glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))]
+        jim = {letters(e['head']): e for e in book('jim')}
+        self.assertEqual((jim['الإرة']['root'], jim['المقاء']['root'], jim['الأفيق']['root']), ('أري', 'مقق', 'أفق'))
+        self.assertTrue(jim['الإرة']['root_inferred'])
+        taymur = {letters(e['head']): e['root'] for e in book('taymur')}
+        self.assertEqual((taymur['رهوان'], taymur['جزمة']), ('رهو', None))
 
 
 if __name__ == '__main__':

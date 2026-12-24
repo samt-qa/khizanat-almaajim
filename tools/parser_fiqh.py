@@ -23,6 +23,7 @@ NOT_WORD = re.compile(rf'(?:الل?ذي|التي|الذين|{SCHOLAR}|الله|�
 # words explained that do not open with 'ال': two together, or joined to the sentence before
 MORE = re.compile(r'و?(بنات الارض|عين حدرة|امرأة ثدياء|قونس الفرس|الورشان|النونة|زبرة الأسد|عفرية الديك|فراش اللسان|ضرة الضرع|ألفتيل|ذات الجنب|ذات الرئة|'
                   r'عرق النسا|داء الفيل|سلس البول|الفضلة(?= البقية)|التقريب أن|الظرب|القيق|أتان الضحل)(?! ذلك)(?![ء-ي])')
+NOTE = re.compile('وجدته في تعليقات|نسبه حمزة')                    # the author on where a section comes from
 ALL = re.compile(rf'.*?[وف]ه[ومين]{{1,2}} (?:من )?', re.S)
 
 
@@ -50,7 +51,7 @@ def word(s):
 
 def glosses(text):
     """[(start, end, word)] of a section made of glosses, else None."""
-    found = [(m.start(), m.end(), word(m.group())) for m in SENTENCE.finditer(text) if m.group()[0] != '"']
+    found = [(m.start(), m.end(), word(m.group())) for m in SENTENCE.finditer(text) if m.group()[0] != '"' and not NOTE.match(strip(m.group()))]
     if len(found) < 3 or not found[0][2] or sum(bool(w) for _, _, w in found) < .8 * len(found):
         return None
     if sum(len(text[s:e].split()) == 1 for s, e, _ in found) > .3 * len(found):            # a bare list of names

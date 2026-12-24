@@ -4,8 +4,8 @@
  "author": "جار الله الزمخشري",
  "death_ah": 538,
  "group": "لغة",
- "entries": 3730,
- "with_root": 3730,
+ "entries": 3733,
+ "with_root": 3733,
  "diacritics_per_letter": 0.02,
  "edition": "الأولى، 1419 هـ - 1998 م",
  "publisher": "دار الكتب العلمية، بيروت - لبنان",
@@ -18,7 +18,13 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3730
+   "last": 3733,
+   "ids": [
+    [
+     1,
+     3733
+    ]
+   ]
   }
  ]
 }

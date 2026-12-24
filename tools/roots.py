@@ -156,7 +156,7 @@ def infer_book(bid, entries, known):
                 if c != r[0]:
                     index[c].append(r)
     for e in entries:
-        if e.get('section') or re.match('سورة |ذكر ', e['head']) or (e['root'] and not e.get('root_inferred')):
+        if e.get('section') or re.match('سورة |ذكر ', e['head']) or e.get('_none') or e['root'] and (e.get('_exact') or not e.get('root_inferred')):
             continue
         if letters(e['head']) in FIX.get(bid, ()):      # before a root that the book's own parser inferred
             root = FIX[bid][letters(e['head'])]

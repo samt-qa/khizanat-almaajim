@@ -6,13 +6,13 @@
 
 <!-- badges -->
 ![Dictionaries](https://img.shields.io/badge/dictionaries-53-8A1538)
-![Entries](https://img.shields.io/badge/entries-252%2C884-8A1538)
-![Roots](https://img.shields.io/badge/roots-15%2C274-8A1538)
+![Entries](https://img.shields.io/badge/entries-253%2C114-8A1538)
+![Roots](https://img.shields.io/badge/roots-15%2C424-8A1538)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-5C0E26)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-5C0E26)](LICENSE-DATA.md)
 <!-- /badges -->
 
-[المعاجم](#المعاجم) · [البدء السريع](#البدء-السريع) · [بنية البيانات](docs/DATA.md) · [الجودة](docs/QUALITY.md) · [المصادر](docs/SOURCES.md) · [المساهمة](CONTRIBUTING.md) · [English](#english)
+[المعاجم](#المعاجم) · [البدء السريع](#البدء-السريع) · [التنزيل](#التنزيل) · [دليل المطورين](docs/DEVELOPERS.md) · [بنية البيانات](docs/DATA.md) · [الجودة](docs/QUALITY.md) · [المصادر](docs/SOURCES.md) · [المساهمة](CONTRIBUTING.md) · [English](#english)
 
 </div>
 
@@ -23,7 +23,7 @@
 لكل معجم ترتيبه: هذا على أوائل الأصول، وذاك على أواخرها، وآخر على مخارج الحروف. هنا يجتمع الكل في بنية واحدة، وتصل إلى المادة بجذرها أينما كانت.
 
 <!-- summary -->
-**53 معجمًا، و252,884 مدخلًا، و15,274 جذرًا.**
+**53 معجمًا، و253,114 مدخلًا، و15,424 جذرًا.**
 <!-- /summary -->
 
 مثال ذلك جذر **صبر**:
@@ -40,7 +40,8 @@
 
 - **مفتاح واحد:** الجذر مكتوب بطريقة واحدة في كل المعاجم، فلا فرق بين «دعا» و«دعو» ولا بين «شد» و«شدد».
 - **موثّق:** مع المدخل رقم المجلد والصفحة في الطبعة المذكورة.
-- **بلا إنترنت إن شئت:** أمر واحد يبني قاعدة SQLite فيها بحث نصي يتجاهل التشكيل والهمزات.
+- **بلا إنترنت إن شئت:** قاعدة SQLite جاهزة للتنزيل، فيها بحث نصي يتجاهل التشكيل والهمزات.
+- **معرّفات ثابتة:** رقم المدخل لا يتغير من إصدار إلى إصدار.
 - **قابل لإعادة البناء:** كل ما في `data` تُنتجه الأدوات في `tools`، ويمكن استبدال نص أي معجم بنسخة EPUB أفضل.
 
 ## صفحة البحث
@@ -60,19 +61,19 @@
 | [معجم ديوان الأدب](data/diwan) | أبو إبراهيم الفارابي | 350 | 24,050 | كثير | `diwan` |
 | [البارع في اللغة](data/bari) | أبو علي القالي | 356 | 746 | بلا | `bari` |
 | [تهذيب اللغة](data/tahdhib) | أبو منصور الأزهري | 370 | 7,309 | كثير | `tahdhib` |
-| [المحيط في اللغة](data/muhit) | الصاحب بن عباد | 385 | 5,822 | كثير | `muhit` |
+| [المحيط في اللغة](data/muhit) | الصاحب بن عباد | 385 | 5,910 | كثير | `muhit` |
 | [الصحاح تاج اللغة وصحاح العربية](data/sihah) | إسماعيل بن حماد الجوهري | 393 | 5,653 | قليل | `sihah` |
-| [مجمل اللغة](data/mujmal) | أحمد بن فارس | 395 | 5,245 | بلا | `mujmal` |
+| [مجمل اللغة](data/mujmal) | أحمد بن فارس | 395 | 5,251 | بلا | `mujmal` |
 | [معجم مقاييس اللغة](data/maqayis) | أحمد بن فارس | 395 | 4,786 | قليل | `maqayis` |
-| [المحكم والمحيط الأعظم](data/muhkam) | ابن سيده | 458 | 6,623 | كثير | `muhkam` |
+| [المحكم والمحيط الأعظم](data/muhkam) | ابن سيده | 458 | 6,629 | كثير | `muhkam` |
 | [كتاب الأفعال](data/afal) | ابن القطاع الصقلي | 515 | 5,927 | قليل | `afal` |
-| [أساس البلاغة](data/asas) | جار الله الزمخشري | 538 | 3,730 | بلا | `asas` |
+| [أساس البلاغة](data/asas) | جار الله الزمخشري | 538 | 3,733 | بلا | `asas` |
 | [شمس العلوم ودواء كلام العرب من الكلوم](data/shams) | نشوان الحميري | 573 | 30,266 | قليل | `shams` |
 | [التكملة والذيل والصلة لكتاب تاج اللغة وصحاح العربية](data/takmila) | رضي الدين الصغاني | 650 | 8,829 | كثير | `takmila` |
 | [العباب الزاخر واللباب الفاخر](data/ubab) | رضي الدين الصغاني | 650 | 1,579 | قليل | `ubab` |
 | [مختار الصحاح](data/mukhtar) | زين الدين الرازي | 666 | 3,485 | كامل تقريبًا | `mukhtar` |
 | [لسان العرب](data/lisan) | ابن منظور | 711 | 9,361 | كامل تقريبًا | `lisan` |
-| [المصباح المنير في غريب الشرح الكبير](data/misbah) | أحمد بن محمد الفيومي | 770 | 2,949 | كامل تقريبًا | `misbah` |
+| [المصباح المنير في غريب الشرح الكبير](data/misbah) | أحمد بن محمد الفيومي | 770 | 2,977 | كامل تقريبًا | `misbah` |
 | [القاموس المحيط](data/qamus) | مجد الدين الفيروزآبادي | 817 | 10,372 | كثير | `qamus` |
 | [تاج العروس من جواهر القاموس](data/taj) | مرتضى الزبيدي | 1205 | 11,929 | كثير | `taj` |
 
@@ -97,8 +98,8 @@
 | [غريب الحديث للخطابي](data/khattabi) | أبو سليمان الخطابي | 388 | 1,775 | قليل | `khattabi` |
 | [مجمع الغرائب ومنبع الرغائب](data/majma) | عبد الغافر الفارسي | 529 | 3,133 | كامل تقريبًا | `majma` |
 | [الفائق في غريب الحديث والأثر](data/faiq) | جار الله الزمخشري | 538 | 3,499 | قليل | `faiq` |
-| [مشارق الأنوار على صحاح الآثار](data/mashariq) | القاضي عياض | 544 | 2,911 | قليل | `mashariq` |
-| [غريب الحديث لابن الجوزي](data/ibnjawzi) | ابن الجوزي | 597 | 6,278 | قليل | `ibnjawzi` |
+| [مشارق الأنوار على صحاح الآثار](data/mashariq) | القاضي عياض | 544 | 2,912 | قليل | `mashariq` |
+| [غريب الحديث لابن الجوزي](data/ibnjawzi) | ابن الجوزي | 597 | 6,338 | قليل | `ibnjawzi` |
 | [النهاية في غريب الحديث والأثر](data/nihaya) | مجد الدين ابن الأثير | 606 | 4,293 | كامل تقريبًا | `nihaya` |
 | [مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار](data/bihar) | محمد طاهر الفتني | 986 | 5,981 | بلا | `bihar` |
 
@@ -114,10 +115,10 @@
 | المعجم | المؤلف | الوفاة (هـ) | المداخل | التشكيل | المعرّف |
 |---|---|---|---:|---|---|
 | [طلبة الطلبة](data/talaba) | أبو حفص النسفي | 537 | 1,702 | كامل تقريبًا | `talaba` |
-| [المغرب في ترتيب المعرب](data/mughrib) | ناصر الدين المطرزي | 610 | 2,343 | كامل تقريبًا | `mughrib` |
+| [المغرب في ترتيب المعرب](data/mughrib) | ناصر الدين المطرزي | 610 | 2,351 | كامل تقريبًا | `mughrib` |
 | [المطلع على ألفاظ المقنع](data/mutli) | شمس الدين البعلي | 709 | 2,574 | بلا | `mutli` |
 | [التعريفات](data/tarifat) | الشريف الجرجاني | 816 | 2,083 | بلا | `tarifat` |
-| [التوقيف على مهمات التعاريف](data/tawqif) | عبد الرؤوف المناوي | 1031 | 2,943 | بلا | `tawqif` |
+| [التوقيف على مهمات التعاريف](data/tawqif) | عبد الرؤوف المناوي | 1031 | 2,952 | بلا | `tawqif` |
 | [الكليات](data/kulliyyat) | أبو البقاء الكفوي | 1094 | 929 | قليل | `kulliyyat` |
 | [كشاف اصطلاحات الفنون والعلوم](data/kashshaf) | محمد علي التهانوي | 1158 | 3,214 | بلا | `kashshaf` |
 | [دستور العلماء](data/dustur) | عبد النبي الأحمد نكري | 1173 | 2,823 | قليل | `dustur` |
@@ -129,8 +130,8 @@
 | [الغريب المصنف](data/musannaf) | أبو عبيد القاسم بن سلام | 224 | 7,225 | قليل | `musannaf` |
 | [الأضداد](data/addad) | أبو بكر ابن الأنباري | 328 | 356 | قليل | `addad` |
 | [الفروق اللغوية](data/furuq) | أبو هلال العسكري | 395 | 921 | قليل | `furuq` |
-| [فقه اللغة وسر العربية](data/fiqh) | أبو منصور الثعالبي | 429 | 2,217 | كثير | `fiqh` |
-| [المخصص](data/mukhassas) | ابن سيده | 458 | 1,728 | كثير | `mukhassas` |
+| [فقه اللغة وسر العربية](data/fiqh) | أبو منصور الثعالبي | 429 | 2,218 | كثير | `fiqh` |
+| [المخصص](data/mukhassas) | ابن سيده | 458 | 1,748 | كثير | `mukhassas` |
 
 ### العامية
 
@@ -165,22 +166,29 @@ for (const [id, numbers] of Object.entries(roots['صبر'])) {
 
 في تطبيق منشور، انسخ الملفات التي تحتاجها إلى خادمك أو داخل التطبيق.
 
-قاعدة SQLite للتطبيقات التي تعمل دون اتصال:
+## التنزيل
+
+| الملف | لمن | الحجم |
+|---|---|---|
+| [`khizana.db.zip`](https://github.com/samt-qa/khizanat-almaajim/releases/latest/download/khizana.db.zip) | كل المعاجم في قاعدة SQLite واحدة ببحث نصي | 162 م.ب |
+| [`khizana-lite.db.zip`](https://github.com/samt-qa/khizanat-almaajim/releases/latest/download/khizana-lite.db.zip) | ستة معاجم مختارة لتطبيق جوال | 11 م.ب |
+| [`khizana-json.zip`](https://github.com/samt-qa/khizanat-almaajim/releases/latest/download/khizana-json.zip) | كل ملفات JSON | 88 م.ب |
+| [معجم واحد](https://github.com/samt-qa/khizanat-almaajim/releases/latest) | مثل `lisan.zip` | حتى 16 م.ب |
 
 </div>
 
-```bash
-git clone --depth 1 https://github.com/samt-qa/khizanat-almaajim
-cd khizanat-almaajim
-python tools/build_sqlite.py                                 # كل المعاجم
-python tools/build_sqlite.py -o small.db mufradat umda       # معاجم مختارة
-```
-
 ```sql
-SELECT book, head, text FROM entries WHERE root = 'صبر';
+SELECT b.title, e.head, e.text
+FROM roots r JOIN entries e USING(n) JOIN books b ON b.id = e.book
+WHERE r.root = 'صبر'
+ORDER BY b.death_ah, e.pos;
 ```
 
 <div dir="rtl">
+
+معرّف المدخل، مثل `lisan-2976`، ثابت في كل الإصدارات، فاحفظه في تطبيقك مطمئنًا.
+
+أمثلة كاملة بـKotlin وFlutter وJavaScript وPython في [دليل المطورين](docs/DEVELOPERS.md)، وما يضمنه كل إصدار في [docs/RELEASES.md](docs/RELEASES.md).
 
 شرح الحقول والبحث النصي في [docs/DATA.md](docs/DATA.md).
 
@@ -189,7 +197,9 @@ SELECT book, head, text FROM entries WHERE root = 'صبر';
 | المسار | ما فيه |
 |---|---|
 | [`data`](data) | المعاجم، كل معجم في مجلد، مع الفهرس العام وفهرس الجذور |
+| [`docs/DEVELOPERS.md`](docs/DEVELOPERS.md) و[`examples`](examples) | دليل المطورين، وأمثلة تعمل |
 | [`docs/DATA.md`](docs/DATA.md) | بنية البيانات وشرح الحقول |
+| [`docs/RELEASES.md`](docs/RELEASES.md) و[`CHANGELOG.md`](CHANGELOG.md) | الإصدارات: ما تضمنه وما تغيّر فيها |
 | [`docs/QUALITY.md`](docs/QUALITY.md) | الفحوص ونتائجها والحدود المعروفة |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | مصدر كل كتاب وطبعته وحقوقه |
 | [`docs/BUILD.md`](docs/BUILD.md) | إعادة البناء، وفهرس جذور القرآن |
@@ -201,7 +211,7 @@ SELECT book, head, text FROM entries WHERE root = 'صبر';
 
 - التقسيم إلى مداخل آلي. بقيت مواد ملتحمة بما قبلها.
 - المعاجم المرتبة على الكلمات، مثل القاموس المحيط، جذورها مستنتجة، وعليها `root_inferred`، وفيها أخطاء.
-- أخطاء الطباعة وبعض الصفحات الناقصة في المصدر باقية كما هي.
+- أخطاء الطباعة في المصدر باقية كما هي. والصفحات والجمل التي وجدناها ساقطة منه استُدركت، وهي مذكورة في [docs/SOURCES.md](docs/SOURCES.md).
 
 الأرقام والتفاصيل في [docs/QUALITY.md](docs/QUALITY.md). وإذا وجدت خطأ فأخبرنا من [قالب البلاغ](https://github.com/samt-qa/khizanat-almaajim/issues/new/choose).
 
@@ -218,7 +228,8 @@ SELECT book, head, text FROM entries WHERE root = 'صبر';
 **Khizanat al-Maʿajim** (“The Treasury of Dictionaries”) is a set of classical Arabic dictionaries in one JSON structure: general lexicons, Qurʾan and hadith vocabulary, and technical terms. Entries share one normalised spelling of the root across all the books, and carry their volume and page in the cited edition.
 
 - `data/index.json` lists the dictionaries; `data/roots.json` maps each root to its entries in every dictionary.
-- `python tools/build_sqlite.py` builds one SQLite file with full-text search.
+- [Releases](https://github.com/samt-qa/khizanat-almaajim/releases/latest) hold one SQLite file with full-text search, a small one for mobile apps, and one archive per dictionary.
+- Entry ids such as `lisan-2976` stay the same from release to release. Positions in `roots.json` may shift.
 - Entries were split automatically. Known gaps and measured coverage are in [docs/QUALITY.md](docs/QUALITY.md) (Arabic).
 - Code is MIT, the data structure is CC BY 4.0, and the dictionary texts are in the public domain. See [LICENSE-DATA.md](LICENSE-DATA.md).
 

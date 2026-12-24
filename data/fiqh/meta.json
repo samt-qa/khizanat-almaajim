@@ -4,9 +4,9 @@
  "author": "أبو منصور الثعالبي",
  "death_ah": 429,
  "group": "موضوعات وفروق",
- "entries": 2217,
+ "entries": 2218,
  "with_root": 1644,
- "diacritics_per_letter": 0.42,
+ "diacritics_per_letter": 0.43,
  "edition": "الطبعة الأولى ١٤٢٢هـ - ٢٠٠٢م",
  "publisher": "إحياء التراث العربي",
  "source": {
@@ -18,7 +18,13 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2217
+   "last": 2218,
+   "ids": [
+    [
+     1,
+     2218
+    ]
+   ]
   }
  ]
 }

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import parsers
 from arabic import HAMZA, RANK, WEAK, letters, root_key, same_letter, strip
-from build import PAGES
+from build import PAGES, RESTORED, mend
 from parser_ibnjawzi import CUTS, NL, chapters, clean
 from roots import stems
 
@@ -217,7 +217,7 @@ def main():
         for p in map(json.loads, f):
             if 'meta' not in p:
                 pages.append((p['vol'], p['page'], p['text'], p['notes']))
-    book = parsers.Book(pages)
+    book = parsers.Book(mend(pages, RESTORED['ibnjawzi']))
     clean(book)
     found = []
     for _, a, b, _title, two in chapters(book):

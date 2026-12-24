@@ -1,0 +1,8 @@
+.dart_tool/
+.gradle/
+.kotlin/
+build/
+pubspec.lock
+__pycache__/
+/*.txt
+!/words.txt

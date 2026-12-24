@@ -3,6 +3,7 @@ import re
 
 DIAC = re.compile('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]')
 HAMZA = str.maketrans({'أ': 'ء', 'إ': 'ء', 'آ': 'ء', 'ؤ': 'ء', 'ئ': 'ء', 'ٱ': 'ا', 'ى': 'ي', 'ی': 'ي', 'ک': 'ك', 'ة': 'ه'})
+FOREIGN = str.maketrans('ٱیک', 'ايك')         # the same letters under other signs
 WEAK = set('اويىءأإآؤئ')
 ALPHABET = 'ءابتثجحخدذرزسشصضطظعغفقكلمنهوي'
 RANK = {c: i for i, c in enumerate(ALPHABET)}
@@ -23,7 +24,7 @@ def strip(s):
 
 def letters(s):
     """Arabic letters only, no spaces, no diacritics."""
-    return re.sub('[^ء-ي]', '', strip(s))
+    return re.sub('[^ء-ي]', '', strip(s).translate(FOREIGN))
 
 
 def root_key(root):

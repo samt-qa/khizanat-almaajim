@@ -4,7 +4,7 @@
  "author": "ابن سيده",
  "death_ah": 458,
  "group": "موضوعات وفروق",
- "entries": 1728,
+ "entries": 1748,
  "with_root": 0,
  "diacritics_per_letter": 0.43,
  "edition": "الأولى، 1417هـ 1996م",
@@ -18,22 +18,46 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 648
+   "last": 648,
+   "ids": [
+    [
+     1,
+     648
+    ]
+   ]
   },
   {
    "file": "02.json",
    "first": 649,
-   "last": 1395
+   "last": 1405,
+   "ids": [
+    [
+     649,
+     1405
+    ]
+   ]
   },
   {
    "file": "03.json",
-   "first": 1396,
-   "last": 1722
+   "first": 1406,
+   "last": 1742,
+   "ids": [
+    [
+     1406,
+     1742
+    ]
+   ]
   },
   {
    "file": "04.json",
-   "first": 1723,
-   "last": 1728
+   "first": 1743,
+   "last": 1748,
+   "ids": [
+    [
+     1743,
+     1748
+    ]
+   ]
   }
  ]
 }

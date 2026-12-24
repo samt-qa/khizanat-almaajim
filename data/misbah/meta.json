@@ -4,8 +4,8 @@
  "author": "أحمد بن محمد الفيومي",
  "death_ah": 770,
  "group": "لغة",
- "entries": 2949,
- "with_root": 2944,
+ "entries": 2977,
+ "with_root": 2973,
  "diacritics_per_letter": 0.84,
  "edition": null,
  "publisher": "المكتبة العلمية - بيروت",
@@ -18,12 +18,24 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2948
+   "last": 2975,
+   "ids": [
+    [
+     1,
+     2975
+    ]
+   ]
   },
   {
    "file": "02.json",
-   "first": 2949,
-   "last": 2949
+   "first": 2976,
+   "last": 2977,
+   "ids": [
+    [
+     2976,
+     2977
+    ]
+   ]
   }
  ]
 }

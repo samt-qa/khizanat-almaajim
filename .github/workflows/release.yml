@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: The tag is the version
+        run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
+      - run: python3 tools/validate.py
+      - run: python3 -m unittest discover tests
+      - run: python3 tools/build_release.py "$RUNNER_TEMP/out"
+      - name: Notes from the changelog
+        run: |
+          { echo '<div dir="rtl">'
+            awk -v v="## $(cat VERSION)" 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on && !/<\/?div/' CHANGELOG.md
+            echo '</div>'; } > "$RUNNER_TEMP/notes.md"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "خزانة المعاجم $(cat VERSION)" --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/out/*
