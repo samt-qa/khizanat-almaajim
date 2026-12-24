@@ -1,5 +1,6 @@
 """python -m unittest discover tests"""
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ import import_epub  # noqa: E402
 import parsers  # noqa: E402
 from arabic import letter_names, letters, root_key  # noqa: E402
 from build import mend, tidy  # noqa: E402
+from catalog import BOOKS  # noqa: E402
 from roots import canonical, infer  # noqa: E402
 
 PAGE = '''<html xmlns="http://www.w3.org/1999/xhtml"><head><title>x</title></head><body>
@@ -153,6 +155,25 @@ class Data(unittest.TestCase):
         self.assertTrue(jim['الإرة']['root_inferred'])
         taymur = {letters(e['head']): e['root'] for e in book('taymur')}
         self.assertEqual((taymur['رهوان'], taymur['جزمة']), ('رهو', None))
+
+    def test_faiq_articles(self):
+        """Articles open where the margin of the printed book puts them, and the words of the margin are not in the text: tools/align_faiq.py."""
+        faiq = {letters(e['head']): e for e in json.loads((ROOT / 'data' / 'faiq' / '01.json').read_text(encoding='utf-8'))}
+        self.assertTrue(letters(faiq['أبو']['text']).startswith('وكتبلوائلبنحجر'))
+        self.assertTrue(letters(faiq['بابوس']['text']).startswith('كعب'))
+        self.assertEqual((faiq['أدو']['chapter'], faiq['دعو']['chapter']), ('الهمزة مع الدال', 'الدال مع العين'))
+        self.assertLessEqual({'الذال مع الراء', 'الكاف مع الشين', 'الواو مع النون'}, {e.get('chapter') for e in faiq.values()})
+
+
+class Docs(unittest.TestCase):
+    def test_every_book_is_introduced(self):
+        """docs/BOOKS.md has one section for each dictionary, with its three parts."""
+        sections = (ROOT / 'docs' / 'BOOKS.md').read_text(encoding='utf-8').split('\n### ')[1:]
+        ids = [re.search(r'\[`(\w+)`\]\(\.\./data/(\w+)\)', s).groups() for s in sections]
+        self.assertEqual(sorted(ids), sorted((b, b) for b in BOOKS))
+        for (bid, _), section in zip(ids, sections):
+            for part in ('المؤلف', 'مميزاته', 'طريقته'):
+                self.assertEqual(section.count(f'- **{part}:** '), 1, f'{bid}: {part}')
 
 
 if __name__ == '__main__':

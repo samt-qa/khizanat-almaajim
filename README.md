@@ -6,13 +6,13 @@
 
 <!-- badges -->
 ![Dictionaries](https://img.shields.io/badge/dictionaries-53-8A1538)
-![Entries](https://img.shields.io/badge/entries-253%2C114-8A1538)
-![Roots](https://img.shields.io/badge/roots-15%2C424-8A1538)
+![Entries](https://img.shields.io/badge/entries-253%2C336-8A1538)
+![Roots](https://img.shields.io/badge/roots-15%2C422-8A1538)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-5C0E26)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-5C0E26)](LICENSE-DATA.md)
 <!-- /badges -->
 
-[المعاجم](#المعاجم) · [البدء السريع](#البدء-السريع) · [التنزيل](#التنزيل) · [دليل المطورين](docs/DEVELOPERS.md) · [بنية البيانات](docs/DATA.md) · [الجودة](docs/QUALITY.md) · [المصادر](docs/SOURCES.md) · [المساهمة](CONTRIBUTING.md) · [English](#english)
+[المعاجم](#المعاجم) · [البدء السريع](#البدء-السريع) · [التنزيل](#التنزيل) · [دليل المطورين](docs/DEVELOPERS.md) · [نبذة عن الكتب](docs/BOOKS.md) · [بنية البيانات](docs/DATA.md) · [الجودة](docs/QUALITY.md) · [المصادر](docs/SOURCES.md) · [المساهمة](CONTRIBUTING.md) · [English](#english)
 
 </div>
 
@@ -23,7 +23,7 @@
 لكل معجم ترتيبه: هذا على أوائل الأصول، وذاك على أواخرها، وآخر على مخارج الحروف. هنا يجتمع الكل في بنية واحدة، وتصل إلى المادة بجذرها أينما كانت.
 
 <!-- summary -->
-**53 معجمًا، و253,114 مدخلًا، و15,424 جذرًا.**
+**53 معجمًا، و253,336 مدخلًا، و15,422 جذرًا.**
 <!-- /summary -->
 
 مثال ذلك جذر **صبر**:
@@ -49,6 +49,8 @@
 **[samt-qa.github.io/khizanat-almaajim](https://samt-qa.github.io/khizanat-almaajim/)**: اكتب كلمة أو جذرًا فترى شرحه في كل المعاجم، من الأقدم إلى الأحدث، مع المجلد والصفحة. تعمل الصفحة بلا خادم، وتقرأ من `data` المدخل المطلوب وحده.
 
 ## المعاجم
+
+من مؤلف كل كتاب، وما الذي يميزه، وكيف رُتب؟ الجواب في [نبذة عن كتب الخزانة](docs/BOOKS.md).
 
 <!-- dictionaries -->
 ### معاجم اللغة
@@ -97,7 +99,7 @@
 | [غريب الحديث للحربي](data/harbi) | إبراهيم الحربي | 285 | 384 | كامل تقريبًا | `harbi` |
 | [غريب الحديث للخطابي](data/khattabi) | أبو سليمان الخطابي | 388 | 1,775 | قليل | `khattabi` |
 | [مجمع الغرائب ومنبع الرغائب](data/majma) | عبد الغافر الفارسي | 529 | 3,133 | كامل تقريبًا | `majma` |
-| [الفائق في غريب الحديث والأثر](data/faiq) | جار الله الزمخشري | 538 | 3,499 | قليل | `faiq` |
+| [الفائق في غريب الحديث والأثر](data/faiq) | جار الله الزمخشري | 538 | 3,721 | قليل | `faiq` |
 | [مشارق الأنوار على صحاح الآثار](data/mashariq) | القاضي عياض | 544 | 2,912 | قليل | `mashariq` |
 | [غريب الحديث لابن الجوزي](data/ibnjawzi) | ابن الجوزي | 597 | 6,338 | قليل | `ibnjawzi` |
 | [النهاية في غريب الحديث والأثر](data/nihaya) | مجد الدين ابن الأثير | 606 | 4,293 | كامل تقريبًا | `nihaya` |
@@ -198,6 +200,7 @@ ORDER BY b.death_ah, e.pos;
 |---|---|
 | [`data`](data) | المعاجم، كل معجم في مجلد، مع الفهرس العام وفهرس الجذور |
 | [`docs/DEVELOPERS.md`](docs/DEVELOPERS.md) و[`examples`](examples) | دليل المطورين، وأمثلة تعمل |
+| [`docs/BOOKS.md`](docs/BOOKS.md) | نبذة عن كل كتاب: مؤلفه ومميزاته وطريقته |
 | [`docs/DATA.md`](docs/DATA.md) | بنية البيانات وشرح الحقول |
 | [`docs/RELEASES.md`](docs/RELEASES.md) و[`CHANGELOG.md`](CHANGELOG.md) | الإصدارات: ما تضمنه وما تغيّر فيها |
 | [`docs/QUALITY.md`](docs/QUALITY.md) | الفحوص ونتائجها والحدود المعروفة |

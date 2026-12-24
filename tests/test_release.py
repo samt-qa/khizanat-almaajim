@@ -49,6 +49,16 @@ class Ids(unittest.TestCase):
         self.assertEqual(got, ['x-1', 'x-2', 'x-4'])
         self.assertEqual(gone, {'x-3': 'x-2'})
 
+    def test_article_that_opens_earlier(self):
+        got, gone = self.number([BOOK[0], entry('أبر', 'حديث في النخل. أبر النخل: لقحه', 0), *BOOK[2:]])
+        self.assertEqual((got, gone), (['x-1', 'x-2', 'x-3', 'x-4'], {}))
+
+    def test_joined_to_the_entry_after(self):
+        opening = 'أبق العبد: هرب من مواليه من غير خوف ولا كد عمل، وقيل الإباق ذهاب العبد من غير خوف'
+        old = [*BOOK[:2], entry('أبق', opening, 2), BOOK[3]]
+        got, gone = self.number([*BOOK[:2], entry('أبل', 'في الحديث كلمة ' + opening + ' والإبل: الجمال', 3)], old)
+        self.assertEqual((got, gone), (['x-1', 'x-2', 'x-4'], {'x-3': 'x-4'}))
+
     def test_number_is_never_used_again(self):
         got, gone = self.number([*BOOK, entry('أبي', 'أبى: امتنع', 4)], moved={9: 4, 8: 9})
         self.assertEqual(got[-1], 'x-10')

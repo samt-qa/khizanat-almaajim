@@ -46,7 +46,7 @@ def load(bid):
 
 
 def pair(old, new):
-    """{index in new: index in old}. Whole prints first, then, between two known neighbours, the opening, then head and page."""
+    """{index in new: index in old}. Whole prints first, then, between two known neighbours, the opening, then head and page, then the head."""
     found = {}
 
     def match(a, b, sign):
@@ -59,7 +59,7 @@ def pair(old, new):
     a, b = once([r[1:] for r in old]), once([r[1:] for r in new])      # what occurs once on both sides is the frame for the rest
     for s in a.keys() & b.keys():
         found[b[s]] = a[s]
-    for sign in (lambda r: r[1:], lambda r: r[3], lambda r: r[1:3]):
+    for sign in (lambda r: r[1:], lambda r: r[3], lambda r: r[1:3], lambda r: r[2]):
         for a, b in gaps(found, len(old), len(new)):
             match(a, b, sign)
     for a, b in gaps(found, len(old), len(new)):       # as many gone as come, page by page: the same entries with another head and opening
@@ -90,6 +90,15 @@ def gaps(found, n_old, n_new):
     return out
 
 
+def holder(row, entries):
+    """The first entry with the opening of an old one somewhere in its text, or its head among several."""
+    for e in entries:
+        t = letters(e['text'])
+        if any(prints(t[p:p + OPENING]) == row[3] for p in range(max(len(t) - OPENING, 0) + 1)):
+            return e
+    return next((e for e in entries if row[2] in [prints(letters(w)) for w in e['head'].split('،')]), None)
+
+
 def number(bid, entries):
     """Give every entry its id. Returns {old id: id of the entry that now holds its text}."""
     old, moved = load(bid)
@@ -109,12 +118,14 @@ def number(bid, entries):
             nums[j] = top
         e['id'] = f'{bid}-{nums[j]}'
     place = {i: j for j, i in found.items()}
-    held = None
-    for i, row in enumerate(old):            # an entry that is gone was joined to the one before it
+    held = 0
+    for i, row in enumerate(old):            # an entry that is gone: where its opening stands now, else the one before it
         if i in place:
-            held = nums[place[i]]
+            held = place[i]
         else:
-            moved[row[0]] = held if held is not None else nums[0]
+            after = next((place[x] for x in range(i + 1, len(old)) if x in place), len(entries) - 1)
+            e = holder(row, entries[held:after + 1])
+            moved[row[0]] = nums[held] if e is None else int(e['id'].rsplit('-', 1)[1])
     alive = set(nums.values())
 
     def follow(n):
