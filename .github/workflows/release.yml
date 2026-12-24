@@ -22,4 +22,13 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "خزانة المعاجم $(cat VERSION)" --notes-file "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP"/out/*
+          TITLE: خزانة المعاجم
+        run: |
+          # A release published from the web page makes the tag itself, so it is already there: fill it in.
+          args=("$GITHUB_REF_NAME" --title "$TITLE $(cat VERSION)" --notes-file "$RUNNER_TEMP/notes.md")
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "${args[@]}"
+          else
+            gh release create "${args[@]}" --verify-tag
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber "$RUNNER_TEMP"/out/*

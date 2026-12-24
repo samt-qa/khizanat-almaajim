@@ -81,4 +81,6 @@ git tag v1.0.0 && git push origin v1.0.0
 
 وسم الإصدار يشغّل `.github/workflows/release.yml`، فيفحص البيانات ويبني ملفات الإصدار بـ`tools/build_release.py` وينشرها في صفحة الإصدارات.
 
+ويمكن وضع الوسم من موقع GitHub بلا أوامر: افتح [صفحة إصدار جديد](https://github.com/samt-qa/khizanat-almaajim/releases/new)، واكتب الوسم `v` ثم رقم `VERSION`، مثل `v1.0.0`، ثم اضغط Publish release. بعد دقائق يضيف GitHub الملفات والوصف إلى الإصدار نفسه.
+
 </div>
