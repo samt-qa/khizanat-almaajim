@@ -75,7 +75,7 @@ python tools/validate.py && python -m unittest discover tests
 python tools/ids.py freeze             # يحدّث السجل، ويسجل ما ضُم من المداخل
 python tools/build.py                  # يجب أن يعطي البيانات نفسها
 # حدّث VERSION وCHANGELOG.md، ثم:
-git tag v1.1.0 && git push origin v1.1.0
+git tag v1.2.0 && git push origin v1.2.0
 ```
 
 <div dir="rtl">
@@ -84,6 +84,6 @@ git tag v1.1.0 && git push origin v1.1.0
 
 وسم الإصدار يشغّل `.github/workflows/release.yml`، فيفحص البيانات ويبني ملفات الإصدار بـ`tools/build_release.py` وينشرها في صفحة الإصدارات.
 
-ويمكن وضع الوسم من موقع GitHub بلا أوامر: افتح [صفحة إصدار جديد](https://github.com/samt-qa/khizanat-almaajim/releases/new)، واكتب الوسم `v` ثم رقم `VERSION`، مثل `v1.1.0`، ثم اضغط Publish release. بعد دقائق يضيف GitHub الملفات والوصف إلى الإصدار نفسه.
+ويمكن وضع الوسم من موقع GitHub بلا أوامر: افتح [صفحة إصدار جديد](https://github.com/samt-qa/khizanat-almaajim/releases/new)، واكتب الوسم `v` ثم رقم `VERSION`، مثل `v1.2.0`، ثم اضغط Publish release. بعد دقائق يضيف GitHub الملفات والوصف إلى الإصدار نفسه.
 
 </div>

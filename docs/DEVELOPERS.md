@@ -211,7 +211,7 @@ class AndroidDb(path: String) : Db {
 
 /** Copies the database out of the assets once. A new release gets a new file name. */
 fun openKhizana(context: Context): Db {
-    val file = File(context.noBackupFilesDir, "khizana-1.1.0.db")
+    val file = File(context.noBackupFilesDir, "khizana-1.2.0.db")
     if (!file.exists()) {
         val part = File(file.path + ".part")
         context.assets.open("khizana-lite.db").use { from -> part.outputStream().use { from.copyTo(it) } }
@@ -279,7 +279,7 @@ final saved = entry(db, 'mukhtar-1673');
 ```dart
 Future<Database> openKhizana() async {
   final dir = await getApplicationSupportDirectory();
-  final file = File('${dir.path}/khizana-1.1.0.db'); // a new release gets a new file name
+  final file = File('${dir.path}/khizana-1.2.0.db'); // a new release gets a new file name
   if (!file.existsSync()) {
     final data = await rootBundle.load('assets/khizana-lite.db');
     final part = File('${file.path}.part');
@@ -361,7 +361,7 @@ const saved = entry(db, 'mukhtar-1673');
 </div>
 
 ```bash
-base=https://github.com/samt-qa/khizanat-almaajim/releases/download/v1.1.0
+base=https://github.com/samt-qa/khizanat-almaajim/releases/download/v1.2.0
 curl -fLO $base/khizana-lite.db.zip -fLO $base/SHA256SUMS.txt
 sha256sum --check --ignore-missing SHA256SUMS.txt && unzip khizana-lite.db.zip khizana-lite.db
 ```
