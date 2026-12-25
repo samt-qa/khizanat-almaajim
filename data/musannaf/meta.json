@@ -4,9 +4,9 @@
  "author": "أبو عبيد القاسم بن سلام",
  "death_ah": 224,
  "group": "موضوعات وفروق",
- "entries": 7198,
- "with_root": 7186,
- "diacritics_per_letter": 0.39,
+ "entries": 7197,
+ "with_root": 7185,
+ "diacritics_per_letter": 0.4,
  "edition": "(١٤٠٨ - ١٤١٦ هـ) = (١٩٨٩ هـ - ١٩٩٦ م)",
  "publisher": "(بيت الحكمة، دار سحنون) (تونس)",
  "source": {
@@ -18,10 +18,14 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 7198,
+   "last": 7197,
    "ids": [
     [
      1,
+     530
+    ],
+    [
+     532,
      4646
     ],
     [
