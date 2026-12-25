@@ -4,7 +4,7 @@ title: "Khizanat al-Maajim: classical Arabic dictionaries as structured JSON"
 authors:
   - name: "samt-qa"
 repository-code: "https://github.com/samt-qa/khizanat-almaajim"
-version: 1.0.0
+version: 1.1.0
 license: CC-BY-4.0
 keywords:
   - arabic

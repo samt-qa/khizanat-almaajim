@@ -80,11 +80,12 @@ def correct(book, raw, table, words=False):
         else:
             out.append(e)
     left = [x for i, x in enumerate(table['fix']) if i not in used]
-    soft = r'[\u064b-\u0652\u0640\u2028\u200c\s:،؛;.…\-\d\[\]()"“”«»]*'
+    soft = r'[\u064b-\u0652\u0640\u2028\u200c\s:،؛;.…\-\d\[\](){}"“”«»]*'
     for mark, start, new, *word in table['add']:       # word: the head as the author words it, when it is not the root, and the chapter it opens
         first = soft.join(map(re.escape, mark[1:])) + r'[\u064b-\u0652\u2028\s:)\]]*(?=[(]*' + soft if mark[:1] == '~' else re.escape(mark) + soft + '(?='
         found = [m for m in re.finditer(first + soft.join(map(re.escape, start)) + ')', book.text)
                  if mark[:1] not in ('', '~') or not re.match(r'[ء-ي\u064b-\u0652]', book.text[m.start() - 1:m.start()])]
+        found = found if mark else list({m.end(): m for m in found}.values())         # with and without the space before it
         if len(found) != 1:
             left.append([mark, start, new, len(found)])
             continue
@@ -95,7 +96,9 @@ def correct(book, raw, table, words=False):
         if near.get('head') and near['start'] <= a <= near['body']:
             left.append([mark, start, new, 'already a head'])
             continue
-        out.append(dict(parsers.entry(a, b, *(word[:1] or [new]), new or None, word[1] if len(word) > 1 else near.get('chapter')), exact=True))
+        root = None if new in ('', '?') else new
+        out.append(dict(parsers.entry(a, b, *(word[:1] or [new]), root, word[1] if len(word) > 1 else near.get('chapter')), exact=True,
+                        **({'none': True} if new == '?' else {'inferred': True} if words and root else {})))
     for head, start, new in table.get('also', ()):       # other roots that the article explains
         found = [e for e in out if e['head'] and letters(e['head']) == letters(head) and letters(book.text[e['body']:e['body'] + 200]).startswith(start)]
         if len(found) != 1:
@@ -193,10 +196,10 @@ def mend(pages, rows):
     return pages
 
 
-# books that print a short article right after the chapter title, without a heading of its own
-GLUED = {'ayn', 'jamhara', 'muhit', 'muhkam', 'mashariq', 'bihar', 'taymur', 'qamus', 'gharibayn'}
+# books that print a short article, or a word of the author on the chapter, right after its title, without a heading of its own
+GLUED = {'ayn', 'jamhara', 'muhit', 'muhkam', 'mashariq', 'bihar', 'taymur', 'qamus', 'gharibayn', 'lisan', 'taj'}
 TITLE_WORD = re.compile(r'(?:و?(?:ال)?(?:باب|ابواب|أبواب|حرف|حروف|كتاب|فصل|ثلاثي|ثلاثى|ثنائي|ثنائى|رباعي|رباعى|خماسي|سداسي|صحيح|معتل|لفيف|مضاعف|مطابق|أصم|مستعمل\w*|يستعمل\w*|مهمل\w*|يثلثهما|يليهما|'
-                        r'تليهما|بعدهما|بعدها|معهما|معها|فقط|مع|من|في|فى|ما|على|سائر|أهمل\w*|همزة|فارغ\w*|مقلوب\w*|بالهاء|معجمة|مهملة|موحدة|فوقانية|تحتية|زيادة|أسماء|أفعال|'
+                        r'تليهما|بعدهما|بعدها|معهما|معها|فقط|مع|من|في|فى|ما|على|سائر|أهمل\w*|همزة|فارغ\w*|مقلوب\w*|بالهاء|معجمة|مهملة|موحدة|فوقانية|فوقية|تحتية|مثناة|مثلثة|مشالة|نفسها|يثلثها|رباعى|أبواب|فرف|زيادة|أسماء|أفعال|'
                         r'بسم|الله|الرحمن|الرحيم|جاء|كلام|عرب|أكثر|ثلاثة|أحرف|أوله|آخر|انقضى|باقي|ذلك|كله|كلها|عند|عنده|خليل|الذي|الذى|يقال|له|عليه|وجوهها|وجوه|هذا|تم|مكرر|تكرير|لله|حمد|'
                         r'فصل|اختلاف|وهم|مشكل|الأمكنة|المواضع|منه|فيه))')
 

@@ -163,6 +163,17 @@ class Data(unittest.TestCase):
             for root in words.split():
                 self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
 
+    def test_short_articles_after_a_title(self):
+        """Short articles that stand right after the title of a chapter, and the author's words on a letter: once dropped with the title."""
+        roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
+        for book, words in {'taj': 'يتخ تأف دأف كأف لأف كأن هيزمن', 'shams': 'غشمر ديث رثد دسق', 'tahdhib': 'عقن خثث ردخل كسط أدط دلظ زيي',
+                            'mujmal': 'ظيي', 'mughrib': 'لتب', 'tuhfa': 'نون', 'muhit': 'عنده', 'maqayis': 'قذي نهض'}.items():
+            for root in words.split():
+                self.assertIn(book, roots.get(root, ()), f'{book}: {root}')
+        lisan = [letters(e['text'][:60]) for f in (ROOT / 'data' / 'lisan').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8')) if not e['root']]
+        for word in ('حرفالدالالمهملة', 'حرفالشينالمعجمة', 'حرفالضادالمعجمة', 'حرفالنون'):
+            self.assertTrue(any(t.startswith(word) for t in lisan), word)
+
     def test_inferred_roots_corrected(self):
         """A corrected root is still marked as inferred, for the author did not state it; a word without a root has none."""
         def book(bid):

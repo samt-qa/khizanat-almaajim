@@ -4,8 +4,8 @@
  "author": "الصاحب بن عباد",
  "death_ah": 385,
  "group": "لغة",
- "entries": 5910,
- "with_root": 5617,
+ "entries": 5911,
+ "with_root": 5618,
  "diacritics_per_letter": 0.57,
  "edition": "الأولى، 1414 هـ - 1994 م",
  "publisher": "عالم الكتب، بيروت",
@@ -18,18 +18,26 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3736,
+   "last": 3737,
    "ids": [
     [
      1,
+     779
+    ],
+    [
+     5911,
+     5911
+    ],
+    [
+     780,
      3736
     ]
    ]
   },
   {
    "file": "02.json",
-   "first": 3737,
-   "last": 5910,
+   "first": 3738,
+   "last": 5911,
    "ids": [
     [
      3737,

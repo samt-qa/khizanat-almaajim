@@ -4,8 +4,8 @@
  "author": "ناصر الدين المطرزي",
  "death_ah": 610,
  "group": "مصطلحات",
- "entries": 2351,
- "with_root": 2344,
+ "entries": 2352,
+ "with_root": 2345,
  "diacritics_per_letter": 0.81,
  "edition": "دون تاريخ",
  "publisher": "دار الكتاب العربي - بيروت",
@@ -18,10 +18,18 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2351,
+   "last": 2352,
    "ids": [
     [
      1,
+     1851
+    ],
+    [
+     2352,
+     2352
+    ],
+    [
+     1852,
      2351
     ]
    ]

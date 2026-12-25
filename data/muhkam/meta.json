@@ -4,8 +4,8 @@
  "author": "ابن سيده",
  "death_ah": 458,
  "group": "لغة",
- "entries": 6629,
- "with_root": 6510,
+ "entries": 6630,
+ "with_root": 6511,
  "diacritics_per_letter": 0.41,
  "edition": "الأولى، 1421 هـ - 2000 م",
  "publisher": "دار الكتب العلمية - بيروت",
@@ -51,10 +51,18 @@
   {
    "file": "04.json",
    "first": 5660,
-   "last": 6629,
+   "last": 6630,
    "ids": [
     [
      5660,
+     6628
+    ],
+    [
+     6630,
+     6630
+    ],
+    [
+     6629,
      6629
     ]
    ]

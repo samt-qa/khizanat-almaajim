@@ -4,8 +4,8 @@
  "author": "أبو حيان الأندلسي",
  "death_ah": 745,
  "group": "غريب القرآن",
- "entries": 1136,
- "with_root": 1136,
+ "entries": 1137,
+ "with_root": 1137,
  "diacritics_per_letter": 0.01,
  "edition": "الأولى، 1403هـ - 1983م",
  "publisher": "المكتب الإسلامي",
@@ -18,10 +18,18 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 1136,
+   "last": 1137,
    "ids": [
     [
      1,
+     964
+    ],
+    [
+     1137,
+     1137
+    ],
+    [
+     965,
      1136
     ]
    ]

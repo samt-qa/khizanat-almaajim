@@ -4,9 +4,9 @@
  "author": "أحمد بن فارس",
  "death_ah": 395,
  "group": "لغة",
- "entries": 5250,
- "with_root": 5218,
- "diacritics_per_letter": 0.02,
+ "entries": 5253,
+ "with_root": 5219,
+ "diacritics_per_letter": 0.03,
  "edition": null,
  "publisher": null,
  "source": {
@@ -18,14 +18,26 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 5250,
+   "last": 5253,
    "ids": [
     [
      1,
-     2824
+     3230
     ],
     [
-     2826,
+     5252,
+     5252
+    ],
+    [
+     3231,
+     5226
+    ],
+    [
+     5253,
+     5253
+    ],
+    [
+     5227,
      5251
     ]
    ]

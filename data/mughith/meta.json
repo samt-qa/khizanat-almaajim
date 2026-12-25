@@ -4,8 +4,8 @@
  "author": "أبو موسى المديني",
  "death_ah": 581,
  "group": "غريب القرآن والحديث",
- "entries": 2553,
- "with_root": 2549,
+ "entries": 2555,
+ "with_root": 2550,
  "diacritics_per_letter": 0.36,
  "edition": "الأولى",
  "publisher": null,
@@ -18,10 +18,26 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2553,
+   "last": 2555,
    "ids": [
     [
      1,
+     575
+    ],
+    [
+     2554,
+     2554
+    ],
+    [
+     576,
+     1254
+    ],
+    [
+     2555,
+     2555
+    ],
+    [
+     1255,
      2553
     ]
    ]

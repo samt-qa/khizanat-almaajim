@@ -73,14 +73,17 @@ CREATE VIRTUAL TABLE search USING fts5(head, text, content='entries', content_ro
 python tools/build.py && python tools/build_site.py
 python tools/validate.py && python -m unittest discover tests
 python tools/ids.py freeze             # يحدّث السجل، ويسجل ما ضُم من المداخل
+python tools/build.py                  # يجب أن يعطي البيانات نفسها
 # حدّث VERSION وCHANGELOG.md، ثم:
-git tag v1.0.0 && git push origin v1.0.0
+git tag v1.1.0 && git push origin v1.1.0
 ```
 
 <div dir="rtl">
 
+قبل `freeze` راجع `data/moved.json`: الأداة تختار لكل مدخل ضُم المادةَ التي فيها نصه، وقد تختار المجاورة إذا كان نصه قصيرًا أو موزعًا. صحح الصف في الملف نفسه، ثم شغّل `freeze` فيثبت التصحيح في السجل.
+
 وسم الإصدار يشغّل `.github/workflows/release.yml`، فيفحص البيانات ويبني ملفات الإصدار بـ`tools/build_release.py` وينشرها في صفحة الإصدارات.
 
-ويمكن وضع الوسم من موقع GitHub بلا أوامر: افتح [صفحة إصدار جديد](https://github.com/samt-qa/khizanat-almaajim/releases/new)، واكتب الوسم `v` ثم رقم `VERSION`، مثل `v1.0.0`، ثم اضغط Publish release. بعد دقائق يضيف GitHub الملفات والوصف إلى الإصدار نفسه.
+ويمكن وضع الوسم من موقع GitHub بلا أوامر: افتح [صفحة إصدار جديد](https://github.com/samt-qa/khizanat-almaajim/releases/new)، واكتب الوسم `v` ثم رقم `VERSION`، مثل `v1.1.0`، ثم اضغط Publish release. بعد دقائق يضيف GitHub الملفات والوصف إلى الإصدار نفسه.
 
 </div>
