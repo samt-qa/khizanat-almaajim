@@ -14,8 +14,10 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import chapters
 import ids
 import parsers
+import repair
 import roots
 from arabic import letter_names, letters, root_key, sort_rank, spelled, strip
 from catalog import BOOKS
@@ -24,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / '.cache' / 'pages'
 FIX = json.loads((ROOT / 'tools' / 'heads_fix.json').read_text(encoding='utf-8'))
 RESTORED = json.loads((ROOT / 'tools' / 'restored.json').read_text(encoding='utf-8'))
+# words that the source ran together, by book and page
+SPACES = json.loads((ROOT / 'tools' / 'spaces.json').read_text(encoding='utf-8'))
 BROKEN = json.loads((ROOT / 'tools' / 'broken_words.json').read_text(encoding='utf-8'))
 PRINTED = json.loads((ROOT / 'tools' / 'printed_pages.json').read_text(encoding='utf-8'))
 DATA = ROOT / 'data'
@@ -150,6 +154,17 @@ def rejoin(pages, rows):
     return pages
 
 
+def renumber(pages):
+    """Give a page without a number the one that its neighbour shows: before page n+1 of the same volume it is page n."""
+    out = list(pages)
+    for i in range(len(out) - 2, 0, -1):
+        (vol, page, text, notes), before, after = out[i], out[i - 1], out[i + 1]
+        n = number(after[1])
+        if number(page) is None and n is not None and before[0] == vol == after[0] and number(before[1]) in (None, n - 2):
+            out[i] = (vol, type(after[1])(n - 1), text, notes)
+    return out
+
+
 def without_printer(text, rows, seen):
     """Leave out the publisher's title pages, colophons and lists that the source runs into the last article of a volume:
     from the words `first` to the words `resume`, or to the end (tools/printed_pages.json; see own_pages for [volume, page])."""
@@ -179,20 +194,23 @@ def own_pages(pages, rows, seen):
 
 def mend(pages, rows):
     """Put back sentences that the source lost (tools/restored.json). 'after' is the text just before the gap, 'cut' a
-    broken piece that goes; a row without 'after' is a whole page."""
+    broken piece that goes, 'upto' the last words of a long piece that goes (what the source has twice). An empty 'after'
+    is the start of the page: of the record that opens with 'cut' when the page stands in several. A row without 'after' is
+    a whole page."""
     pages = [list(p) for p in pages]
     for r in rows:
         if 'after' not in r:
             i = max((number(p[1]), i) for i, p in enumerate(pages) if number(p[0]) == r['vol'] and (number(p[1]) or r['page']) < r['page'])[1]
             pages.insert(i + 1, [pages[i][0], type(pages[i][1])(r['page']), r['text'], False])
             continue
-        found = [p for p in pages if (p[0], p[1]) == (r['vol'], r['page']) and r['after'] in p[2]]
+        found = [p for p in pages if (p[0], p[1]) == (r['vol'], r['page']) and r['after'] in p[2] and (r['after'] or p[2].startswith(r.get('cut', '')))]
         if len(found) != 1 or r['after'] and found[0][2].count(r['after']) != 1:
             raise ValueError(f"no single place for {r['vol']}:{r['page']} {r['after']!r}")
         head, tail = found[0][2].split(r['after']) if r['after'] else ('', found[0][2])
         if not tail.startswith(cut := r.get('cut', '')):
             raise ValueError(f"{cut!r} does not follow {r['after']!r}")
-        found[0][2] = head + r['after'] + r['text'] + tail[len(cut):]
+        end = tail.index(r['upto']) + len(r['upto']) if 'upto' in r else len(cut)
+        found[0][2] = head + r['after'] + r['text'] + tail[end:]
     return pages
 
 
@@ -239,8 +257,10 @@ def section_root(text):
     return None
 
 
-def parse(bid):
-    sid, _, title, author, death, group, parser, opts = BOOKS[bid]
+def source_pages(bid):
+    """The pages of the book as the parsers read them: [(volume, page, text, notes)] with every repair done, and the card."""
+    sid, opts = BOOKS[bid][0], BOOKS[bid][-1]
+    table = lambda name: json.loads((ROOT / 'tools' / opts[name]).read_text(encoding='utf-8'))
     pages, meta = [], {}
     with open(PAGES / f'{sid}.jsonl', encoding='utf-8') as f:
         for line in f:
@@ -249,12 +269,22 @@ def parse(bid):
                 meta = p['meta']
                 continue
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
+    pages = renumber(pages)
     if bid in BROKEN:
         pages = rejoin(pages, BROKEN[bid])
+    if 'missing' in opts:
+        pages = restore(pages, table('missing'))
+    if 'verses' in opts:                   # Tahdhib: its quotations of the Quran came out shifted
+        pages = [(v, p, repair.lost_madda(t), n) for v, p, t, n in pages]
+        pages = repair.requote(pages, table('verses'))
     if bid in RESTORED:
         pages = mend(pages, RESTORED[bid])
-    if 'missing' in opts:
-        pages = restore(pages, json.loads((ROOT / 'tools' / opts['missing']).read_text(encoding='utf-8')))
+    return repair.apart(pages, SPACES.get(bid, {})), meta
+
+
+def parse(bid):
+    sid, _, title, author, death, group, parser, opts = BOOKS[bid]
+    pages, meta = source_pages(bid)
     seen = set()                           # the rows of printed_pages.json that were used
     if bid in PRINTED:
         pages = own_pages(pages, PRINTED[bid], seen)
@@ -263,7 +293,7 @@ def parse(bid):
     drop = opts.get('drop')
     book = parsers.Book(pages, drop)
     fn = getattr(parsers, parser, None) or getattr(importlib.import_module('parser_' + parser), parser)
-    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue', 'missing', 'pairs', 'marks')}
+    keep = {k: v for k, v in opts.items() if k not in ('drop', 'from', 'until', 'rescue', 'missing', 'verses', 'pairs', 'marks', 'labels', 'folios')}
     lo, hi = 0, len(book.text)
     if 'from' in opts:
         lo = re.search(r'\u200c \u200c *' + re.escape(opts['from']), book.text).start()
@@ -276,11 +306,12 @@ def parse(bid):
         raw = correct(book, raw, FIX[bid], bid in WORD_HEADS)
     raw.sort(key=lambda e: (e['start'], e['head'] is not None))
     entries, first = [], None
+    editors = repair.Editors(bid, opts.get('labels'), opts.get('folios'))
     dropped = 0
     for i, e in enumerate(raw):
         end = raw[i + 1]['start'] if i + 1 < len(raw) else hi
         end = max(end, e['body'])
-        text = tidy(book.text[e['body']:end])
+        text = repair.signs(tidy(repair.paired(editors.clean(book.text[e['body']:end]))))
         if bid in PRINTED:
             text = without_printer(text, PRINTED[bid], seen)
         if e.get('cut'):
@@ -292,7 +323,7 @@ def parse(bid):
             if first is None or len(text) < 250 and not (bid in GLUED and has_article(text)):
                 dropped += len(text)
                 continue
-            e = dict(e, root=section_root(text) if bid in ('muhit', 'muhkam', 'ayn') else None, head=parsers.title_of(book.text[e['start']:e['start'] + 90]) or e['chapter'] or '', section=True)
+            e = dict(e, root=section_root(text) if bid in ('muhit', 'muhkam', 'ayn') else None, head=chapters.neat(bid, parsers.title_of(book.text[e['start']:e['start'] + 90]) or e['chapter'] or ''), section=True)
         elif first is None:
             first = e['start']
         if not text:
@@ -300,8 +331,8 @@ def parse(bid):
         first_letter = LETTER.search(book.text, e['start'])           # a mark or a space before it may end the page before
         vol, page = book.loc(first_letter.start() if first_letter else e['start'])
         entries.append({k: v for k, v in {
-            'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'root_also': e.get('also') or None, 'head': tidy(e['head']), 'text': text,
-            'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
+            'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'root_also': e.get('also') or None, 'head': tidy(repair.paired(e['head'], '[](){}')), 'text': text,
+            'vol': number(vol), 'page': number(page), 'chapter': chapters.neat(bid, e['chapter']),
             'section': e.get('section'), '_hint': e.get('hint'), '_none': e.get('none'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
     if len(seen) < len(PRINTED.get(bid, ())):
         print('printed_pages: not found', [r for n, r in enumerate(PRINTED[bid]) if n not in seen])

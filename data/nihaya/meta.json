@@ -4,8 +4,8 @@
  "author": "مجد الدين ابن الأثير",
  "death_ah": 606,
  "group": "غريب الحديث",
- "entries": 4293,
- "with_root": 4291,
+ "entries": 4294,
+ "with_root": 4292,
  "diacritics_per_letter": 0.64,
  "edition": null,
  "publisher": "المكتبة العلمية - بيروت، 1399هـ - 1979م",
@@ -18,21 +18,29 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2137,
+   "last": 2138,
    "ids": [
     [
      1,
-     2137
+     2138
     ]
    ]
   },
   {
    "file": "02.json",
-   "first": 2138,
-   "last": 4293,
+   "first": 2139,
+   "last": 4294,
    "ids": [
     [
-     2138,
+     2139,
+     3501
+    ],
+    [
+     4294,
+     4294
+    ],
+    [
+     3502,
      4293
     ]
    ]

@@ -12,7 +12,7 @@ from collections import Counter
 import parsers
 from align_ibnjawzi import COMMON, KNOWN, TEXTS, WEIGHT, forms, norm
 from arabic import DIAC, letters, strip
-from build import BROKEN, PAGES, rejoin
+from build import source_pages
 from parser_hadithqutayba import CUTS, NL, chapters, clean, loose, titles
 
 # words of the first part that stand at the head of a line without a title: the printed words (from the start of the line) -> head, root
@@ -309,12 +309,7 @@ def context(ws, i, j):
 
 
 def main():
-    pages = []
-    with open(PAGES / '7012.jsonl', encoding='utf-8') as f:
-        for p in map(json.loads, f):
-            if 'meta' not in p:
-                pages.append((p['vol'], p['page'], p['text'], p['notes']))
-    book = parsers.Book(rejoin(pages, BROKEN['hadithqutayba']))
+    book = parsers.Book(source_pages('hadithqutayba')[0])
     clean(book)
     text, at = plain(book.text)
     place = lambda x: bisect.bisect_left(at, x, 1)

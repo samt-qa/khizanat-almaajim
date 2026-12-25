@@ -379,6 +379,20 @@ def second(s, pos, root):
     return {'also': [other]} if other != root and other != root[:2] * 2 else {}
 
 
+# 'ومما ضوعف من فائه ولامه الكَعْكُ: ...': the first volumes give no letters, only the article's first word
+DOUBLED = {'الكعك': 'كعك', 'دعد': 'دعد', 'لعل': 'لعل', 'تحت': 'تحت', 'امرأة': 'حذح', 'حر': 'حرح', 'حنح': 'حنح', 'نحن': 'نحن', 'قولهم': 'هنه', 'هيه': 'هيه',
+           'يهيا': 'يهي', 'رجل': 'هوه', 'التخت': 'تخت', 'الشغوش': 'شغش', 'الغاغ': 'غوغ'}
+
+
+def doubled(text, at):
+    """The root after the Muhkam's 'ومما ضوعف من فائه ولامه', and where the article begins."""
+    root, end = after_root(text, at)
+    if root:
+        return root, end
+    word = re.match(rf'{W}+', text[at:at + 30])
+    return (DOUBLED.get(letters(word.group())), at) if word else (None, at)
+
+
 def muhkam(book):
     """'الْعين وَالْهَاء وَالْقَاف (ع ه ق)', its permutations 'مقلوبه: (ه ق ع)', and quadriliterals '(غ ر ض ف)'.
 
@@ -387,6 +401,7 @@ def muhkam(book):
     chapter, double = None, False
     di = f'[{DI}ـ]*'
     turned = re.compile(rf'(?:[(\[]?{di.join("مقلوب")}{di}[هة]{di}[)\] :]*|(?<=[.)] ))(?=[(\[](?:[{AR}]{{1,3}} ){{1,4}}[{AR}]{{1,3}}[)\]] ?({W}{{3,}}))')
+    twice = re.compile(rf'\(?(?:و{di})?{di.join("مما")}{di} {di.join("ضوعف")}{di} {di.join("من")}{di} {W}+ {W}+[ )]*:? ?')
     pieces = []
     for a, b in book.segments():         # some volumes print 'مقلوبه: (م ع ض)' and '[ف ر ط م]' within the paragraph
         cuts = [a]
@@ -394,6 +409,8 @@ def muhkam(book):
             root = after_root(book.text[m.end():m.end() + 40], 0)[0]
             if root and len(root) <= 5 and (letters(m.group()) or spelled(root, m.group(1))) and strip(book.text[a:m.start()]).strip(' \u200c'):
                 cuts.append(m.start())
+        cuts += [m.start() for m in twice.finditer(book.text, a + 30, b) if doubled(book.text, m.end())[0]]
+        cuts.sort()
         pieces += zip(cuts, [*cuts[1:], b])
     for a, b in pieces:
         seg = book.text[a:b]
@@ -402,6 +419,11 @@ def muhkam(book):
         if told:
             double = told.group() == 'ثنائي'
         off = a + len(seg) - len(s)
+        m = twice.match(s)
+        root, end = doubled(s, m.end()) if m else (None, 0)
+        if root:
+            yield entry(a, off + end, root, root, chapter)
+            continue
         m = re.match(rf'\(?({W}+)[\) :]*', s)
         if m and letters(m.group(1)) in ('مقلوبه', 'مقلوبة'):
             root, end = after_root(s, m.end())
@@ -803,7 +825,8 @@ def umda(book):
                     titled = True
                 if not titled and len(r) == 3 and len(names) > 1 and m.start() < 60 and spelled(names[0] + names[1] + r[2], seg[m.end():m.end() + 250]):
                     r, titled = names[0] + names[1] + r[2], True          # 'ع ب ر' printed under الغين والباء
-                if titled or (len(toks) - i >= 2 and spelled(r, seg[m.end():m.end() + 250])):
+                marked = not strip(seg[:m.start()]).strip(' \u200c') and i == 0 and len(toks) == 3          # a heading mark stands before it
+                if titled or marked or (len(toks) - i >= 2 and spelled(r, seg[m.end():m.end() + 250])):
                     best = (r, i)
                     break
             if best and (len(toks) - best[1] > 1 or best[0] not in NOT_ROOT):

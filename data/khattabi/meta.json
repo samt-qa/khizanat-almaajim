@@ -4,9 +4,9 @@
  "author": "أبو سليمان الخطابي",
  "death_ah": 388,
  "group": "غريب الحديث",
- "entries": 1775,
- "with_root": 1743,
- "diacritics_per_letter": 0.38,
+ "entries": 1773,
+ "with_root": 1741,
+ "diacritics_per_letter": 0.37,
  "edition": "١٤٠٢ هـ - ١٩٨٢ م",
  "publisher": "دار الفكر - دمشق",
  "source": {
@@ -18,10 +18,18 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 1775,
+   "last": 1773,
    "ids": [
     [
      1,
+     856
+    ],
+    [
+     858,
+     1012
+    ],
+    [
+     1014,
      1775
     ]
    ]

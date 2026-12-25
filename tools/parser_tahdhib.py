@@ -278,6 +278,9 @@ def alone(p):
         m = re.search(rf'{apart(before)}[\W_]*({head})[\W_]*{apart(after)}', p)
         words = [(m.start(1) + w.start(), m.start(1) + w.end(), w.group()) for w in re.finditer(rf'[{L}]{{3,}}', m.group(1))]
         yield words, m.end(), None, None, False
+    for name, after in UNNAMED:
+        m = re.search(rf'(?<![{L}])({" ".join(name)})[\W_]*{apart(after)}', p)
+        yield [(m.start(1), m.end(1), name)], m.end(1), None, None, False
     for m in BARE.finditer(p):
         word = letters(m.group(1) or m.group(2) or m.group(3))
         i = bisect.bisect_right([a for a, *_ in marks], m.start()) - 1
@@ -290,7 +293,10 @@ def alone(p):
 # short articles that open in the author's own words, too few for a rule: (what stands before, the head, what follows)
 BY_HAND = [('ابن من هو؟.', 'قول قيل', ':'), ('وقد قال بعضهم: (', 'ثحج', ') :'), ('أهمل إلا قولهم: (', 'شكص', ') :'), ('منها ما روى أبو العباس قال. (', 'صطب', ') :'),
            ('صلب الأرزن) (', 'رنز', ') :'), ('وأهمل الليث:', 'خفل', ': أيضا:'), ('أهملت وجوهه، وأما:', 'تجه', ':'), ('ترتع إبلنا:', 'تعر', ':'),
-           ('في فنون شتى. (', 'طبج', ') :'), ('فيصيب وأما:', 'علش', ':'), ('إذا كان خفيفا. وأما:', 'شلع', ':'), ('خلط بجلجلان', 'جلج', ':'), ('وهو العسقل. (', 'بلقع عقبل', ') :')]
+           ('في فنون شتى. (', 'طبج', ') :'), ('فيصيب وأما:', 'علش', ':'), ('إذا كان خفيفا. وأما:', 'شلع', ':'), ('خلط بجلجلان', 'جلج', ':'), ('وهو العسقل. (', 'بلقع عقبل', ') :'), ('وجوهه: طنز زنط. ال', 'طنز', ':')]
+# articles that follow the letters of their chapter without a head: (the letters, what stands after them)
+UNNAMED = [('عضت', 'أهملت وجوهها غير حرف واحد'), ('هذف', 'أهمله الليث وأنشد'), ('كجث', 'أهمله الليث. وقال أبو عمرو'), ('جتف', 'استعمل منه: جفت. وأما'), ('ضلب', 'أهمله الليث. (ضأبل)'),
+           ('زطل', 'أهمل، إلا'), ('زرت', 'أهمله الليث. وقال غيره')]
 WRONG = {'سفسير'}                                              # 'وسفسير:' goes on with سفسر
 
 
@@ -368,8 +374,8 @@ def fives(p, at, a, b, chapter):
         yield e
 
 
-ABOUT = re.compile(r'و?(?:[اأ]?ستعمل|[اأ]هملت?|(?:ال)?م?مستعم(?:ا|ل(?:ة|ات|تا)?)ن?|م?مهمل(?:ة|ات|ان)?|أهمله(?:ما|ن|ا)?|الليث|من|منها?|منهما|وجوهه(?:ا|ما|ن)?|وجهيه|وجهها?|غير|إلا|فقط|وحده|كله|كلها|كلمتان|حرفان|مع|باب|حرف|قد|'
-                   r'في|الثلاثي|الثنائي|الصحيح|التكرير|المكرر|أيضا|هذا|هذه|الباب|حروفها?|الحروف|وجه|واحد|الوجوه|سائر|باقي|بقية|جميع|انتهى|والله|أعلم)')
+ABOUT = re.compile(r'و?(?:[اأ]?ستعمل|[اأ]هملت?|(?:ال)?م?مستعم(?:ا|ل(?:ة|ات|تا|ا|ى)?)ن?|م?مهمل(?:ة|ات|ان)?|أهمله(?:ما|ن|ا)?|الليث|من|منها?|منهما|وجوهه(?:ا|ما|ن)?|وجهيه|وجهها?|غير|إلا|فقط|وحده|كله|كلها|كلمتان|حرفان|مع|باب|حرف|قد|'
+                   r'في|الثلاثي|الثنائي|الصحيح|التكرير|المكرر|أيضا|هذا|هذه|الباب|بابها|حروفها?|الحروف|وجه|واحد|الوجوه|سائر|باقي|بقية|جميع|انتهى|والله|أعلم)')
 
 
 def listed_only(words):
@@ -378,12 +384,17 @@ def listed_only(words):
     for w in words:
         if len(w) == 1:
             names.add(w)
+        elif len(w) == 2 and w[0] in names:                   # 'ه زظ'
+            names.add(w[1])
         elif not ABOUT.fullmatch(w):
             k = letters(w)
             fit = sum(c in WEAK or c in 'ةل' or any(same_letter(c, x) for x in names) for c in k)
-            if not 2 <= len(k) <= 7 or fit < len(k) - (3 <= len(k) <= 5):
+            if not 2 <= len(k) <= 8 or fit < len(k) - (3 <= len(k) <= 5):
                 return False
     return True
+
+
+CLOSING = re.compile(r'(?:انتهى\W+)?(?:و?هذا )?(?:آخر|تم) (?:كتاب|حرف) (?:حرف )?ال[ء-ي]+(?=[\W_]+(?:وال|هذا كتاب|كتاب|من \W?تهذيب|لله|ويتلوه))')
 
 
 def closing_lists(p, starts, marks):
@@ -397,6 +408,11 @@ def closing_lists(p, starts, marks):
                 a -= 1
             out[end] = a
             done = end
+    for m in CLOSING.finditer(p):                              # 'آخر كتاب الهاء والمنة لله. كتاب حرف الخاء من تهذيب اللغة'
+        i = bisect.bisect_right(starts, m.start())
+        end = starts[i] if i < len(starts) else len(p)
+        if end - m.start() < 200:
+            out[end] = min(m.start(), out.get(end, m.start()))
     return out
 
 

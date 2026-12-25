@@ -10,10 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
+import chapters  # noqa: E402
 import import_epub  # noqa: E402
 import parsers  # noqa: E402
+import repair  # noqa: E402
 from arabic import letter_names, letters, root_key, strip  # noqa: E402
-from build import mend, own_pages, rejoin, tidy, without_printer  # noqa: E402
+from build import mend, own_pages, rejoin, renumber, tidy, without_printer  # noqa: E402
 from catalog import BOOKS  # noqa: E402
 from roots import canonical, infer  # noqa: E402
 
@@ -51,6 +53,10 @@ class Epub(unittest.TestCase):
         self.assertEqual([book.loc(e['start'])[1] for e in found], [15, 16])
         text = tidy(book.text[found[0]['body']:found[1]['start']])
         self.assertEqual(text, 'الأَبَدُ: الدَّهْرُ.\nلَنا الجَفَناتُ الغُرُّ\nوَأَسْيافُنا يَقْطُرْنَ')
+
+
+def book(bid):
+    return [e for f in sorted((ROOT / 'data' / bid).glob('[0-9]*.json')) for e in json.loads(f.read_text(encoding='utf-8'))]
 
 
 def heads(parse, text, **opts):
@@ -106,6 +112,13 @@ class Mend(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mend(self.PAGES, [{'vol': '1', 'page': '7', **row}])
 
+    def test_long_piece(self):
+        """'upto': a passage that the source has twice goes. An empty 'after': the record of the page that opens with 'cut'."""
+        pages = [('1', '7', 'أبد: الدهر. أبر: لقح. أبد: الدهر. أبس: قهر.', False), ('1', '8', 'سطر أول', False), ('1', '8', 'سطر ثان', False)]
+        got = mend(pages, [{'vol': '1', 'page': '7', 'after': 'لقح. ', 'cut': 'أبد:', 'upto': 'الدهر. ', 'text': ''},
+                           {'vol': '1', 'page': '8', 'after': '', 'cut': 'سطر ثان', 'text': 'السطر الثاني'}])
+        self.assertEqual([p[2] for p in got], ['أبد: الدهر. أبر: لقح. أبس: قهر.', 'سطر أول', 'السطر الثاني'])
+
 
 class Repaired(unittest.TestCase):
     def test_broken_word(self):
@@ -122,6 +135,43 @@ class Repaired(unittest.TestCase):
         pages, seen = [('1', '140', 'نص', False), ('1', '141', 'السفر الثاني', False), ('1', '143', 'نص', False)], set()
         self.assertEqual([p[1] for p in own_pages(pages, [['حقوق الطبع', None], [1, 141]], seen)], ['140', '143'])
         self.assertEqual(seen, {1})
+
+
+class Repairs(unittest.TestCase):
+    """tools/repair.py and tools/chapters.py"""
+    def test_pages_without_number(self):
+        pages = [('1', p, '', False) for p in (None, 2, None, 4, None, 8)]
+        self.assertEqual([p[1] for p in renumber(pages)], [None, 2, 3, 4, None, 8])        # three pages in one record: no guess
+
+    def test_words_run_together(self):
+        self.assertEqual(repair.apart([('1', '2', 'نهىعن بيع', False)], {'1/2': ['نهى عن']})[0][2], 'نهى عن بيع')
+        with self.assertRaises(ValueError):
+            repair.apart([('1', '2', 'نهى عن بيع', False)], {'1/2': ['نهى عن']})
+
+    def test_quotations_of_the_quran(self):
+        got = repair.requote([('1', '2', '{أ ب} ثم {ج}', False)], {'1/2': [['{أ ب}', '{أ ب ت}'], ['{ج}', '{ح}']]})
+        self.assertEqual(got[0][2], '{أ ب ت} ثم {ح}')
+        self.assertEqual(repair.lost_madda('{فى صلى الله عليه وسلم 1764 - أيام}'), '{فى\u06e4 أيام}')
+        self.assertEqual(repair.mirrored('قوله: } الحمد لله {] الفاتحة: 2 [ أي'), 'قوله: {الحمد لله} [الفاتحة: 2] أي')
+
+    def test_words_of_the_editors(self):
+        clean = lambda bid, text, **opts: ' '.join(repair.Editors(bid, **opts).clean(text).split())
+        self.assertEqual(clean('umda', 'وقوله: [من الطويل] 11 - قفا نبك', labels=True), 'وقوله: قفا نبك')
+        self.assertEqual(clean('jamhara', 'قال الراجز: // (رجز) // (يا رب)', labels=True), 'قال الراجز: (يا رب)')
+        self.assertEqual(clean('gharibayn', 'النوم [156/ ب] بالشعب', folios=True), 'النوم بالشعب')
+        self.assertEqual(clean('nihaya', 'أبدا 12 - النهاية - 1 هو'), 'أبدا هو')
+        self.assertEqual(clean('sihah', 'له ثلاثة: 1 - أن'), 'له ثلاثة: 1 - أن')
+
+    def test_signs(self):
+        self.assertEqual(repair.paired('قال [أي زاد] كذا] وكذا'), 'قال [أي زاد] كذا وكذا')
+        self.assertEqual(repair.signs('النخة _ لغتان _ يقال_في ق~: جبل \\ ها'), 'النخة - لغتان - يقال في ق: جبل ها')
+        self.assertEqual(repair.signs('أيلم بها? نعم; ثم …... …... قال - - ثم ('), 'أيلم بها؟ نعم؛ ثم … قال - ثم')
+        self.assertEqual(repair.signs('(الأبد) الدهر (كذا)'), '(الأبد) الدهر (كذا)')
+        self.assertEqual(repair.signs('قال ذو الرمة:\nقفا نبك\n... وقال'), 'قال ذو الرمة:\nقفا نبك\n... وقال')     # the lines of verses stay
+
+    def test_titles_of_chapters(self):
+        self.assertEqual(chapters.neat('tuhfa', '(حرف الباء)'), '(حرف الباء)')
+        self.assertIsNone(chapters.neat('ayn', None))
 
 
 class Data(unittest.TestCase):
@@ -237,6 +287,38 @@ class Data(unittest.TestCase):
         self.assertLess(max(len(e['text']) for e in entries), 25000)
         self.assertGreater(sum(e['chapter'].startswith('الباب الأول في الجمل') for e in entries if e.get('chapter')), 100)
         self.assertEqual([e['root'] for e in entries if letters(e['head']) in ('لؤلؤ', 'فني')], ['لألأ', 'فني'])
+
+    def test_restored_headings(self):
+        """Articles that had melted into the one before them."""
+        for bid, words in {'asas': 'أزل أوم دخمس دسس فود معمع هرول', 'umda': 'دوم عون لوح', 'jamhara': 'خزز خلخل حذي حسك خرص وخم خمه خون جغو', 'mukhtar': 'ذعر لسق', 'misbah': 'عقف',
+                           'mughrib': 'سنبل', 'nihaya': 'مرمر', 'taj': 'فرسكر ضيس ثيع برهسم', 'ayn': 'عكس عسك دكع حسف حسب دثث جوو', 'tahdhib': 'عضت هذف كجث جتف ضلب زطل زرت طنز',
+                           'lisan': 'سفتج'}.items():
+            roots = {r for e in book(bid) for r in [e['root'], *(e.get('root_also') or [])]}
+            for root in words.split():
+                self.assertIn(root, roots, f'{bid}: {root}')
+
+    def test_clean_text(self):
+        """In every book: brackets have their partners, and no sign stands that no printed dictionary has."""
+        for bid in BOOKS:
+            for e in book(bid):
+                for key in ('text', 'head', 'chapter'):
+                    text = e.get(key) or ''
+                    for pair in ('[]', '{}'):
+                        self.assertEqual(text.count(pair[0]), text.count(pair[1]), (e['id'], key))
+                if bid != 'taymur':                       # a modern book, with Latin words
+                    self.assertIsNone(re.search(r'[a-zA-Z_\\~$|?;\u06e4\u200c]|\.{4}|\*\*|=\s*=', e['text'].replace('oo', '')), e['id'])
+
+    def test_no_editors(self):
+        """No notes of modern editors, no colophons of copyists, no notes on missing pages."""
+        for bid in BOOKS:
+            text = '' if bid == 'taymur' else strip(' '.join(e['text'] for e in book(bid)))
+            for words in ('كذا بالأصل', 'بياض بالأصل', 'كتبه مصححه', '(سقط:', 'الصفحة كاملة)', 'هامش الأصل', ' 1764 ', '- صحاح - ', '[من الطويل]', 'ويليه السفر', 'ويليه الجزء'):
+                self.assertFalse(words in text, f'{bid}: {words}')
+
+    def test_mukhassas_pages(self):
+        """2/228-230: the source had lost the first letter of some three hundred words."""
+        text = next(letters(e['text']) for e in book('mukhassas') if letters(e['head']) == letters('رضاع الغنم وضروعها وألبانها'))
+        self.assertTrue(text.startswith(letters('ابن السكيت ملق الجدي أمه يملقها ملقا رضعها')), text[:80])
 
     def test_no_publisher(self):
         """Title pages and lists of the printed editions are not in the dictionaries: tools/printed_pages.json."""

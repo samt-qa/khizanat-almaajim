@@ -4,9 +4,9 @@
  "author": "ابن الجوزي",
  "death_ah": 597,
  "group": "غريب الحديث",
- "entries": 6338,
- "with_root": 6318,
- "diacritics_per_letter": 0.33,
+ "entries": 6337,
+ "with_root": 6317,
+ "diacritics_per_letter": 0.32,
  "edition": "الأولى، ١٤٠٥ - ١٩٨٥",
  "publisher": "دار الكتب العلمية - بيروت - لبنان",
  "source": {
@@ -18,10 +18,14 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 6338,
+   "last": 6337,
    "ids": [
     [
      1,
+     4429
+    ],
+    [
+     4431,
      6338
     ]
    ]

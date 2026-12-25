@@ -16,7 +16,7 @@ from pathlib import Path
 
 import parsers
 from arabic import HAMZA, letters, strip
-from build import PAGES
+from build import source_pages
 from catalog import BOOKS
 from parser_faiq import CUTS, NL, blank, letters_of, sections
 
@@ -165,8 +165,7 @@ def root_of(word, sec):
 
 
 def main():
-    pages = [json.loads(line) for line in (PAGES / f'{BOOKS["faiq"][0]}.jsonl').open(encoding='utf-8')]
-    book = parsers.Book([(p['vol'], p['page'], p['text'], p['notes']) for p in pages if 'meta' not in p], BOOKS['faiq'][-1].get('drop'))
+    book = parsers.Book(source_pages('faiq')[0], BOOKS['faiq'][-1].get('drop'))
     text = book.text
     spans = [(m.start(), m.end()) for m in WORD.finditer(text) if norm(m.group())]
     ours = [norm(text[a:b]) for a, b in spans]
