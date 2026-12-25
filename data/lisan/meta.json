@@ -4,9 +4,9 @@
  "author": "ابن منظور",
  "death_ah": 711,
  "group": "لغة",
- "entries": 9361,
+ "entries": 9362,
  "with_root": 9344,
- "diacritics_per_letter": 0.64,
+ "diacritics_per_letter": 0.65,
  "edition": "الثالثة - 1414 هـ",
  "publisher": "دار صادر - بيروت",
  "source": {
@@ -128,18 +128,26 @@
   {
    "file": "11.json",
    "first": 8410,
-   "last": 8996,
+   "last": 8997,
    "ids": [
     [
      8410,
+     8803
+    ],
+    [
+     9362,
+     9362
+    ],
+    [
+     8804,
      8996
     ]
    ]
   },
   {
    "file": "12.json",
-   "first": 8997,
-   "last": 9361,
+   "first": 8998,
+   "last": 9362,
    "ids": [
     [
      8997,

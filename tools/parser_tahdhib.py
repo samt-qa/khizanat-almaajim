@@ -368,8 +368,68 @@ def fives(p, at, a, b, chapter):
         yield e
 
 
+ABOUT = re.compile(r'و?(?:[اأ]?ستعمل|[اأ]هملت?|(?:ال)?م?مستعم(?:ا|ل(?:ة|ات|تا)?)ن?|م?مهمل(?:ة|ات|ان)?|أهمله(?:ما|ن|ا)?|الليث|من|منها?|منهما|وجوهه(?:ا|ما|ن)?|وجهيه|وجهها?|غير|إلا|فقط|وحده|كله|كلها|كلمتان|حرفان|مع|باب|حرف|قد|'
+                   r'في|الثلاثي|الثنائي|الصحيح|التكرير|المكرر|أيضا|هذا|هذه|الباب|حروفها?|الحروف|وجه|واحد|الوجوه|سائر|باقي|بقية|جميع|انتهى|والله|أعلم)')
+
+
+def listed_only(words):
+    """Do the words only announce the letters of a chapter and the roots in use: 'ح ج ن حجن، حنج، جنح: مستعملات'?"""
+    names = set()
+    for w in words:
+        if len(w) == 1:
+            names.add(w)
+        elif not ABOUT.fullmatch(w):
+            k = letters(w)
+            fit = sum(c in WEAK or c in 'ةل' or any(same_letter(c, x) for x in names) for c in k)
+            if not 2 <= len(k) <= 7 or fit < len(k) - (3 <= len(k) <= 5):
+                return False
+    return True
+
+
+def closing_lists(p, starts, marks):
+    """{end: start} of the lists that stand between two articles."""
+    out, done = {}, 0
+    for a, _, _, _, titled in marks:
+        i = bisect.bisect_right(starts, a)
+        end = starts[i] if i < len(starts) else len(p)
+        if not titled and a >= done and end - a < 400 and listed_only(re.findall(rf'[{L}]+', p[a:end])):
+            while a and p[a - 1] in '([{_- ':
+                a -= 1
+            out[end] = a
+            done = end
+    return out
+
+
+LETTERS_AFTER = re.compile(rf'[ (\[]*(?<![{L}])(?:[{L}] )+[{L}][^{L}]*$')
+
+
+def under(mark):
+    """The name of the letters set out one by one: 'ح ج ن'."""
+    _, _, got, kind, titled = mark
+    return None if titled else ' '.join(got) + (' (و ا ي ء)' if kind == 'weak' and not set(got) & WEAK else '')
+
+
 def tahdhib(book):
-    yield from siblings(sorted(articles(book), key=lambda e: (e['start'], e['head'] is not None)), book.text)
+    """The articles, without the lists between them; the letters of a list go to the chapter of the articles under it."""
+    entries = sorted(articles(book), key=lambda e: (e['start'], e['head'] is not None))
+    plain = Plain(book.text)
+    marks = announcements(plain.text)
+    starts, places = [bisect.bisect_left(plain.at, e['start']) for e in entries], [m[0] for m in marks]
+    lists, out, title = closing_lists(plain.text, starts, marks), [], 0
+    for e, start in zip(entries, starts):
+        if start in lists:
+            at = plain.at[lists.pop(start)]
+            out.append(dict(parsers.entry(at, at, None, None, e['chapter']), cut=True))
+        title = start if e['head'] is None else title
+        near = bisect.bisect_left(places, start) - 1
+        base = LETTERS_AFTER.sub('', e['chapter'] or '')
+        if e['head'] is not None and near >= 0 and places[near] >= title and under(marks[near]):
+            if covers(root_key(e['root'] or ''), marks[near][2], marks[near][3]):
+                e['chapter'] = f'{base}: {under(marks[near])}' if base else under(marks[near])
+            elif base:                                        # the letters of the chapter before it do not fit either
+                e['chapter'] = base
+        out.append(e)
+    yield from siblings(out, book.text)
 
 
 def articles(book):

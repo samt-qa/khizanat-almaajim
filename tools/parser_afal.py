@@ -42,6 +42,9 @@ def prepare(text, notes):
     text = re.sub(rf'[-–]? ?[{D}]+', '', text)
     text = re.sub(rf'((?<![{AR}{DI}])[قع] -)| ?[-–]+(?=["\s.،]|$)', lambda m: m.group(1) or '', text, flags=re.M)
     text = re.sub(r'(?m)((?:^| )[قع] -)[ "]*-(?= )', r'\1', text).replace('""', '"')
+    # 'خضع. ق و"خَضَعه"': a marginal word, and a siglum without its dash
+    text = re.sub(rf'(?m)^((?:[{AR}]{{2,8}}[،,] ?)?[{AR}]{{2,8}})(?:[.:] ?| )([قع]) (?=و?")', r'\1: \2 - ', text)
+    text = re.sub(r'(?m)(^|(?<=[ .]))([قع]) (?=و?")', r'\2 - ', text)
     return re.sub(r'(?m) +$', '', text)
 
 

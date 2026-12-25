@@ -4,9 +4,9 @@
  "author": "رضي الدين الصغاني",
  "death_ah": 650,
  "group": "لغة",
- "entries": 1579,
- "with_root": 1579,
- "diacritics_per_letter": 0.24,
+ "entries": 1580,
+ "with_root": 1580,
+ "diacritics_per_letter": 0.23,
  "edition": null,
  "publisher": null,
  "source": {
@@ -18,10 +18,30 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 1579,
+   "last": 1580,
    "ids": [
     [
      1,
+     720
+    ],
+    [
+     1580,
+     1580
+    ],
+    [
+     721,
+     1335
+    ],
+    [
+     1581,
+     1581
+    ],
+    [
+     1336,
+     1336
+    ],
+    [
+     1338,
      1579
     ]
    ]

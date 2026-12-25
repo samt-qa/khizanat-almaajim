@@ -15,6 +15,7 @@ MARK = '\u200c \u200c'
 AR = 'ء-ي'
 DI = '\u064b-\u0652\u0670'
 W = f'[{AR}{DI}ـ]'
+V = f'[{DI}]*'                                          # the vowel signs of one letter
 SENT = r'(?:(?<=[.؟!»”"\]\)*…}،؛:]\s)|(?<=^)|(?<=\u200c))'
 SECTION = re.compile(r'^[\s\(\[]*(?:هَ?ذَ?ا )?(باب|أبواب|ابواب|فصل|حرف|كتاب|الباب|الثلاثي|الثنائي|الرباعي|الخماسي|انقضى|انتهى|تم|ومن كتاب|من باب|ومن باب|مع)(?=[\s\]\):.،-]|$)')
 NOT_ROOT = set('بعضهم وبعضهم غيره وغيره وسلم شمر وكذلك كذلك ليلي وجل قال وقال يقال ويقال قيل وقيل قالوا وقالوا قلت نحو ومنه منه مثل ومثل قوله وقوله تعالي تعالى اي وهو وهي بيت شعر '
@@ -68,25 +69,31 @@ def clean_page(text, has_notes, drop=None):
     return re.sub(r'[ \t\xa0]+', ' ', text)
 
 
-def repair_marks(text):
-    """Heading marks are sometimes planted inside a word that merely contains the root.
-
-    'سَيَ|دْخُلُ ونَ' : restore the word, then mark the real, unvowelled heading on that page.
-    """
-    out = text
-    for m in reversed(list(re.finditer(rf'(?<={W})(?<! [\u064b-\u0652])\u200c \u200c ?({W}+)( ?)({W}*)', text))):
-        title = letters(m.group(1))
-        before = out[:m.start()]
-        after = out[m.end():]
-        joined = m.group(1) + (m.group(3) if m.group(2) else '')
-        out = before + joined + after
-        if len(title) < 2:
-            continue
-        real = list(re.finditer(rf'(?<=[.؟!»"\]\)…] )(?<!\u200c){title}(?= {W})', out))
+def mark_heading(text, title, near):
+    """Set the mark before the unvowelled heading `title` that stands nearest to `near`, if the page prints one."""
+    title = letters(title)
+    if len(title) > 1:
+        real = [m.start() for m in re.finditer(rf'(?<=[.؟!»"\]\)…] )(?<!\u200c){title}(?= [{{}}! ]*{W})', text)]
         if real:
-            p = min((r.start() for r in real), key=lambda x: abs(x - m.start()))
-            out = out[:p] + MARK + out[p:]
-    return out
+            p = min(real, key=lambda x: abs(x - near))
+            text = text[:p] + MARK + text[p:]
+    return text
+
+
+def repair_marks(text):
+    """Heading marks are sometimes planted in the middle of a sentence, at a word that merely contains the root.
+
+    'وجمعه| غياض': the mark goes, and the real heading on that page gets it. tools/broken_words.json has already
+    mended the words that such marks broke. In 'فصل| الاختلاف والوهم' the mark only stands a word too late.
+    """
+    for m in reversed(list(re.finditer(rf'(?<={W})(?<! [\u064b-\u0652]){MARK}(?= ?({W}+))', text))):
+        lead = re.search(rf'(?:^|(?<=[.؟!»"\]\)…] ))ف{V}ص{V}ل{V}:?(?: {W}+){{0,2}}$', text[:m.start()])
+        text = text[:m.start()] + text[m.end():]
+        if lead:
+            text = text[:lead.start()] + MARK + text[lead.start():]
+        else:
+            text = mark_heading(text, m.group(1), m.start())
+    return text
 
 
 def entry(start, body, head, root=None, chapter=None):
@@ -855,28 +862,6 @@ def parens_inline(book):
                 yield entry(a + m.start(), a + m.end(), m.group(1), r, chapter)
 
 
-def square_inline(book):
-    """الكليات: '[الهنيء] : ...' and, within a chapter's letters, 'الْأَزَل: ...'."""
-    chapter, names = None, []
-    rx = re.compile(rf'\[([^\]\[]{{2,60}})\] ?: ?|(?<=[.؟!»"\]\)}}] )((?:{W}+ ){{0,3}}{W}+) ?: ')
-    for a, b in book.segments():
-        seg = book.text[a:b]
-        if is_section(seg):
-            chapter = title_of(seg)
-            names = letter_names(' '.join(strip(seg[:60]).split()[:4]))
-            yield entry(a, a, None, None, chapter)
-        for m in rx.finditer(seg):
-            if m.group(1):
-                yield entry(a + m.start(), a + m.end(), m.group(1).strip(), None, chapter)
-                continue
-            k = letters(m.group(2).split()[0])
-            if not names or not k.startswith('ال') or len(k) < 4:
-                continue
-            k = k[2:]
-            if first_letter(k[0], names[0]) and (len(names) < 2 or same_letter(k[1], names[1])):
-                yield entry(a + m.start(), a + m.end(), m.group(2).strip(), None, chapter)
-
-
 def terms(book):
     """التعريفات: 'الصلح: ...' where every term of the chapter begins with the same letter."""
     chapter, name = None, None
@@ -893,42 +878,6 @@ def terms(book):
             k = k[2:] if k.startswith('ال') and len(k) > 3 else k
             if k and same_letter(k[0], name) and letters(m.group(1).split()[0]) not in NOT_ROOT and not (k[0] in WEAK and name not in WEAK):
                 yield entry(a + m.start(), a + m.end(), m.group(1).strip(), None, chapter)
-
-
-def furuq(book):
-    """الفروق اللغوية: 'الفرق بين الشهوة واللذة أن ...'."""
-    chapter = None
-    rx = re.compile(r'الفرق بين ')
-    for a, b in book.segments():
-        seg = book.text[a:b]
-        if strip(seg[:14]).strip().startswith('الباب'):
-            chapter = title_of(seg, 90)
-            yield entry(a, a, None, None, chapter)
-        toks = list(re.finditer(r'\S+', seg))
-        plain = [strip(t.group()) for t in toks]
-        for i in range(len(toks) - 3):
-            if plain[i] in ('الفرق', 'والفرق') and plain[i + 1] in ('بين', 'بينهما'):
-                j = i + 2
-                while j < min(len(toks), i + 16) and plain[j] not in ('أن', 'أنه', 'إن', 'هو', 'قال', 'ان', 'أنك', 'أنا') and not (j > i + 3 and plain[j - 1][-1:] in '.:'):
-                    j += 1
-                if j < i + 16 and j > i + 2 and j < len(toks):
-                    head = 'الفرق بين ' + ' '.join(t.group() for t in toks[i + 2:j]).strip(' .:،')
-                    yield entry(a + toks[i].start(), a + toks[j].start(), head, None, chapter)
-
-
-def theme(book):
-    """المخصص: topical sections headed '(…)'."""
-    chapter = None
-    for a, b in book.segments():
-        seg = book.text[a:b]
-        s = seg.lstrip(' -0123456789')
-        off = a + len(seg) - len(s)
-        m = re.match(r'\(([^()]{3,140})\)', s) or re.match(rf'((?:{W}+ ?){{1,8}}?)(?=[-\d.:]| أَبُو | ابْن | صَاحب | الْأَصْمَعِي)', s)
-        if m:
-            head = m.group(1).strip()
-            if re.match(r'(كتاب|السفر)', strip(head)):
-                chapter = strip(head)
-            yield entry(a, off + m.end(), head, None, chapter)
 
 
 PATTERN = re.compile(r'(?:و )?[\[ ]*(?:ال)?[ءاأإآمتينسو]{0,4}ف[اعوينتأ]{0,3}[عل][اعلوينتىءةهأ]{0,7}[\]،:. ]*')
@@ -988,7 +937,9 @@ def shams(book):
                 blank(off, off + cap.end(), cap.group(1))
             if out and out[-1]['head'] is None and re.fullmatch(rf'[{AR}]', strip(book.text[out[-1]['start']:a - len(MARK)]).strip()):
                 out.pop()                             # 'ق' alone, then the rest of its line
-    book.text = ''.join(text)
+    # 'و في الحديث', 'شي ء': the export parts what the book joins; the offsets hold
+    joined = re.sub(rf'(?<![{AR}{DI}])(و{V}) (?=[{AR}])', r' \1', ''.join(text))
+    book.text = re.sub(rf'(?<=[ («{{])((?:[{AR}]{V}){{2,}}) (ء{V})(?![{AR}])', r' \1\2', joined)
     yield from out
 
 

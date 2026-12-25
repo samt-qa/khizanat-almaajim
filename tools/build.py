@@ -24,7 +24,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / '.cache' / 'pages'
 FIX = json.loads((ROOT / 'tools' / 'heads_fix.json').read_text(encoding='utf-8'))
 RESTORED = json.loads((ROOT / 'tools' / 'restored.json').read_text(encoding='utf-8'))
+BROKEN = json.loads((ROOT / 'tools' / 'broken_words.json').read_text(encoding='utf-8'))
+PRINTED = json.loads((ROOT / 'tools' / 'printed_pages.json').read_text(encoding='utf-8'))
 DATA = ROOT / 'data'
+LETTER = re.compile('[ء-ي]')
 PART_BYTES = 4_000_000
 EDITOR = r'(مراجع التحقيق|فهارس الكتاب|فهرس الموضوعات|مقدمة المحقق|نماذج المخطوطات)'
 
@@ -51,7 +54,7 @@ def twins(a, b):
 
 
 # books whose heads are words: a corrected root leaves the printed word as the head
-WORD_HEADS = {'jim', 'diwan', 'khattabi', 'hadithqutayba', 'qutayba', 'mutli', 'musannaf', 'fiqh', 'addad', 'talaba', 'sijistani', 'ibnjawzi',
+WORD_HEADS = {'abuubayd', 'furuq', 'jim', 'diwan', 'khattabi', 'hadithqutayba', 'qutayba', 'mutli', 'musannaf', 'fiqh', 'addad', 'talaba', 'sijistani', 'ibnjawzi',
               'shams', 'tarifat', 'tawqif', 'kulliyyat', 'dustur', 'kashshaf', 'taymur', 'basair'}
 
 
@@ -78,7 +81,7 @@ def correct(book, raw, table, words=False):
             out.append(e)
     left = [x for i, x in enumerate(table['fix']) if i not in used]
     soft = r'[\u064b-\u0652\u0640\u2028\u200c\s:،؛;.…\-\d\[\]()"“”«»]*'
-    for mark, start, new, *word in table['add']:       # word: the head as the author words it, when it is not the root
+    for mark, start, new, *word in table['add']:       # word: the head as the author words it, when it is not the root, and the chapter it opens
         first = soft.join(map(re.escape, mark[1:])) + r'[\u064b-\u0652\u2028\s:)\]]*(?=[(]*' + soft if mark[:1] == '~' else re.escape(mark) + soft + '(?='
         found = [m for m in re.finditer(first + soft.join(map(re.escape, start)) + ')', book.text)
                  if mark[:1] not in ('', '~') or not re.match(r'[ء-ي\u064b-\u0652]', book.text[m.start() - 1:m.start()])]
@@ -86,11 +89,13 @@ def correct(book, raw, table, words=False):
             left.append([mark, start, new, len(found)])
             continue
         a, b = found[0].span() if mark else (found[0].end(),) * 2
+        if not mark and a and book.text[a - 1] == '"':        # the quotes open the article
+            a = b = a - 1
         near = max((e for e in out if e['start'] <= a), key=lambda e: e['start'], default={})
         if near.get('head') and near['start'] <= a <= near['body']:
             left.append([mark, start, new, 'already a head'])
             continue
-        out.append(dict(parsers.entry(a, b, *(word or [new]), new or None, near.get('chapter')), exact=True))
+        out.append(dict(parsers.entry(a, b, *(word[:1] or [new]), new or None, word[1] if len(word) > 1 else near.get('chapter')), exact=True))
     for head, start, new in table.get('also', ()):       # other roots that the article explains
         found = [e for e in out if e['head'] and letters(e['head']) == letters(head) and letters(book.text[e['body']:e['body'] + 200]).startswith(start)]
         if len(found) != 1:
@@ -118,6 +123,54 @@ def restore(pages, passages):
             out.append((vol, kind(p['lost'][1]), text[b:], notes))
     if todo:
         raise ValueError(f'no page for {list(todo)}')
+    return out
+
+
+def rejoin(pages, rows):
+    """Mend the words that a misplaced heading mark broke (tools/broken_words.json) and mark the heading it was meant for."""
+    pages, at, left = [list(p) for p in pages], {}, 0
+    for p in pages:
+        at.setdefault((p[0], p[1]), []).append(p)
+    for vol, page, wrong, right, titles in rows:
+        found = [p for p in at[vol, page] if wrong in p[2]]
+        if len(found) != 1:
+            left += 1
+            continue
+        text = found[0][2]
+        near = text.index(wrong)
+        text = text[:near] + right + text[near + len(wrong):]
+        for title in titles.split():
+            text = parsers.mark_heading(text, title, near)
+        found[0][2] = text
+    if left:
+        print('broken_words: not found', left)
+    return pages
+
+
+def without_printer(text, rows, seen):
+    """Leave out the publisher's title pages, colophons and lists that the source runs into the last article of a volume:
+    from the words `first` to the words `resume`, or to the end (tools/printed_pages.json; see own_pages for [volume, page])."""
+    for n, (first, resume) in enumerate(rows):
+        if isinstance(first, int):
+            continue
+        plain, at = strip(text), [i for i, c in enumerate(text) if strip(c)] + [len(text)]
+        a = plain.find(first)
+        if a >= 0:
+            z = plain.index(resume, a) if resume else len(plain)
+            text = text[:at[a]] + text[at[z]:] if resume else text[:at[a]].rstrip(' \n*~')
+            seen.add(n)
+    return text
+
+
+def own_pages(pages, rows, seen):
+    """Leave out the pages that are the publisher's from end to end: the rows [volume, page] of tools/printed_pages.json."""
+    whole, out = {(str(v), str(p)): n for n, (v, p) in enumerate(rows) if isinstance(v, int)}, []
+    for page in pages:
+        n = whole.get((str(page[0]), str(page[1])))
+        if n is None:
+            out.append(page)
+        else:
+            seen.add(n)
     return out
 
 
@@ -193,10 +246,15 @@ def parse(bid):
                 meta = p['meta']
                 continue
             pages.append((p['vol'], p['page'], p['text'], p['notes']))
+    if bid in BROKEN:
+        pages = rejoin(pages, BROKEN[bid])
     if bid in RESTORED:
         pages = mend(pages, RESTORED[bid])
     if 'missing' in opts:
         pages = restore(pages, json.loads((ROOT / 'tools' / opts['missing']).read_text(encoding='utf-8')))
+    seen = set()                           # the rows of printed_pages.json that were used
+    if bid in PRINTED:
+        pages = own_pages(pages, PRINTED[bid], seen)
     if 'marks' in opts:                    # a printed number that shows where a head stands: '12 - (أ ت ي)'
         pages = [(v, p, re.sub(opts['marks'], '\u200c \u200c', t), n) for v, p, t, n in pages]
     drop = opts.get('drop')
@@ -220,6 +278,8 @@ def parse(bid):
         end = raw[i + 1]['start'] if i + 1 < len(raw) else hi
         end = max(end, e['body'])
         text = tidy(book.text[e['body']:end])
+        if bid in PRINTED:
+            text = without_printer(text, PRINTED[bid], seen)
         if e.get('cut'):
             continue
         if e['head'] and re.match(EDITOR, e['head'] + ' ' + text[:40]):
@@ -234,11 +294,14 @@ def parse(bid):
             first = e['start']
         if not text:
             text = ''
-        vol, page = book.loc(e['start'])
+        first_letter = LETTER.search(book.text, e['start'])           # a mark or a space before it may end the page before
+        vol, page = book.loc(first_letter.start() if first_letter else e['start'])
         entries.append({k: v for k, v in {
             'id': None, 'root': e['root'], 'root_inferred': e.get('inferred') or None, 'root_also': e.get('also') or None, 'head': tidy(e['head']), 'text': text,
             'vol': number(vol), 'page': number(page), 'chapter': e['chapter'],
             'section': e.get('section'), '_hint': e.get('hint'), '_none': e.get('none'), '_exact': e.get('exact') or None, '_heads': e.get('heads')}.items() if v is not None or k == 'root'})
+    if len(seen) < len(PRINTED.get(bid, ())):
+        print('printed_pages: not found', [r for n, r in enumerate(PRINTED[bid]) if n not in seen])
     merged = []
     for e in entries:                 # 'أرخ:' + 'الإراخ: بقر الوحش' is one article
         prev = merged[-1] if merged else None

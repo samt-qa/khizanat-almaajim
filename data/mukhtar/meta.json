@@ -4,8 +4,8 @@
  "author": "زين الدين الرازي",
  "death_ah": 666,
  "group": "لغة",
- "entries": 3485,
- "with_root": 3478,
+ "entries": 3484,
+ "with_root": 3477,
  "diacritics_per_letter": 0.84,
  "edition": "الخامسة، 1420هـ / 1999م",
  "publisher": "المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
@@ -18,10 +18,14 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 3485,
+   "last": 3484,
    "ids": [
     [
      1,
+     115
+    ],
+    [
+     117,
      3485
     ]
    ]

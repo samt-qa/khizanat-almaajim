@@ -4,8 +4,8 @@
  "author": "عبد الغافر الفارسي",
  "death_ah": 529,
  "group": "غريب الحديث",
- "entries": 3133,
- "with_root": 3131,
+ "entries": 3132,
+ "with_root": 3130,
  "diacritics_per_letter": 0.73,
  "edition": "الأولى، ١٤٤٣ هـ - ٢٠٢٢ م",
  "publisher": "دار لطائف للنشر والتوزيع - الكويت",
@@ -18,18 +18,22 @@
   {
    "file": "01.json",
    "first": 1,
-   "last": 2466,
+   "last": 2465,
    "ids": [
     [
      1,
+     945
+    ],
+    [
+     947,
      2466
     ]
    ]
   },
   {
    "file": "02.json",
-   "first": 2467,
-   "last": 3133,
+   "first": 2466,
+   "last": 3132,
    "ids": [
     [
      2467,

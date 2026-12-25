@@ -12,8 +12,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 import import_epub  # noqa: E402
 import parsers  # noqa: E402
-from arabic import letter_names, letters, root_key  # noqa: E402
-from build import mend, tidy  # noqa: E402
+from arabic import letter_names, letters, root_key, strip  # noqa: E402
+from build import mend, own_pages, rejoin, tidy, without_printer  # noqa: E402
 from catalog import BOOKS  # noqa: E402
 from roots import canonical, infer  # noqa: E402
 
@@ -107,6 +107,23 @@ class Mend(unittest.TestCase):
                 mend(self.PAGES, [{'vol': '1', 'page': '7', **row}])
 
 
+class Repaired(unittest.TestCase):
+    def test_broken_word(self):
+        """tools/broken_words.json: the mark of the title 'فرح' stands inside the word 'مفرحا'."""
+        got = rejoin([('1', '7', 'لا يترك م\u200c \u200cفرح ا، أي مثقلا', False)], [['1', '7', 'م\u200c \u200cفرح ا', 'مفرحا', '']])
+        self.assertEqual(got[0][2], 'لا يترك مفرحا، أي مثقلا')
+
+    def test_printed_pages(self):
+        """tools/printed_pages.json: the publisher's words go, the author's stay on both sides."""
+        seen, rows = set(), [['الطبعة الأولى', 'بسم الله'], ['حقوق الطبع', None]]
+        self.assertEqual(without_printer('تمّ الجزء. الطّبعة الأولى 1408 بسم الله الرحمن', rows, seen), 'تمّ الجزء. بسم الله الرحمن')
+        self.assertEqual(without_printer('والله أعلم. * * * حُقوق الطبع محفوظة', rows, seen), 'والله أعلم.')
+        self.assertEqual(seen, {0, 1})
+        pages, seen = [('1', '140', 'نص', False), ('1', '141', 'السفر الثاني', False), ('1', '143', 'نص', False)], set()
+        self.assertEqual([p[1] for p in own_pages(pages, [['حقوق الطبع', None], [1, 141]], seen)], ['140', '143'])
+        self.assertEqual(seen, {1})
+
+
 class Data(unittest.TestCase):
     def test_known_articles(self):
         roots = json.loads((ROOT / 'data' / 'roots.json').read_text(encoding='utf-8'))
@@ -163,6 +180,73 @@ class Data(unittest.TestCase):
         self.assertTrue(letters(faiq['بابوس']['text']).startswith('كعب'))
         self.assertEqual((faiq['أدو']['chapter'], faiq['دعو']['chapter']), ('الهمزة مع الدال', 'الدال مع العين'))
         self.assertLessEqual({'الذال مع الراء', 'الكاف مع الشين', 'الواو مع النون'}, {e.get('chapter') for e in faiq.values()})
+
+    def test_titles_leave_the_articles(self):
+        """The titles of the next chapter no longer close an article: tools/parser_tahdhib.py."""
+        tahdhib = {e['id']: e for f in (ROOT / 'data' / 'tahdhib').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        self.assertNotIn('مستعملات', letters(tahdhib['tahdhib-1422']['text'])[-40:])
+        self.assertEqual(tahdhib['tahdhib-1423']['chapter'], 'أبواب الحاء والجيم: ح ج ن')
+
+    def test_furuq_roots(self):
+        """An article on two words is found under the root of each: tools/furuq_roots.json."""
+        furuq = {letters(e['head']): e for e in json.loads((ROOT / 'data' / 'furuq' / '01.json').read_text(encoding='utf-8'))}
+        found = lambda head: (furuq[letters(head)]['root'], furuq[letters(head)].get('root_also'))
+        self.assertEqual(found('الفرق بين الصبر والحلم'), ('صبر', ['حلم']))
+        self.assertEqual(found('الفرق بين السنة والنافلة'), ('سنن', ['نفل']))
+        self.assertEqual(found('الفرق بين لما ولم'), (None, None))
+        self.assertGreater(len(furuq['مقدمةالمؤلف']['text']), 1000)
+
+    def test_mukhassas_titles(self):
+        """Chapters whose title the source does not close or does not mark: tools/mukhassas_titles.json."""
+        heads = {letters(e['head']) for f in (ROOT / 'data' / 'mukhassas').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        for title in ('الجهل', 'شرح الواو', 'هذا باب ما يبنى على أفعل', 'باب ما يذكر ويؤنث', 'القبر والدفن', 'نعوت الإبل في الوله واشتداد الحنين', 'الزوال'):
+            self.assertIn(letters(title), heads)
+
+    def test_roots_of_the_hadith_books(self):
+        """Roots compared with the dictionaries arranged by root, and corrected in tools/heads_fix.json."""
+        def book(bid):
+            return {e['id']: e for e in json.loads((ROOT / 'data' / bid / '01.json').read_text(encoding='utf-8'))}
+        ibnjawzi = book('ibnjawzi')
+        self.assertEqual([ibnjawzi[f'ibnjawzi-{n}']['root'] for n in (2345, 5226)], ['رهج', 'موه'])
+        self.assertEqual((ibnjawzi['ibnjawzi-47']['root'], ibnjawzi['ibnjawzi-47']['root_also']), ('خفف', ['جفأ']))
+        abuubayd = book('abuubayd')
+        self.assertEqual([abuubayd[f'abuubayd-{n}']['root'] for n in (863, 1511)], ['عرر', 'عرو'])
+        self.assertLess(sum(not e['root'] for e in book('khattabi').values()), 40)
+
+    def test_kulliyyat_heads(self):
+        """Terms once buried in the one before them, and words before a colon that are no terms: tools/parser_kulliyyat.py."""
+        heads = {letters(e['head']) for f in (ROOT / 'data' / 'kulliyyat').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        self.assertGreater(len(heads), 1500)
+        self.assertLessEqual({'الأزل', 'الإيمان', 'الحيال'}, heads)
+        self.assertFalse([h for h in heads if h.startswith('واختلف')])
+
+    def test_mashariq_chapters(self):
+        """The closing chapters are divided by the places of the hadith books: tools/parser_mashariq.py."""
+        entries = [e for f in sorted((ROOT / 'data' / 'mashariq').glob('[0-9]*.json')) for e in json.loads(f.read_text(encoding='utf-8'))]
+        self.assertLess(max(len(e['text']) for e in entries), 25000)
+        self.assertGreater(sum(e['chapter'].startswith('الباب الأول في الجمل') for e in entries if e.get('chapter')), 100)
+        self.assertEqual([e['root'] for e in entries if letters(e['head']) in ('لؤلؤ', 'فني')], ['لألأ', 'فني'])
+
+    def test_no_publisher(self):
+        """Title pages and lists of the printed editions are not in the dictionaries: tools/printed_pages.json."""
+        for bid in json.loads((ROOT / 'tools' / 'printed_pages.json').read_text(encoding='utf-8')):
+            for f in (ROOT / 'data' / bid).glob('[0-9]*.json'):
+                text = f.read_text(encoding='utf-8')
+                for words in ('حقوق الطبع', 'جميع الحقوق', 'المصادر والمراجع', 'بتقسيم محققه', 'من تجزئتنا للكتاب', 'صفحة فارغة', 'السفر الثاني من كتاب المخصص', 'الموضوع الصفحة', 'الفهارس الفنية'):
+                    self.assertNotIn(words, strip(text), f'{f}: {words}')
+
+    def test_page_of_an_article_at_the_top(self):
+        """An article that opens a page stands on that page, not on the one before."""
+        pages = {e['id']: (e.get('vol'), e.get('page')) for b in ('lisan', 'mukhassas') for f in (ROOT / 'data' / b).glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8'))}
+        self.assertEqual((pages['mukhassas-2'], pages['mukhassas-574']), ((1, 43), (2, 125)))
+
+    def test_no_broken_words(self):
+        """Words that a heading mark cut in the source: tools/broken_words.json."""
+        for bid in json.loads((ROOT / 'tools' / 'broken_words.json').read_text(encoding='utf-8')):
+            for f in (ROOT / 'data' / bid).glob('[0-9]*.json'):
+                self.assertNotIn('\u200c', f.read_text(encoding='utf-8'), f)
+        shams = ' '.join(strip(e['text']) for f in (ROOT / 'data' / 'shams').glob('[0-9]*.json') for e in json.loads(f.read_text(encoding='utf-8')))
+        self.assertLess(len(re.findall(r'(?<!\S)و (?=[ء-ي])', shams)), 40)
 
 
 class Docs(unittest.TestCase):
